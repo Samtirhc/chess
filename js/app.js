@@ -9,9 +9,9 @@ const App = (() => {
   let totalPlayerMoves = 0;
   let inBookMoves = 0;
 
-  // Strip halfmove & fullmove clocks for transposition-safe FEN matching
+  // Strip en-passant, halfmove & fullmove clocks for cross-library (chess.js / python-chess) FEN matching
   function normalizeFen(fen) {
-    return fen.split(" ").slice(0, 4).join(" ");
+    return fen.split(" ").slice(0, 3).join(" ");
   }
 
   async function init() {
@@ -155,6 +155,14 @@ const App = (() => {
     try {
       const res = await fetch(`data/openings/${openingId}.json`);
       currentOpening = await res.json();
+      // Re-index nodes by 3-field normalized FEN for chess.js 0.10.3 compatibility
+      if (currentOpening?.nodes) {
+        const normalizedNodes = {};
+        for (const [k, v] of Object.entries(currentOpening.nodes)) {
+          normalizedNodes[normalizeFen(k)] = v;
+        }
+        currentOpening.nodes = normalizedNodes;
+      }
       document.getElementById("opening-overview").textContent = currentOpening.overview;
       resetGame();
 
