@@ -1,6 +1,6 @@
 // Hybrid Coach: Local JSON Book (0 Tokens) -> On-Demand Gemini API + localStorage Cache
 const Coach = (() => {
-  const CACHE_PREFIX = "chess_coach_cache_";
+  const CACHE_PREFIX = "coach_v3_";
 
   let lang = localStorage.getItem("COACH_LANG") || "th";
   let voiceEnabled = localStorage.getItem("COACH_VOICE") !== "false";
@@ -90,13 +90,21 @@ const Coach = (() => {
     }
   }
 
-  function buildTelemetryBlock(t, bestMove) {
-    if (!t) return bestMove ? `Best Move: ${bestMove}` : "";
-    const ts = t.tacticalState || {};
-    return `Player: ${t.playerColor} | Move #${t.moveNumber}: ${t.lastMoveSAN} | Eval: ${t.evalNow} (Swing: ${t.evalSwing >= 0 ? "+" : ""}${t.evalSwing}) | Best: ${bestMove || "N/A"} | Check: ${ts.inCheck} | Mate: ${ts.isCheckmate} | Hanging: ${(ts.hangingPieces || []).join(",") || "none"} | Pinned: ${(ts.pinnedPieces || []).join(",") || "none"} | Captures: ${(ts.availableCaptures || []).join(",") || "none"}`;
+  function buildVerifiedBlock(f, bestMove) {
+    if (!f) return bestMove ? `Best Move: ${bestMove}` : "";
+    return `factSentence: ${f.factSentence}
+netTradeOutcome: ${f.destinationSquareStatus?.netTradeOutcome}
+materialBeforeUser -> materialAfterUser: ${f.materialBeforeUser} -> ${f.materialAfterUser} (swing: ${f.materialSwingUser})
+evalBeforeUser -> evalAfterUser: ${f.evalBeforeUser} -> ${f.evalAfterUser} (delta: ${f.evalDeltaUser})
+Best Move: ${bestMove || "N/A"}
+userHangingPieces: ${(f.userHangingPieces || []).join(", ") || "none"}
+opponentHangingPieces: ${(f.opponentHangingPieces || []).join(", ") || "none"}
+pinnedPieces: ${(f.pinnedPieces || []).join(", ") || "none"}
+statusFlags: ${JSON.stringify(f.statusFlags)}
+pgn: ${f.pgn}`;
   }
 
-  async function explainWithGemini(fen, lastMoveSan, evalScore, bestMove = "", telemetry = null, triggerTag = "MANUAL") {
+  async function explainWithGemini(fen, lastMoveSan, evalScore, bestMove = "", facts = null, triggerTag = "MANUAL") {
     const apiKey = getApiKey();
     if (!apiKey) {
       renderCoach(
@@ -111,7 +119,7 @@ const Coach = (() => {
       return;
     }
 
-    const cacheKey = `${CACHE_PREFIX}${fen}_${triggerTag}_${lang}`;
+    const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}_${triggerTag}_${lang}`;
     const cached = localStorage.getItem(cacheKey);
     if (cached) {
       renderCoach(cached, "", triggerTag, "Gemini Cache • 0 Tokens", "☺");
@@ -120,15 +128,17 @@ const Coach = (() => {
 
     renderCoach(lang === "en" ? "Coach is analyzing..." : "โค้ชกำลังวิเคราะห์ตาเดิน...", "", triggerTag, "Gemini API", "...");
 
-    const teleStr = buildTelemetryBlock(telemetry, bestMove);
+    const verifiedBlock = buildVerifiedBlock(facts, bestMove);
     const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
-    const prompt = `You are a fusion of Levy Rozman (GothamChess) and Gordon Ramsay!
-- If Eval/Swing is bad or BLUNDER/BOTEZ_GAMBIT/SUICIDE_CASTLE: Roast the player ruthlessly like Gordon Ramsay in Hell's Kitchen ("raw chicken!", "wake up!") then explain the chess fix.
-- If Eval is good or SACRIFICE_THE_ROOK/CHECKMATE/SMASH_THE_CENTER: Hype them up with GothamChess energy!
-- Respond ONLY in ${outLang}, 2-3 punchy sentences. NO markdown, NO asterisks (*), NO hashtags (#).
+    const prompt = `VERIFIED_FACTS:
+${verifiedBlock}
+
+CRITICAL GROUNDING RULE: VERIFIED_FACTS is 100% computed by Stockfish & chess.js. You MUST obey factSentence and netTradeOutcome strictly. NEVER invent captures, lost pieces, or blunders that contradict VERIFIED_FACTS. Do NOT re-calculate captures from the FEN string.
+TONE LOCK: If evalDeltaUser >= 0 or materialSwingUser > 0, praise/hype the user (GothamChess style). Only roast the user (Gordon Ramsay style) if evalDeltaUser <= -1.2 or evalAfterUser <= -1.5.
+SILENT FACT CHECK: Before writing your reply, verify that every piece name, square, and capture you mention matches VERIFIED_FACTS.
+Respond ONLY in ${outLang}, 2-3 punchy sentences. NO markdown, NO asterisks (*), NO hashtags (#).
 Trigger: ${triggerTag}
-Telemetry: ${teleStr}
-FEN: ${fen}`;
+FEN (reference only): ${fen}`;
 
     try {
       const model = getModel();
@@ -181,12 +191,14 @@ FEN: ${fen}`;
 
     renderCoach(lang === "en" ? "Coach is thinking..." : "โค้ชกำลังคิดคำตอบ...", "", "Thinking...", "Gemini API", "...");
 
-    const teleStr = buildTelemetryBlock(telemetry, bestMove);
+    const verifiedBlock = buildVerifiedBlock(telemetry, bestMove);
     const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
-    const prompt = `You are Levy Rozman (GothamChess) x Gordon Ramsay. Answer the player's question in ${outLang} in 2-3 punchy sentences. NO markdown, NO asterisks (*).
-Telemetry: ${teleStr}
-FEN: ${fen} (Eval: ${evalScore})
-Question: "${q}"`;
+    const prompt = `VERIFIED_FACTS:
+${verifiedBlock}
+
+CRITICAL GROUNDING RULE: Obey VERIFIED_FACTS strictly. Respond in ${outLang} in 2-3 punchy sentences (GothamChess x Gordon Ramsay style). NO markdown, NO asterisks (*).
+Question: "${q}"
+FEN (reference only): ${fen}`;
 
     try {
       const model = getModel();

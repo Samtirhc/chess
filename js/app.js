@@ -96,93 +96,178 @@ const App = (() => {
     if (badge) badge.textContent = `Accuracy: ${pct}%`;
   }
 
-  function computeBoardTelemetry(moveObj, evalBeforeVal, evalNowVal) {
-    const pColor = currentOpening?.player_color === "b" ? "Black" : "White";
-    const sign = pColor === "White" ? 1 : -1;
-    const evalSwing = (evalNowVal - evalBeforeVal) * sign;
+  const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+  const PIECE_NAMES = { p: "Pawn", n: "Knight", b: "Bishop", r: "Rook", q: "Queen", k: "King" };
 
-    const captures = game.moves({ verbose: true })
-      .filter((m) => m.captured)
-      .slice(0, 6)
-      .map((m) => `${m.piece.toUpperCase()}x${m.to}`);
+  function calcMaterial(chessInst, forColorChar) {
+    let score = 0;
+    const b = chessInst.board();
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const sq = b[r][c];
+        if (!sq || sq.type === "k") continue;
+        score += (sq.color === forColorChar ? 1 : -1) * (PIECE_VALUES[sq.type] || 0);
+      }
+    }
+    return score;
+  }
 
-    // Lightweight hanging & pinned piece scan
-    const boardArr = game.board();
-    const hanging = [];
-    const pinned = [];
+  function buildVerifiedMoveFacts(gameBeforeMove, moveObj, gameAfterMove, evalBeforeWhite, evalAfterWhite, playerColorChar) {
+    const userColor = playerColorChar === "b" ? "Black" : "White";
+    const moverColor = moveObj.color === "b" ? "Black" : "White";
+    const isUserMove = moveObj.color === playerColorChar;
+    const sign = playerColorChar === "b" ? -1 : 1;
+
+    const evalBeforeUser = parseFloat((evalBeforeWhite * sign).toFixed(2));
+    const evalAfterUser = parseFloat((evalAfterWhite * sign).toFixed(2));
+    const evalDeltaUser = parseFloat((evalAfterUser - evalBeforeUser).toFixed(2));
+
+    const materialBeforeUser = calcMaterial(gameBeforeMove, playerColorChar);
+    const materialAfterUser = calcMaterial(gameAfterMove, playerColorChar);
+    const materialSwingUser = materialAfterUser - materialBeforeUser;
+
+    const capType = moveObj.captured || null;
+    const capVal = capType ? PIECE_VALUES[capType] : 0;
+    const movedVal = PIECE_VALUES[moveObj.piece] || 0;
+    const capturedPiece = capType ? `${PIECE_NAMES[capType]} (+${capVal})` : null;
+
+    // Destination square audit
+    const oppReplies = gameAfterMove.moves({ verbose: true }).filter((m) => m.to === moveObj.to);
+    const canBeRecaptured = oppReplies.length > 0;
+    let lowestAttacker = null;
+    let lowestAttackerVal = 99;
+    oppReplies.forEach((m) => {
+      const v = PIECE_VALUES[m.piece] || 99;
+      if (v < lowestAttackerVal) {
+        lowestAttackerVal = v;
+        lowestAttacker = `${PIECE_NAMES[m.piece]} (${v})`;
+      }
+    });
+
+    // Check if friendly piece defends moveObj.to
+    let isDefendedAfterMove = false;
+    const testDef = new Chess(gameAfterMove.fen());
+    const parts = testDef.fen().split(" ");
+    parts[1] = moveObj.color;
+    try {
+      const defCheck = new Chess(parts.join(" "));
+      // If we place an enemy dummy or just check if any friendly piece attacks moveObj.to
+      isDefendedAfterMove = defCheck.moves({ verbose: true }).some((m) => m.to === moveObj.to);
+    } catch (e) {}
+
+    let netTradeOutcome = "Quiet / Positional move (0)";
+    if (capType) {
+      if (!canBeRecaptured) {
+        netTradeOutcome = `Won ${PIECE_NAMES[capType]} (+${capVal}) cleanly`;
+      } else if (capVal > movedVal) {
+        netTradeOutcome = `Won ${PIECE_NAMES[capType]} (+${capVal}) even if recaptured (+${capVal - movedVal} net gain)`;
+      } else if (capVal === movedVal && isDefendedAfterMove) {
+        netTradeOutcome = `Equal trade (${PIECE_NAMES[capType]} for ${PIECE_NAMES[moveObj.piece]}, 0)`;
+      } else {
+        netTradeOutcome = `Captured ${PIECE_NAMES[capType]} (+${capVal}) but ${PIECE_NAMES[moveObj.piece]} (-${movedVal}) can be recaptured`;
+      }
+    } else if (canBeRecaptured && !isDefendedAfterMove) {
+      netTradeOutcome = `Hung ${PIECE_NAMES[moveObj.piece]} (-${movedVal}) for free`;
+    }
+
+    // Tactical radar
+    const boardArr = gameAfterMove.board();
+    const userHangingPieces = [];
+    const opponentHangingPieces = [];
+    const pinnedPieces = [];
     const files = "abcdefgh";
+    const oppMovesAll = gameAfterMove.moves({ verbose: true });
+
     for (let r = 0; r < 8; r++) {
       for (let c = 0; c < 8; c++) {
         const sq = boardArr[r][c];
         if (!sq || sq.type === "k") continue;
         const sqName = files[c] + (8 - r);
-        const oppMoves = new Chess(game.fen());
-        // Check if square is attacked by enemy
-        if (sq.color !== game.turn()) {
-          const canCapture = game.moves({ verbose: true }).some((m) => m.to === sqName && m.captured);
-          if (canCapture) hanging.push(`${sq.color === "w" ? "W" : "B"}-${sq.type.toUpperCase()}@${sqName}`);
+        if (sq.color !== gameAfterMove.turn()) {
+          const atk = oppMovesAll.find((m) => m.to === sqName && m.captured);
+          if (atk) {
+            const desc = `${sq.color === "w" ? "White" : "Black"} ${PIECE_NAMES[sq.type]} on ${sqName} (attacked by ${PIECE_NAMES[atk.piece]})`;
+            if (sq.color === playerColorChar) userHangingPieces.push(desc);
+            else opponentHangingPieces.push(desc);
+          }
+        }
+        const testPin = new Chess(gameAfterMove.fen());
+        testPin.remove(sqName);
+        if (testPin.in_check() && sq.color === testPin.turn()) {
+          pinnedPieces.push(`${sq.color === "w" ? "White" : "Black"} ${PIECE_NAMES[sq.type]} on ${sqName} pinned to King`);
         }
       }
     }
 
-    // Detect pinned pieces by checking if removing them exposes King to check
-    for (let r = 0; r < 8; r++) {
-      for (let c = 0; c < 8; c++) {
-        const sq = boardArr[r][c];
-        if (!sq || sq.type === "k") continue;
-        const sqName = files[c] + (8 - r);
-        const test = new Chess(game.fen());
-        test.remove(sqName);
-        if (test.in_check() && sq.color === test.turn()) {
-          pinned.push(`${sq.color === "w" ? "W" : "B"}-${sq.type.toUpperCase()}@${sqName}`);
-        }
-      }
-    }
+    const statusFlags = {
+      inCheck: gameAfterMove.in_check(),
+      isCheckmate: gameAfterMove.in_checkmate(),
+      isStalemate: gameAfterMove.in_stalemate(),
+      isDraw: gameAfterMove.in_draw(),
+      isCastle: moveObj.san === "O-O" || moveObj.san === "O-O-O",
+      isEnPassant: moveObj.flags.includes("e"),
+      isPromotion: Boolean(moveObj.promotion)
+    };
+
+    const moveNumber = Math.ceil(gameAfterMove.history().length / 2);
+    const capText = capturedPiece ? `, capturing ${capturedPiece}` : "";
+    const factSentence = `${isUserMove ? "User" : "Opponent"} (${moverColor}) played ${moveObj.san} (${PIECE_NAMES[moveObj.piece]} ${moveObj.from}->${moveObj.to})${capText}. Material: ${materialBeforeUser >= 0 ? "+" : ""}${materialBeforeUser} -> ${materialAfterUser >= 0 ? "+" : ""}${materialAfterUser}. Eval: ${evalBeforeUser} -> ${evalAfterUser} (${evalDeltaUser >= 0 ? "+" : ""}${evalDeltaUser}).`;
 
     return {
-      playerColor: pColor,
-      evalBefore: evalBeforeVal.toFixed(1),
-      evalNow: evalNowVal.toFixed(1),
-      evalSwing: parseFloat(evalSwing.toFixed(2)),
-      lastMoveSAN: moveObj?.san || "Start",
-      moveNumber: Math.ceil(game.history().length / 2),
-      fen: game.fen(),
-      pgn: game.pgn(),
-      tacticalState: {
-        inCheck: game.in_check(),
-        isCheckmate: game.in_checkmate(),
-        isStalemate: game.in_stalemate(),
-        isRepetition: game.in_threefold_repetition(),
-        availableCaptures: captures,
-        hangingPieces: hanging.slice(0, 4),
-        pinnedPieces: pinned.slice(0, 4)
-      }
+      userColor,
+      moverColor,
+      isUserMove,
+      moveNumber,
+      moveSan: moveObj.san,
+      movedPiece: `${moverColor} ${PIECE_NAMES[moveObj.piece]} from ${moveObj.from} to ${moveObj.to}`,
+      capturedPiece,
+      destinationSquareStatus: { canBeRecaptured, lowestAttacker, isDefendedAfterMove, netTradeOutcome },
+      materialBeforeUser,
+      materialAfterUser,
+      materialSwingUser,
+      evalBeforeUser,
+      evalAfterUser,
+      evalDeltaUser,
+      statusFlags,
+      userHangingPieces: userHangingPieces.slice(0, 4),
+      opponentHangingPieces: opponentHangingPieces.slice(0, 4),
+      pinnedPieces: pinnedPieces.slice(0, 4),
+      factSentence,
+      fen: gameAfterMove.fen(),
+      pgn: gameAfterMove.pgn()
     };
   }
 
-  function detectCoachTrigger(moveObj, t) {
+  function detectCoachTrigger(moveObj, f) {
     if (!document.getElementById("toggle-auto-coach")?.checked) return null;
-    if (t.tacticalState.isCheckmate) return "CHECKMATE";
-    if (t.evalSwing <= -3.0 && (moveObj.piece === "q" || t.tacticalState.hangingPieces.some((h) => h.includes("Q@")))) return "BOTEZ_GAMBIT";
-    if (t.evalSwing <= -1.5) return "BLUNDER";
-    if (moveObj.piece === "r" && t.evalSwing >= -0.3 && t.tacticalState.hangingPieces.some((h) => h.includes(`R@${moveObj.to}`))) return "SACRIFICE_THE_ROOK";
-    if (moveObj.flags.includes("e")) return "EN_PASSANT";
-    if ((moveObj.san === "O-O" || moveObj.san === "O-O-O") && t.evalSwing <= -1.0) return "SUICIDE_CASTLE";
-    if (t.tacticalState.inCheck && (moveObj.to[1] === "1" || moveObj.to[1] === "8") && moveObj.piece !== "p") return "BACK_RANK";
-    if (t.tacticalState.isRepetition) return "REPETITION_DRAW";
-    if (moveObj.piece !== "p" && t.tacticalState.hangingPieces.length > 0 && (t.tacticalState.inCheck || moveObj.captured)) return "DANGER_LEVELS";
-    if (t.tacticalState.pinnedPieces.length > 0) return "PIN_IT_TO_WIN_IT";
-    if (moveObj.piece === "q" && t.moveNumber <= 6) {
+    const evalTriggerOn = document.getElementById("toggle-eval-trigger")?.checked !== false;
+
+    if (f.statusFlags.isCheckmate) return "CHECKMATE";
+    if (f.capturedPiece && f.capturedPiece.includes("Queen") && f.evalDeltaUser > 1.5) return "HUGE_WIN";
+
+    // Hard Gate: NEVER fire negative roast if evalDeltaUser >= -0.5 or materialSwingUser > 0
+    const canRoast = evalTriggerOn && f.evalDeltaUser < -0.5 && f.materialSwingUser <= 0;
+    if (canRoast && f.evalDeltaUser <= -3.0 && (moveObj.piece === "q" || f.userHangingPieces.some((h) => h.includes("Queen")))) return "BOTEZ_GAMBIT";
+    if (canRoast && f.evalDeltaUser <= -1.5) return "BLUNDER";
+
+    if (moveObj.piece === "r" && f.destinationSquareStatus.canBeRecaptured && !f.destinationSquareStatus.isDefendedAfterMove && f.evalAfterUser >= -0.2) return "SACRIFICE_THE_ROOK";
+    if (f.statusFlags.isEnPassant) return "EN_PASSANT";
+    if (canRoast && f.statusFlags.isCastle && f.evalDeltaUser <= -1.0) return "SUICIDE_CASTLE";
+    if (f.statusFlags.inCheck && (moveObj.to[1] === "1" || moveObj.to[1] === "8") && moveObj.piece !== "p") return "BACK_RANK";
+    if (game.in_threefold_repetition()) return "REPETITION_DRAW";
+    if (moveObj.piece !== "p" && f.userHangingPieces.length > 0 && (f.statusFlags.inCheck || moveObj.captured)) return "DANGER_LEVELS";
+    if (f.pinnedPieces.length > 0) return "PIN_IT_TO_WIN_IT";
+    if (canRoast && moveObj.piece === "q" && f.moveNumber <= 6) {
       queenMovesEarly++;
       if (queenMovesEarly >= 2) return "EARLY_QUEEN";
     }
-    if (moveObj.piece === "k" && moveObj.san !== "O-O" && moveObj.san !== "O-O-O") {
+    if (moveObj.piece === "k" && !f.statusFlags.isCastle) {
       const rank = parseInt(moveObj.to[1], 10);
-      if (((moveObj.color === "w" && rank >= 3) || (moveObj.color === "b" && rank <= 6)) && t.evalSwing >= -0.5) return "KING_WALK";
+      if (((moveObj.color === "w" && rank >= 3) || (moveObj.color === "b" && rank <= 6)) && f.evalDeltaUser >= -0.5) return "KING_WALK";
     }
     const title = currentOpening?.title || "";
-    if (t.moveNumber <= 2 && /Caro-Kann|Vienna|London|Scandinavian|Pirc|Englund|Wayward/i.test(title)) return "GOTHAM_PROPAGANDA";
-    if (moveObj.piece === "p" && t.moveNumber <= 4 && /^(e4|d4|c4|e5|d5|c5)$/.test(moveObj.san) && t.evalSwing >= -0.2) return "SMASH_THE_CENTER";
+    if (f.moveNumber <= 2 && /Caro-Kann|Vienna|London|Scandinavian|Pirc|Englund|Wayward/i.test(title)) return "GOTHAM_PROPAGANDA";
+    if (moveObj.piece === "p" && f.moveNumber <= 4 && /^(e4|d4|c4|e5|d5|c5)$/.test(moveObj.san) && f.evalDeltaUser >= -0.2) return "SMASH_THE_CENTER";
     return null;
   }
 
@@ -299,6 +384,7 @@ const App = (() => {
       }
     }
 
+    const gameBefore = new Chess(game.fen());
     const move = game.move({ from: source, to: target, promotion: promoPiece || "q" });
     if (move === null) return "snapback";
 
@@ -309,9 +395,7 @@ const App = (() => {
     if (oppMode === "manual" && move.color !== currentOpening?.player_color) {
       updateMoveHistory();
       Engine.evaluate(game.fen());
-      const prevGame = new Chess(game.fen());
-      prevGame.undo();
-      const prevNode = currentOpening?.nodes?.[normalizeFen(prevGame.fen())];
+      const prevNode = currentOpening?.nodes?.[normalizeFen(gameBefore.fen())];
       const matchPoss = prevNode?.possibilities?.find((p) => p.san === move.san);
       const tip = matchPoss?.counter_tip || prevNode?.next_plan || "เดินตามหลักการพัฒนาหมากและคุมศูนย์กลาง";
       Coach.renderCoach(`ศัตรูเดิน ${move.san} — วิธีแก้ทาง: ${tip}`, "", "Counter Tip", "Tournament DB • 0 Tokens", "⚡");
@@ -325,7 +409,8 @@ const App = (() => {
     Engine.evaluate(game.fen());
 
     const currentEval = Engine.getEval();
-    lastTelemetry = computeBoardTelemetry(move, prevEval, currentEval);
+    const pColorChar = currentOpening?.player_color === "b" ? "b" : "w";
+    lastTelemetry = buildVerifiedMoveFacts(gameBefore, move, game, prevEval, currentEval, pColorChar);
     const triggerTag = detectCoachTrigger(move, lastTelemetry);
 
     const node = currentOpening?.nodes?.[normFen];
