@@ -25,6 +25,21 @@
           "san": "Nf3",
           "player": "GM / Tournament",
           "counter_tip": "ส่ง Nc6"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง Nc6"
+        },
+        {
+          "san": "Ne2",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง Nc6"
+        },
+        {
+          "san": "Ba6",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง Nc6"
         }
       ]
     },
@@ -41,6 +56,21 @@
         {
           "san": "Bb5",
           "player": "GM / Tournament",
+          "counter_tip": "เมื่อขาวส่ง Bb5 ให้เดิน Nf6"
+        },
+        {
+          "san": "Ng5",
+          "player": "Tournament Alternative",
+          "counter_tip": "เมื่อขาวส่ง Bb5 ให้เดิน Nf6"
+        },
+        {
+          "san": "Nxe5",
+          "player": "Tournament Alternative",
+          "counter_tip": "เมื่อขาวส่ง Bb5 ให้เดิน Nf6"
+        },
+        {
+          "san": "Nh4",
+          "player": "Tournament Alternative",
           "counter_tip": "เมื่อขาวส่ง Bb5 ให้เดิน Nf6"
         }
       ]
@@ -59,6 +89,21 @@
           "san": "O-O",
           "player": "GM / Tournament",
           "counter_tip": "เมื่อขาว O-O ให้ส่ง Ng4!"
+        },
+        {
+          "san": "Bxc6",
+          "player": "Tournament Alternative",
+          "counter_tip": "เมื่อขาว O-O ให้ส่ง Ng4!"
+        },
+        {
+          "san": "Ba6",
+          "player": "Tournament Alternative",
+          "counter_tip": "เมื่อขาว O-O ให้ส่ง Ng4!"
+        },
+        {
+          "san": "Bc4",
+          "player": "Tournament Alternative",
+          "counter_tip": "เมื่อขาว O-O ให้ส่ง Ng4!"
         }
       ]
     },
@@ -76,6 +121,21 @@
           "san": "h3",
           "player": "GM / Tournament",
           "counter_tip": "ถ้าขาวไล่ด้วย h3 ให้เดิน h5 ทิ้งม้าให้กินฟรีๆ!"
+        },
+        {
+          "san": "Bxc6",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถ้าขาวไล่ด้วย h3 ให้เดิน h5 ทิ้งม้าให้กินฟรีๆ!"
+        },
+        {
+          "san": "Ba6",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถ้าขาวไล่ด้วย h3 ให้เดิน h5 ทิ้งม้าให้กินฟรีๆ!"
+        },
+        {
+          "san": "Bc4",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถ้าขาวไล่ด้วย h3 ให้เดิน h5 ทิ้งม้าให้กินฟรีๆ!"
         }
       ]
     },
@@ -85,7 +145,29 @@
       "must_memorize": true,
       "coach_speech": "เหยื่อล่อพร้อมแล้ว! ถ้าขาวโลภกิน hxg4 จะโดน hxg4 เปิดไฟล์ h ให้เรือและ Qh4 รุกฆาต!",
       "next_plan": "รอขาวกิน hxg4 แล้วกินกลับ hxg4",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "Bxc6",
+          "player": "Tournament Alternative",
+          "counter_tip": "รอขาวกิน hxg4 แล้วกินกลับ hxg4"
+        },
+        {
+          "san": "Ba6",
+          "player": "Tournament Alternative",
+          "counter_tip": "รอขาวกิน hxg4 แล้วกินกลับ hxg4"
+        },
+        {
+          "san": "Bc4",
+          "player": "Tournament Alternative",
+          "counter_tip": "รอขาวกิน hxg4 แล้วกินกลับ hxg4"
+        },
+        {
+          "san": "Ba4",
+          "player": "Tournament Alternative",
+          "counter_tip": "รอขาวกิน hxg4 แล้วกินกลับ hxg4"
+        }
+      ]
     }
   },
   "first_opponent_move": "e4"

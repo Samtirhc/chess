@@ -25,6 +25,26 @@
           "san": "c5",
           "player": "GM / Tournament",
           "counter_tip": "รับมือ c5 ด้วย d4"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
         }
       ]
     },
@@ -42,6 +62,26 @@
           "san": "cxd4",
           "player": "GM / Tournament",
           "counter_tip": "หลัง cxd4 ให้เดิน c3!"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
         }
       ]
     },
@@ -59,6 +99,26 @@
           "san": "dxc3",
           "player": "GM / Tournament",
           "counter_tip": "กินคืนด้วย Nxc3 แล้วส่ง Bc4-Nf3"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
         }
       ]
     },
@@ -68,7 +128,34 @@
       "must_memorize": true,
       "coach_speech": "เอาม้า Nxc3 ออกมาอย่างรวดเร็ว ได้เปรียบเรื่องการพัฒนาหมาก",
       "next_plan": "ส่ง Bc4, Nf3, O-O แล้วบุก",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 (Ruy Lopez) หรือ Bc4"
+        }
+      ]
     }
   }
 }

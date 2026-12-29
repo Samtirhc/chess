@@ -25,6 +25,21 @@
           "san": "d4",
           "player": "GM / Tournament",
           "counter_tip": "ดัน d5 ท้าทาย e4 ทันที"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ดัน d5 ท้าทาย e4 ทันที"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ดัน d5 ท้าทาย e4 ทันที"
         }
       ]
     },
@@ -42,6 +57,21 @@
           "san": "e5",
           "player": "GM / Tournament",
           "counter_tip": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที"
+        },
+        {
+          "san": "Ne2",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที"
         }
       ]
     },
@@ -51,7 +81,29 @@
       "must_memorize": true,
       "coach_speech": "หัวใจของ French Defense! โจมตีฐานเบี้ย d4 ของขาวทันที",
       "next_plan": "ส่ง Nc6, Qb6 กดดันจุด d4 ต่อเนื่อง",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง Nc6, Qb6 กดดันจุด d4 ต่อเนื่อง"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง Nc6, Qb6 กดดันจุด d4 ต่อเนื่อง"
+        },
+        {
+          "san": "Ne2",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง Nc6, Qb6 กดดันจุด d4 ต่อเนื่อง"
+        },
+        {
+          "san": "Ba6",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง Nc6, Qb6 กดดันจุด d4 ต่อเนื่อง"
+        }
+      ]
     }
   },
   "first_opponent_move": "e4"

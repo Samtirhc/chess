@@ -25,6 +25,21 @@
           "san": "c4",
           "player": "GM / Tournament",
           "counter_tip": "หลังขาวเดิน c4 ให้ยันด้วย e6"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลังขาวเดิน c4 ให้ยันด้วย e6"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลังขาวเดิน c4 ให้ยันด้วย e6"
+        },
+        {
+          "san": "Qd3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลังขาวเดิน c4 ให้ยันด้วย e6"
         }
       ]
     },
@@ -42,6 +57,21 @@
           "san": "Nc3",
           "player": "GM / Tournament",
           "counter_tip": "พัฒนา Nf6, Be7 และเข้าป้อมสั้น"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "พัฒนา Nf6, Be7 และเข้าป้อมสั้น"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "พัฒนา Nf6, Be7 และเข้าป้อมสั้น"
         }
       ]
     },
@@ -51,7 +81,29 @@
       "must_memorize": true,
       "coach_speech": "พัฒนาม้า Nf6 คุม e4 และ d5",
       "next_plan": "เตรียม Be7 แล้วเข้าป้อมสั้น O-O",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "Nxd5",
+          "player": "Tournament Alternative",
+          "counter_tip": "เตรียม Be7 แล้วเข้าป้อมสั้น O-O"
+        },
+        {
+          "san": "Nb5",
+          "player": "Tournament Alternative",
+          "counter_tip": "เตรียม Be7 แล้วเข้าป้อมสั้น O-O"
+        },
+        {
+          "san": "Ne4",
+          "player": "Tournament Alternative",
+          "counter_tip": "เตรียม Be7 แล้วเข้าป้อมสั้น O-O"
+        }
+      ]
     }
   },
   "first_opponent_move": "d4"

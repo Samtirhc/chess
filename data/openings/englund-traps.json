@@ -25,6 +25,21 @@
           "san": "dxe5",
           "player": "GM / Tournament",
           "counter_tip": "หลัง dxe5 ให้ส่ง Nc6 โจมตีเบี้ยคืน"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลัง dxe5 ให้ส่ง Nc6 โจมตีเบี้ยคืน"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลัง dxe5 ให้ส่ง Nc6 โจมตีเบี้ยคืน"
         }
       ]
     },
@@ -41,6 +56,21 @@
         {
           "san": "Nf3",
           "player": "GM / Tournament",
+          "counter_tip": "หลัง Nf3 ให้ส่ง Qe7 โจมตีซ้ำ"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลัง Nf3 ให้ส่ง Qe7 โจมตีซ้ำ"
+        },
+        {
+          "san": "Qxd7+",
+          "player": "Tournament Alternative",
           "counter_tip": "หลัง Nf3 ให้ส่ง Qe7 โจมตีซ้ำ"
         }
       ]
@@ -59,6 +89,21 @@
           "san": "Bf4",
           "player": "GM / Tournament",
           "counter_tip": "หลัง Bf4 ให้เดิน Qb4+ ลักไก่กิน b2 และ b4 พร้อมกัน!"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "Ng5",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลัง Bf4 ให้เดิน Qb4+ ลักไก่กิน b2 และ b4 พร้อมกัน!"
+        },
+        {
+          "san": "Nh4",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลัง Bf4 ให้เดิน Qb4+ ลักไก่กิน b2 และ b4 พร้อมกัน!"
         }
       ]
     },
@@ -68,7 +113,29 @@
       "must_memorize": true,
       "coach_speech": "รุกคิงพร้อมโจมตี b2 และบิชอป f4! ขาวต้องเสียหมากแน่นอน",
       "next_plan": "ถ้าขาวปิดด้วย Bd2 ให้กิน Qxb2 ชนะทันที!",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "Bd2",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถ้าขาวปิดด้วย Bd2 ให้กิน Qxb2 ชนะทันที!"
+        },
+        {
+          "san": "Nfd2",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถ้าขาวปิดด้วย Bd2 ให้กิน Qxb2 ชนะทันที!"
+        },
+        {
+          "san": "Qd2",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถ้าขาวปิดด้วย Bd2 ให้กิน Qxb2 ชนะทันที!"
+        },
+        {
+          "san": "Nc3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถ้าขาวปิดด้วย Bd2 ให้กิน Qxb2 ชนะทันที!"
+        }
+      ]
     }
   },
   "first_opponent_move": "d4"

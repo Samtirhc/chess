@@ -25,6 +25,26 @@
           "san": "d5",
           "player": "GM / Tournament",
           "counter_tip": "เตรียมส่งบิชอป Bf4 ออกมาก่อนปิดประตูด้วย e3"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
         }
       ]
     },
@@ -42,6 +62,26 @@
           "san": "Nf6",
           "player": "GM / Tournament",
           "counter_tip": "สร้างสามเหลี่ยมเบี้ย e3 และ c3"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
         }
       ]
     },
@@ -59,6 +99,26 @@
           "san": "e6",
           "player": "GM / Tournament",
           "counter_tip": "พัฒนาม้า Nf3 และ c3 เพื่อคุมกลางกระดาน"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 (Ruy Lopez) หรือ Bc4"
         }
       ]
     },
@@ -68,7 +128,34 @@
       "must_memorize": false,
       "coach_speech": "พัฒนาม้า Nf3 คุมช่อง e5 และเตรียมเข้าป้อมสั้น",
       "next_plan": "เข้าป้อมสั้น O-O แล้ววางแผนบุกฝั่งคิง",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 (Ruy Lopez) หรือ Bc4"
+        },
+        {
+          "san": "Bc5",
+          "player": "Giuoco Piano",
+          "counter_tip": "ดำส่งบิชอปสู้: เดิน c3 เตรียมดัน d4 หรือ b4 (Evans Gambit)"
+        }
+      ]
     }
   }
 }

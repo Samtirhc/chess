@@ -25,6 +25,21 @@
           "san": "exd5",
           "player": "GM / Tournament",
           "counter_tip": "หลัง exd5 ให้เอาควีนกินคืน Qxd5"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลัง exd5 ให้เอาควีนกินคืน Qxd5"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลัง exd5 ให้เอาควีนกินคืน Qxd5"
         }
       ]
     },
@@ -42,6 +57,21 @@
           "san": "Nc3",
           "player": "GM / Tournament",
           "counter_tip": "ถอย Qa5 เพื่อ Pin ม้า c3"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถอย Qa5 เพื่อ Pin ม้า c3"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถอย Qa5 เพื่อ Pin ม้า c3"
+        },
+        {
+          "san": "Ne2",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถอย Qa5 เพื่อ Pin ม้า c3"
         }
       ]
     },
@@ -51,7 +81,29 @@
       "must_memorize": true,
       "coach_speech": "ถอยควีนมาที่ a5 ปลอดภัยและยังกดดันฝั่งควีนขาว",
       "next_plan": "พัฒนา Nf6, Bf5/Bg4 และ c6",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "Nd5",
+          "player": "Tournament Alternative",
+          "counter_tip": "พัฒนา Nf6, Bf5/Bg4 และ c6"
+        },
+        {
+          "san": "Nb5",
+          "player": "Tournament Alternative",
+          "counter_tip": "พัฒนา Nf6, Bf5/Bg4 และ c6"
+        },
+        {
+          "san": "Ne4",
+          "player": "Tournament Alternative",
+          "counter_tip": "พัฒนา Nf6, Bf5/Bg4 และ c6"
+        },
+        {
+          "san": "Na4",
+          "player": "Tournament Alternative",
+          "counter_tip": "พัฒนา Nf6, Bf5/Bg4 และ c6"
+        }
+      ]
     }
   },
   "first_opponent_move": "e4"

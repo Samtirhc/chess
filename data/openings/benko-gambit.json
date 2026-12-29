@@ -25,6 +25,21 @@
           "san": "c4",
           "player": "GM / Tournament",
           "counter_tip": "เตรียมดัน c5"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "เตรียมดัน c5"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "เตรียมดัน c5"
         }
       ]
     },
@@ -41,6 +56,21 @@
         {
           "san": "d5",
           "player": "GM / Tournament",
+          "counter_tip": "หลังขาวดัน d5 ให้เดิน b5!"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลังขาวดัน d5 ให้เดิน b5!"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลังขาวดัน d5 ให้เดิน b5!"
+        },
+        {
+          "san": "Qa4",
+          "player": "Tournament Alternative",
           "counter_tip": "หลังขาวดัน d5 ให้เดิน b5!"
         }
       ]
@@ -59,6 +89,21 @@
           "san": "cxb5",
           "player": "GM / Tournament",
           "counter_tip": "หลัง cxb5 ให้เดิน a6 กินเปิดไฟล์"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลัง cxb5 ให้เดิน a6 กินเปิดไฟล์"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลัง cxb5 ให้เดิน a6 กินเปิดไฟล์"
+        },
+        {
+          "san": "Qd4",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลัง cxb5 ให้เดิน a6 กินเปิดไฟล์"
         }
       ]
     },
@@ -68,7 +113,29 @@
       "must_memorize": true,
       "coach_speech": "เดิน a6 เปิดไฟล์ a และ b ให้เรือดำทำงานระยะยาว",
       "next_plan": "ส่ง g6-Bg7 และวางเรือที่ b8-a8",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง g6-Bg7 และวางเรือที่ b8-a8"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง g6-Bg7 และวางเรือที่ b8-a8"
+        },
+        {
+          "san": "Qd4",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง g6-Bg7 และวางเรือที่ b8-a8"
+        },
+        {
+          "san": "Qa4",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง g6-Bg7 และวางเรือที่ b8-a8"
+        }
+      ]
     }
   },
   "first_opponent_move": "d4"

@@ -25,6 +25,26 @@
           "san": "Nf6",
           "player": "GM / Tournament",
           "counter_tip": "เตรียมเดิน c4 และ g3"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
         }
       ]
     },
@@ -42,6 +62,26 @@
           "san": "e6",
           "player": "GM / Tournament",
           "counter_tip": "เตรียม Fianchetto บิชอปที่ g2"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
         }
       ]
     },
@@ -59,6 +99,26 @@
           "san": "d5",
           "player": "GM / Tournament",
           "counter_tip": "ส่ง Bg2 แล้วเข้าป้อมสั้น"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 (Ruy Lopez) หรือ Bc4"
         }
       ]
     },
@@ -68,7 +128,34 @@
       "must_memorize": true,
       "coach_speech": "บิชอป Bg2 ทรงพลังมาก กดดันเบี้ย d5 และฝั่งควีนของดำตลอดเกม",
       "next_plan": "เข้าป้อมสั้น O-O แล้วเล่น Qc2",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 (Ruy Lopez) หรือ Bc4"
+        },
+        {
+          "san": "dxc4",
+          "player": "Queen's Gambit Accepted",
+          "counter_tip": "ดำกินเบี้ย c4: เดิน e3 หรือ e4 เพื่อชิงเบี้ยคืนและยึดศูนย์กลาง"
+        }
+      ]
     }
   }
 }

@@ -20,6 +20,21 @@
           "san": "d4",
           "player": "GM / Tournament",
           "counter_tip": "ตาต่อไปดัน d5 ท้าทายเบี้ย e4 ของขาวทันที"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ตาต่อไปดัน d5 ท้าทายเบี้ย e4 ของขาวทันที"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ตาต่อไปดัน d5 ท้าทายเบี้ย e4 ของขาวทันที"
         }
       ]
     },
@@ -36,6 +51,21 @@
         {
           "san": "Nc3",
           "player": "GM / Tournament",
+          "counter_tip": "ถ้าขาวเดิน Nc3 ป้องกัน e4 ให้เรากิน dxe4 เพื่อเปิดทางให้บิชอป"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "ถ้าขาวเดิน Nc3 ป้องกัน e4 ให้เรากิน dxe4 เพื่อเปิดทางให้บิชอป"
+        },
+        {
+          "san": "Nf3",
+          "player": "Tournament Alternative",
           "counter_tip": "ถ้าขาวเดิน Nc3 ป้องกัน e4 ให้เรากิน dxe4 เพื่อเปิดทางให้บิชอป"
         }
       ]
@@ -54,6 +84,21 @@
           "san": "Nxe4",
           "player": "GM / Tournament",
           "counter_tip": "หลังขาวกินกลับ Nxe4 ให้รีบส่งบิชอป Bf5 ออกมาคุมช่องสำคัญทันที"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nd5",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลังขาวกินกลับ Nxe4 ให้รีบส่งบิชอป Bf5 ออกมาคุมช่องสำคัญทันที"
+        },
+        {
+          "san": "Nb5",
+          "player": "Tournament Alternative",
+          "counter_tip": "หลังขาวกินกลับ Nxe4 ให้รีบส่งบิชอป Bf5 ออกมาคุมช่องสำคัญทันที"
         }
       ]
     },
@@ -63,7 +108,29 @@
       "must_memorize": true,
       "coach_speech": "นี่คือตาเดินพระเอกของ Caro-Kann! ส่งบิชอป Bf5 ออกมาไล่ม้าขาวก่อนที่จะปิดประตูด้วย e6",
       "next_plan": "เมื่อม้าขาวถอย ให้เดิน e6, Nd7, Ngf6 เพื่อพัฒนาหมากให้ครบและเข้าป้อมสั้น",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6+",
+          "player": "Tournament Alternative",
+          "counter_tip": "เมื่อม้าขาวถอย ให้เดิน e6, Nd7, Ngf6 เพื่อพัฒนาหมากให้ครบและเข้าป้อมสั้น"
+        },
+        {
+          "san": "Nd6+",
+          "player": "Tournament Alternative",
+          "counter_tip": "เมื่อม้าขาวถอย ให้เดิน e6, Nd7, Ngf6 เพื่อพัฒนาหมากให้ครบและเข้าป้อมสั้น"
+        },
+        {
+          "san": "Ng5",
+          "player": "Tournament Alternative",
+          "counter_tip": "เมื่อม้าขาวถอย ให้เดิน e6, Nd7, Ngf6 เพื่อพัฒนาหมากให้ครบและเข้าป้อมสั้น"
+        }
+      ]
     }
   }
 }

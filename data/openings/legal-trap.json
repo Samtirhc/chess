@@ -25,6 +25,26 @@
           "san": "e5",
           "player": "GM / Tournament",
           "counter_tip": "พัฒนาม้า Nf3"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
         }
       ]
     },
@@ -42,6 +62,26 @@
           "san": "d6",
           "player": "GM / Tournament",
           "counter_tip": "ส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
         }
       ]
     },
@@ -59,6 +99,26 @@
           "san": "Bg4",
           "player": "GM / Tournament",
           "counter_tip": "พัฒนาม้า Nc3"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
         }
       ]
     },
@@ -76,6 +136,26 @@
           "san": "g6",
           "player": "GM / Tournament",
           "counter_tip": "ถ้าดำเดิน g6 หรือ h6 ให้สละควีน Nxe5!"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
         }
       ]
     },
@@ -85,7 +165,34 @@
       "must_memorize": true,
       "coach_speech": "Legal Trap! สละควีนให้ดำกิน Bxd1 เพื่อแลกกับการรุกฆาตใน 2 ตาด้วย Bxf7+!",
       "next_plan": "หลัง Bxd1 ให้เดิน Bxf7+ แล้ว Nd5#",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 (Ruy Lopez) หรือ Bc4"
+        }
+      ]
     }
   }
 }

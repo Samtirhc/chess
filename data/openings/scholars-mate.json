@@ -25,6 +25,26 @@
           "san": "e5",
           "player": "GM / Tournament",
           "counter_tip": "ส่ง Qh5 หรือ Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
         }
       ]
     },
@@ -42,6 +62,26 @@
           "san": "Nc6",
           "player": "GM / Tournament",
           "counter_tip": "ถ้าดำเดิน Nc6 กัน e5 ให้ส่ง Bc4 ทันที"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
         }
       ]
     },
@@ -59,6 +99,26 @@
           "san": "Nf6",
           "player": "GM / Tournament",
           "counter_tip": "ถ้าดำเดิน Nf6 ให้กิน Qxf7# รุกฆาต!"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Bc5",
+          "player": "Giuoco Piano",
+          "counter_tip": "ดำส่งบิชอปสู้: เดิน c3 เตรียมดัน d4 หรือ b4 (Evans Gambit)"
+        },
+        {
+          "san": "g6",
+          "player": "Fianchetto / Dragon",
+          "counter_tip": "ดำเตรียม Bg7: ส่ง Be3-Qd2 เตรียมบุกฝั่งคิง"
+        },
+        {
+          "san": "a6",
+          "player": "Morphy Defense",
+          "counter_tip": "ดำไล่บิชอป: ถอย Ba4 เพื่อรักษาแรงกดดันบนแนวทแยง"
         }
       ]
     },
@@ -68,7 +128,8 @@
       "must_memorize": true,
       "coach_speech": "รุกฆาต (Checkmate)! นี่คือเหตุผลที่ต้องระวังจุดอ่อน f7 ในช่วงเปิดเกม",
       "next_plan": "ฝึกวิธีกันกับดักนี้ไว้ด้วยเช่นกัน",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": []
     }
   }
 }

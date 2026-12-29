@@ -25,6 +25,21 @@
           "san": "Nf3",
           "player": "GM / Tournament",
           "counter_tip": "พัฒนา d6 และ g6"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "Nh3",
+          "player": "Tournament Alternative",
+          "counter_tip": "พัฒนา d6 และ g6"
+        },
+        {
+          "san": "Ne2",
+          "player": "Tournament Alternative",
+          "counter_tip": "พัฒนา d6 และ g6"
         }
       ]
     },
@@ -41,6 +56,21 @@
         {
           "san": "d4",
           "player": "GM / Tournament",
+          "counter_tip": "เตรียม g6-Bg7"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "Ng5",
+          "player": "Tournament Alternative",
+          "counter_tip": "เตรียม g6-Bg7"
+        },
+        {
+          "san": "Ne5",
+          "player": "Tournament Alternative",
           "counter_tip": "เตรียม g6-Bg7"
         }
       ]
@@ -59,6 +89,21 @@
           "san": "Nxd4",
           "player": "GM / Tournament",
           "counter_tip": "พัฒนา Nf6 และ g6"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "Ng5",
+          "player": "Tournament Alternative",
+          "counter_tip": "พัฒนา Nf6 และ g6"
+        },
+        {
+          "san": "Ne5",
+          "player": "Tournament Alternative",
+          "counter_tip": "พัฒนา Nf6 และ g6"
         }
       ]
     },
@@ -76,6 +121,21 @@
           "san": "Nc3",
           "player": "GM / Tournament",
           "counter_tip": "เตรียม g6 เพื่อส่งบิชอป Dragon"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 (Ruy Lopez) หรือ Bc4"
+        },
+        {
+          "san": "Ne6",
+          "player": "Tournament Alternative",
+          "counter_tip": "เตรียม g6 เพื่อส่งบิชอป Dragon"
         }
       ]
     },
@@ -85,7 +145,29 @@
       "must_memorize": true,
       "coach_speech": "เตรียมส่งบิชอป Bg7 (Dragon Bishop) คุมแนวทแยงยาว!",
       "next_plan": "ส่ง Bg7 แล้วเข้าป้อมสั้น O-O",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 (Ruy Lopez) หรือ Bc4"
+        },
+        {
+          "san": "Ne6",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง Bg7 แล้วเข้าป้อมสั้น O-O"
+        },
+        {
+          "san": "Nf5",
+          "player": "Tournament Alternative",
+          "counter_tip": "ส่ง Bg7 แล้วเข้าป้อมสั้น O-O"
+        }
+      ]
     }
   },
   "first_opponent_move": "e4"

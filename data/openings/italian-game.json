@@ -25,6 +25,26 @@
           "san": "e5",
           "player": "GM / Tournament",
           "counter_tip": "เตรียมส่งม้า Nf3 ไล่เบี้ย e5"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
         }
       ]
     },
@@ -42,6 +62,26 @@
           "san": "Nc6",
           "player": "GM / Tournament",
           "counter_tip": "รอดูดำเดิน Nc6 แล้วส่งบิชอป Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
         }
       ]
     },
@@ -59,6 +99,26 @@
           "san": "Bc5",
           "player": "GM / Tournament",
           "counter_tip": "เตรียมเข้าป้อมสั้น O-O และดัน d3 หรือ c3"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
+        },
+        {
+          "san": "g6",
+          "player": "Fianchetto / Dragon",
+          "counter_tip": "ดำเตรียม Bg7: ส่ง Be3-Qd2 เตรียมบุกฝั่งคิง"
+        },
+        {
+          "san": "a6",
+          "player": "Morphy Defense",
+          "counter_tip": "ดำไล่บิชอป: ถอย Ba4 เพื่อรักษาแรงกดดันบนแนวทแยง"
         }
       ]
     },
@@ -68,7 +128,34 @@
       "must_memorize": false,
       "coach_speech": "เดิน c3 เตรียมดัน d4 เพื่อยึดศูนย์กลางเต็มรูปแบบ",
       "next_plan": "ดัน d4 ในตาต่อไปเพื่อเปิดเกมรุก",
-      "opponent_replies": []
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
+        },
+        {
+          "san": "g6",
+          "player": "Fianchetto / Dragon",
+          "counter_tip": "ดำเตรียม Bg7: ส่ง Be3-Qd2 เตรียมบุกฝั่งคิง"
+        },
+        {
+          "san": "a6",
+          "player": "Morphy Defense",
+          "counter_tip": "ดำไล่บิชอป: ถอย Ba4 เพื่อรักษาแรงกดดันบนแนวทแยง"
+        },
+        {
+          "san": "f5",
+          "player": "Dutch / Aggressive",
+          "counter_tip": "ดำบุกปีกคิง: คุมช่อง e5 และพัฒนา g3-Bg2"
+        }
+      ]
     }
   }
 }

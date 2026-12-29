@@ -20,6 +20,26 @@
           "san": "d5",
           "player": "GM / Tournament",
           "counter_tip": "รอดูว่าดำจะตอบ d5 หรือไม่ ถ้าดำเดิน d5 เราจะยื่นเบี้ย c4 ไปท้าทาย"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD Structure",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
         }
       ]
     },
@@ -37,6 +57,26 @@
           "san": "e6",
           "player": "GM / Tournament",
           "counter_tip": "ถ้าดำไม่กิน (เดิน e6) ให้พัฒนาม้า Nc3 กดดันจุด d5 ต่อเนื่อง"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
         }
       ]
     },
@@ -54,6 +94,26 @@
           "san": "Nf6",
           "player": "GM / Tournament",
           "counter_tip": "เตรียมส่งบิชอป Bg5 ออกมา Pin ม้า f6 ของดำ"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 (Ruy Lopez) หรือ Bc4"
         }
       ]
     },
@@ -71,6 +131,26 @@
           "san": "Nbd7",
           "player": "GM / Tournament",
           "counter_tip": "ระวัง! ถ้าดำเดิน Nbd7 อย่าเผลอกินเบี้ย d5 แล้วกินม้า f6 ง่ายๆ เพราะมีกับดัก Elephant Trap รออยู่"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 (Ruy Lopez) หรือ Bc4"
         }
       ]
     },
@@ -88,6 +168,26 @@
           "san": "exd5",
           "player": "GM / Tournament",
           "counter_tip": "หลังจากดำกินกลับ exd5 ห้ามโลภกินเบี้ย d5 ด้วยม้า (Nxd5) เด็ดขาด!"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "Bc5",
+          "player": "Giuoco Piano",
+          "counter_tip": "ดำส่งบิชอปสู้: เดิน c3 เตรียมดัน d4 หรือ b4 (Evans Gambit)"
         }
       ]
     },
@@ -105,6 +205,26 @@
           "san": "Nxd5",
           "player": "GM / Tournament",
           "counter_tip": "ดำจะเดิน Nxd5 แลกม้า แล้วถ้าเรากินควีน Bxd8 ดำจะรุกฆาตชิงควีนคืนด้วย Bb4+"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "Bc5",
+          "player": "Giuoco Piano",
+          "counter_tip": "ดำส่งบิชอปสู้: เดิน c3 เตรียมดัน d4 หรือ b4 (Evans Gambit)"
+        },
+        {
+          "san": "g6",
+          "player": "Fianchetto / Dragon",
+          "counter_tip": "ดำเตรียม Bg7: ส่ง Be3-Qd2 เตรียมบุกฝั่งคิง"
         }
       ]
     },
@@ -122,6 +242,26 @@
           "san": "Bb4+",
           "player": "GM / Tournament",
           "counter_tip": "ดำจะเดิน Bb4+ แล้วกินควีนเราคืน ทำให้ขาวเสียหมากฟรี 1 ตัว!"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense (GM Favorite)",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+        },
+        {
+          "san": "Bc5",
+          "player": "Giuoco Piano",
+          "counter_tip": "ดำส่งบิชอปสู้: เดิน c3 เตรียมดัน d4 หรือ b4 (Evans Gambit)"
+        },
+        {
+          "san": "g6",
+          "player": "Fianchetto / Dragon",
+          "counter_tip": "ดำเตรียม Bg7: ส่ง Be3-Qd2 เตรียมบุกฝั่งคิง"
         }
       ]
     }
