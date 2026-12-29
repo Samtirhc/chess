@@ -239,6 +239,8 @@ const App = (() => {
   }
 
   function detectCoachTrigger(moveObj, f) {
+    const coachMode = document.getElementById("select-coach-mode")?.value || "hybrid";
+    if (coachMode === "polite") return null; // Mode 4: Polite = no auto-triggers
     if (!document.getElementById("toggle-auto-coach")?.checked) return null;
     const evalTriggerOn = document.getElementById("toggle-eval-trigger")?.checked !== false;
 
@@ -406,59 +408,62 @@ const App = (() => {
     totalPlayerMoves++;
     const normFen = normalizeFen(game.fen());
     updateMoveHistory();
-    Engine.evaluate(game.fen());
-
-    const currentEval = Engine.getEval();
-    const pColorChar = currentOpening?.player_color === "b" ? "b" : "w";
-    lastTelemetry = buildVerifiedMoveFacts(gameBefore, move, game, prevEval, currentEval, pColorChar);
-    const triggerTag = detectCoachTrigger(move, lastTelemetry);
 
     const node = currentOpening?.nodes?.[normFen];
-    if (node && !triggerTag) {
-      inBookMoves++;
-      updateAccuracy();
-      const badge = node.must_memorize ? `${node.tag} • ต้องจำ!` : node.tag;
-      const mood = node.tag === "Trap Alert" ? "⚠" : "☺";
-      Coach.renderCoach(node.coach_speech, node.next_plan, badge, "Local Theory • 0 Tokens", mood);
-    } else if (triggerTag) {
-      if (node) inBookMoves++;
-      updateAccuracy();
-      Coach.explainWithGemini(game.fen(), move.san, currentEval.toFixed(1), Engine.getBestMove(), lastTelemetry, triggerTag);
-    } else {
-      updateAccuracy();
-      Coach.renderCoach(
-        `เดิน ${move.san} (นอกตำราหลัก) — กด "✦ Explain (AI)" หากต้องการให้โค้ชวิเคราะห์ตานี้`,
-        "",
-        "Off-Book",
-        "Local Check • 0 Tokens",
-        "AI"
-      );
-    }
+    const pColorChar = currentOpening?.player_color === "b" ? "b" : "w";
 
-    if (node && node.opponent_replies && node.opponent_replies.length > 0 && oppMode !== "manual") {
-      if (oppMode.startsWith("sf-")) {
-        playStockfishReply(oppMode);
+    // Wait for Stockfish evaluation to settle before running telemetry & AI triggers
+    Engine.evaluate(game.fen(), 10, (settledBestMove) => {
+      const currentEval = Engine.getEval();
+      lastTelemetry = buildVerifiedMoveFacts(gameBefore, move, game, prevEval, currentEval, pColorChar);
+      const triggerTag = detectCoachTrigger(move, lastTelemetry);
+
+      if (node && !triggerTag) {
+        inBookMoves++;
+        updateAccuracy();
+        const badge = node.must_memorize ? `${node.tag} • ต้องจำ!` : node.tag;
+        const mood = node.tag === "Trap Alert" ? "⚠" : "☺";
+        Coach.renderCoach(node.coach_speech, node.next_plan, badge, "Local Theory • 0 Tokens", mood);
+      } else if (triggerTag) {
+        if (node) inBookMoves++;
+        updateAccuracy();
+        Coach.explainWithGemini(game.fen(), move.san, currentEval.toFixed(1), settledBestMove, lastTelemetry, triggerTag);
       } else {
-        const trapMode = document.getElementById("toggle-trap-mode").checked;
-        const reply = trapMode
-          ? node.opponent_replies[Math.floor(Math.random() * node.opponent_replies.length)]
-          : node.opponent_replies[0];
-
-        setTimeout(() => {
-          game.move(reply);
-          board.position(game.fen());
-          updateMoveHistory();
-          Engine.evaluate(game.fen());
-        }, 400);
+        updateAccuracy();
+        Coach.renderCoach(
+          `เดิน ${move.san} (นอกตำราหลัก) — กด "✦ Explain (AI)" หากต้องการให้โค้ชวิเคราะห์ตานี้`,
+          "",
+          "Off-Book",
+          "Local Check • 0 Tokens",
+          "AI"
+        );
       }
-    } else if (!node && oppMode.startsWith("sf-")) {
-      playStockfishReply(oppMode);
-    } else if (node && (!node.opponent_replies || node.opponent_replies.length === 0) && currentOpening.takeaways?.length > 0 && !triggerTag) {
-      const summary = "สรุป 3 ข้อสำคัญ: " + currentOpening.takeaways.join(" | ");
-      Coach.renderCoach(node.coach_speech, summary, "จบสายทฤษฎี!", "Local Theory • 0 Tokens", "★");
-    }
 
-    prevEval = currentEval;
+      if (node && node.opponent_replies && node.opponent_replies.length > 0 && oppMode !== "manual") {
+        if (oppMode.startsWith("sf-")) {
+          playStockfishReply(oppMode);
+        } else {
+          const trapMode = document.getElementById("toggle-trap-mode").checked;
+          const reply = trapMode
+            ? node.opponent_replies[Math.floor(Math.random() * node.opponent_replies.length)]
+            : node.opponent_replies[0];
+
+          setTimeout(() => {
+            game.move(reply);
+            board.position(game.fen());
+            updateMoveHistory();
+            Engine.evaluate(game.fen(), 10);
+          }, 400);
+        }
+      } else if (!node && oppMode.startsWith("sf-")) {
+        playStockfishReply(oppMode);
+      } else if (node && (!node.opponent_replies || node.opponent_replies.length === 0) && currentOpening.takeaways?.length > 0 && !triggerTag) {
+        const summary = "สรุป 3 ข้อสำคัญ: " + currentOpening.takeaways.join(" | ");
+        Coach.renderCoach(node.coach_speech, summary, "จบสายทฤษฎี!", "Local Theory • 0 Tokens", "★");
+      }
+
+      prevEval = currentEval;
+    });
   }
 
   function playStockfishReply(oppMode) {

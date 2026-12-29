@@ -119,7 +119,8 @@ pgn: ${f.pgn}`;
       return;
     }
 
-    const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}_${triggerTag}_${lang}`;
+    const coachMode = document.getElementById("select-coach-mode")?.value || "hybrid";
+    const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}_${triggerTag}_${coachMode}_${lang}`;
     const cached = localStorage.getItem(cacheKey);
     if (cached) {
       renderCoach(cached, "", triggerTag, "Gemini Cache • 0 Tokens", "☺");
@@ -130,11 +131,17 @@ pgn: ${f.pgn}`;
 
     const verifiedBlock = buildVerifiedBlock(facts, bestMove);
     const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
+    const modeInstructions = {
+      roast: "PERSONA: 100% Gordon Ramsay Hell's Kitchen! Roast the player brutally and hilariously (raw chicken, donkey, wake up!) while still obeying VERIFIED_FACTS.",
+      hybrid: "TONE LOCK: If evalDeltaUser >= 0 or materialSwingUser > 0, praise/hype the user (GothamChess style). Only roast (Gordon Ramsay style) if evalDeltaUser <= -1.2 or evalAfterUser <= -1.5.",
+      gotham: "PERSONA: 100% Levy Rozman (GothamChess) on YouTube! Maximum hype, chess memes (THE ROOOOOOK, Danger levels, Botez Gambit, Smash the center), energetic and fun.",
+      polite: "PERSONA: Polite, calm, encouraging classic chess coach. Zero roasting. Clearly explain pros, cons, and the next plan."
+    };
     const prompt = `VERIFIED_FACTS:
 ${verifiedBlock}
 
 CRITICAL GROUNDING RULE: VERIFIED_FACTS is 100% computed by Stockfish & chess.js. You MUST obey factSentence and netTradeOutcome strictly. NEVER invent captures, lost pieces, or blunders that contradict VERIFIED_FACTS. Do NOT re-calculate captures from the FEN string.
-TONE LOCK: If evalDeltaUser >= 0 or materialSwingUser > 0, praise/hype the user (GothamChess style). Only roast the user (Gordon Ramsay style) if evalDeltaUser <= -1.2 or evalAfterUser <= -1.5.
+${modeInstructions[coachMode] || modeInstructions.hybrid}
 SILENT FACT CHECK: Before writing your reply, verify that every piece name, square, and capture you mention matches VERIFIED_FACTS.
 Respond ONLY in ${outLang}, 2-3 punchy sentences. NO markdown, NO asterisks (*), NO hashtags (#).
 Trigger: ${triggerTag}
