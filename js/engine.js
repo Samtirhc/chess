@@ -5,6 +5,7 @@ const Engine = (() => {
   let currentEval = 0.0; // in pawns, positive = White advantage
   let bestMove = null;
   let onEvalCallback = null;
+  let onBestMoveCallback = null;
 
   function init(onEval) {
     onEvalCallback = onEval;
@@ -27,6 +28,11 @@ const Engine = (() => {
         } else if (line.startsWith("bestmove")) {
           const parts = line.split(" ");
           bestMove = parts[1] || null;
+          if (onBestMoveCallback && bestMove && bestMove !== "(none)") {
+            const cb = onBestMoveCallback;
+            onBestMoveCallback = null;
+            cb(bestMove);
+          }
         }
       };
 
@@ -53,8 +59,10 @@ const Engine = (() => {
     }
   }
 
-  function evaluate(fen, depth = 12) {
+  function evaluate(fen, depth = 12, onBestMove = null) {
     if (!worker || !isReady) return;
+    bestMove = null;
+    onBestMoveCallback = onBestMove;
     worker.postMessage("stop");
     worker.postMessage(`position fen ${fen}`);
     worker.postMessage(`go depth ${depth}`);

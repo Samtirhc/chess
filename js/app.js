@@ -220,7 +220,6 @@ const App = (() => {
       Coach.renderCoach(node.coach_speech, node.next_plan, badge, "Local Theory • 0 Tokens", mood);
 
       if (node.opponent_replies && node.opponent_replies.length > 0 && oppMode !== "manual") {
-        const oppMode = document.getElementById("select-opponent")?.value || "theory";
         if (oppMode.startsWith("sf-")) {
           playStockfishReply(oppMode);
         } else {
@@ -266,19 +265,18 @@ const App = (() => {
   }
 
   function playStockfishReply(oppMode) {
-    const depthMap = { "sf-easy": 3, "sf-medium": 8, "sf-hard": 14 };
+    const depthMap = { "sf-easy": 3, "sf-medium": 8, "sf-hard": 13 };
     const depth = depthMap[oppMode] || 8;
-    Engine.evaluate(game.fen(), depth);
-    setTimeout(() => {
-      if (game.game_over()) return;
-      const bm = Engine.getBestMove();
+    const expectedTurn = game.turn();
+    Engine.evaluate(game.fen(), depth, (bm) => {
+      if (game.game_over() || game.turn() !== expectedTurn) return;
       if (bm && bm.length >= 4) {
         game.move({ from: bm.slice(0, 2), to: bm.slice(2, 4), promotion: "q" });
         board.position(game.fen());
         updateMoveHistory();
         Engine.evaluate(game.fen(), 12);
       }
-    }, 650);
+    });
   }
 
   function updateEvalBar(evalScore) {
