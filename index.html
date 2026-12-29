@@ -15,7 +15,7 @@
       <span class="brand-icon">♞</span>
       <span class="brand-title">AI Chess Coach</span>
       <span class="badge-mono">0-Token Hybrid</span>
-      <span class="badge-mono" title="Updated files">v3.0: anti-hallucination, coach_v3, eval-toggle</span>
+      <span class="badge-mono" title="Updated files">v3.2: app (sync-eval-before-ai)</span>
     </div>
     <div class="topbar-actions" style="display:flex;gap:6px;flex-wrap:wrap;">
       <button id="btn-voice" class="btn btn-secondary" title="Toggle AI Voice">🔊 Voice</button>
@@ -92,6 +92,14 @@
             <option value="sf-easy">บอท: ง่าย (33%)</option>
             <option value="sf-medium">บอท: กลาง (66%)</option>
             <option value="sf-hard">บอท: ยาก (100% / Best)</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 8px;">
+          <select id="select-coach-mode" class="input-mono" aria-label="Coach Persona Mode">
+            <option value="hybrid">โค้ช: Gotham x Ramsay (แบบปัจจุบัน)</option>
+            <option value="roast">โค้ช: 1. ด่าหยาบ 100% (Gordon Ramsay)</option>
+            <option value="gotham">โค้ช: 3. GothamChess 100% (สายมีม)</option>
+            <option value="polite">โค้ช: 4. สุภาพ 100% (ไม่เด้งออโต้)</option>
           </select>
         </div>
         <p id="opening-overview" class="overview-text"></p>
