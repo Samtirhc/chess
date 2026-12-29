@@ -17,9 +17,14 @@ const App = (() => {
 
   async function init() {
     initBoard();
-    Engine.init(updateEvalBar);
-    await loadCurriculum();
     bindEvents();
+    Engine.init(updateEvalBar);
+    try {
+      await loadCurriculum();
+    } catch (err) {
+      console.error("Failed to load curriculum:", err);
+      Coach.renderCoach("โหลดสารบัญบทเรียนไม่สำเร็จ กรุณาตรวจสอบโฟลเดอร์ data/ บน GitHub", "", "Load Error", "System", "!");
+    }
   }
 
   function initBoard() {
