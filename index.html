@@ -15,11 +15,12 @@
       <span class="brand-icon">♞</span>
       <span class="brand-title">AI Chess Coach</span>
       <span class="badge-mono">0-Token Hybrid</span>
-      <span class="badge-mono" title="Updated files">v2.2: index, style, engine, app</span>
+      <span class="badge-mono" title="Updated files">v2.3: index, style, coach, app, 165-openings</span>
     </div>
-    <div class="topbar-actions" style="display:flex;gap:8px;">
+    <div class="topbar-actions" style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button id="btn-voice" class="btn btn-secondary" title="Toggle AI Voice">🔊 Voice</button>
       <button id="btn-lang" class="btn btn-secondary" title="Switch Language">EN / TH</button>
-      <button id="btn-settings" class="btn btn-secondary" title="API Settings">⚙ Settings</button>
+      <button id="btn-settings" class="btn btn-secondary" title="API Settings">⚙</button>
     </div>
   </header>
 
@@ -119,6 +120,21 @@
       </div>
     </aside>
   </main>
+
+  <!-- Pawn Promotion Modal -->
+  <div id="promo-modal" class="modal hidden">
+    <div class="modal-content" style="max-width: 320px; text-align: center;">
+      <div class="modal-header" style="justify-content: center;">
+        <h3>เลือกตัวหมากโปรโมท (Promote)</h3>
+      </div>
+      <div class="promo-grid">
+        <button class="btn btn-secondary promo-btn" data-piece="q">♕ Queen</button>
+        <button class="btn btn-secondary promo-btn" data-piece="r">♖ Rook</button>
+        <button class="btn btn-secondary promo-btn" data-piece="b">♗ Bishop</button>
+        <button class="btn btn-secondary promo-btn" data-piece="n">♘ Knight</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Settings Modal -->
   <div id="settings-modal" class="modal hidden">
