@@ -18,10 +18,12 @@ const Coach = (() => {
     return voiceEnabled;
   }
 
-  function speak(text) {
+    function speak(text) {
     if (!voiceEnabled || !("speechSynthesis" in window) || !text) return;
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
+    const blockedChars = /[*#~`x]/gi; // i = ไม่สนตัวพิมพ์เล็ก/ใหญ่, g = ลบทุกตัวที่เจอ
+    const cleanText = text.replace(blockedChars, "");
+    const utter = new SpeechSynthesisUtterance(cleanText);
     utter.lang = lang === "en" ? "en-US" : "th-TH";
     utter.rate = 1.02;
     utter.pitch = 0.75; // Deeper male-like voice
@@ -30,6 +32,7 @@ const Coach = (() => {
     if (maleVoice) utter.voice = maleVoice;
     window.speechSynthesis.speak(utter);
   }
+
 
   function getLang() {
     return lang;
