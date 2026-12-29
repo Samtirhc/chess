@@ -3,6 +3,30 @@ const Coach = (() => {
   const CACHE_PREFIX = "chess_coach_cache_";
 
   let lang = localStorage.getItem("COACH_LANG") || "th";
+  let voiceEnabled = localStorage.getItem("COACH_VOICE") !== "false";
+
+  function isVoiceEnabled() {
+    return voiceEnabled;
+  }
+
+  function toggleVoice() {
+    voiceEnabled = !voiceEnabled;
+    localStorage.setItem("COACH_VOICE", voiceEnabled);
+    if (!voiceEnabled && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    return voiceEnabled;
+  }
+
+  function speak(text) {
+    if (!voiceEnabled || !("speechSynthesis" in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang === "en" ? "en-US" : "th-TH";
+    utter.rate = 1.08;
+    utter.pitch = 1.05;
+    window.speechSynthesis.speak(utter);
+  }
 
   function getLang() {
     return lang;
@@ -43,6 +67,7 @@ const Coach = (() => {
     if (avatarEl) avatarEl.textContent = mood;
     speechEl.textContent = speech;
     sourceEl.textContent = source;
+    speak(speech);
 
     if (plan) {
       planEl.textContent = `แผนต่อไป: ${plan}`;
@@ -162,5 +187,5 @@ const Coach = (() => {
     }
   }
 
-  return { getLang, toggleLang, getApiKey, getModel, saveSettings, clearCache, renderCoach, explainWithGemini, askCoach };
+  return { getLang, toggleLang, isVoiceEnabled, toggleVoice, getApiKey, getModel, saveSettings, clearCache, renderCoach, explainWithGemini, askCoach };
 })();

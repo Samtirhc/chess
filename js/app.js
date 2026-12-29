@@ -8,6 +8,7 @@ const App = (() => {
   let selectedSquare = null;
   let totalPlayerMoves = 0;
   let inBookMoves = 0;
+  let pendingPromotion = null;
 
   // Strip en-passant, halfmove & fullmove clocks for cross-library (chess.js / python-chess) FEN matching
   function normalizeFen(fen) {
@@ -185,8 +186,23 @@ const App = (() => {
     }
   }
 
-  function handlePlayerMove(source, target) {
-    const move = game.move({ from: source, to: target, promotion: "q" });
+  function handlePlayerMove(source, target, promoPiece = null) {
+    // Check if this move is a pawn promotion and no piece was chosen yet
+    if (!promoPiece) {
+      const piece = game.get(source);
+      const isPromoRank = (piece?.type === "p") &&
+        ((piece.color === "w" && target[1] === "8") || (piece.color === "b" && target[1] === "1"));
+      if (isPromoRank) {
+        const testMove = game.move({ from: source, to: target, promotion: "q" });
+        if (testMove === null) return "snapback";
+        game.undo();
+        pendingPromotion = { source, target };
+        document.getElementById("promo-modal").classList.remove("hidden");
+        return;
+      }
+    }
+
+    const move = game.move({ from: source, to: target, promotion: promoPiece || "q" });
     if (move === null) return "snapback";
 
     clearArrows();
@@ -349,6 +365,23 @@ const App = (() => {
 
     document.getElementById("select-opening").addEventListener("change", (e) => {
       loadOpening(e.target.value);
+    });
+
+    document.getElementById("btn-voice").textContent = Coach.isVoiceEnabled() ? "🔊 Voice" : "🔇 Muted";
+    document.getElementById("btn-voice").addEventListener("click", () => {
+      const enabled = Coach.toggleVoice();
+      document.getElementById("btn-voice").textContent = enabled ? "🔊 Voice" : "🔇 Muted";
+    });
+
+    document.querySelectorAll(".promo-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!pendingPromotion) return;
+        const { source, target } = pendingPromotion;
+        pendingPromotion = null;
+        document.getElementById("promo-modal").classList.add("hidden");
+        handlePlayerMove(source, target, btn.getAttribute("data-piece"));
+        board.position(game.fen());
+      });
     });
 
     document.getElementById("btn-lang").addEventListener("click", () => {
