@@ -1,4 +1,4 @@
-// ระบบ Click-to-Move เสริม (แยกไฟล์ ไม่กระทบโค้ดเดิม)
+// ระบบ Click-to-Move เสริม (เช็กตาเดินอัตโนมัติ ไม่กระทบโค้ดเดิม)
 $(document).ready(function () {
   let selectedSq = null;
 
@@ -12,15 +12,23 @@ $(document).ready(function () {
   `;
   document.head.appendChild(style);
 
-  // ดักจับการคลิกทุกช่องที่มี attribute data-square บนกระดาน #board
-  $(document).on("click", "#board [data-square]", function (e) {
+  // ฟังก์ชันเช็กว่าตอนนี้เป็นตาของสีอะไร ('w' = ขาว, 'b' = ดำ)
+  function getCurrentTurn() {
+    const moveCount = $("#move-history .move-pill").length;
+    return moveCount % 2 === 0 ? "w" : "b";
+  }
+
+  // ดักจับการคลิกทุกช่องบนกระดาน #board
+  $(document).on("click", "#board [data-square]", function () {
     const sq = $(this).attr("data-square");
     if (!sq) return;
 
-    // 1. ถ้ายังไม่ได้เลือกช่องต้นทาง -> ให้จำช่องนี้ไว้
+    const currentTurn = getCurrentTurn();
+    const clickedPiece = $(this).find("img").attr("data-piece"); // เช่น "wP", "bN"
+
+    // 1. ถ้ายังไม่ได้เลือกช่องต้นทาง -> เลือกได้เฉพาะตัวหมากที่เป็นตาเดินปัจจุบันเท่านั้น
     if (!selectedSq) {
-      // เช็กว่าช่องที่กดมีตัวหมากอยู่หรือไม่ (ดูจากแท็ก <img> ด้านในช่อง)
-      if ($(this).find("img").length > 0) {
+      if (clickedPiece && clickedPiece[0] === currentTurn) {
         selectedSq = sq;
         $(this).addClass("c2m-selected");
       }
@@ -29,30 +37,29 @@ $(document).ready(function () {
 
     // 2. ถ้ากดซ้ำช่องเดิม -> ยกเลิกการเลือก
     if (selectedSq === sq) {
-      $("#board [data-square]").removeClass("c2m-selected");
-      selectedSq = null;
+      clearSelection();
       return;
     }
 
-    // 3. ถ้ากดช่องที่มีตัวหมากสีเดียวกัน -> เปลี่ยนไปเลือกตัวใหม่แทน
-    const prevPiece = $(`#board [data-square="${selectedSq}"] img`).attr("data-piece");
-    const currPiece = $(this).find("img").attr("data-piece");
-    if (prevPiece && currPiece && prevPiece[0] === currPiece[0]) {
-      $("#board [data-square]").removeClass("c2m-selected");
+    // 3. ถ้ากดตัวหมากฝั่งตัวเองตัวอื่น (ที่ตรงกับตาเดินปัจจุบัน) -> เปลี่ยนไปเลือกตัวนั้นแทน
+    if (clickedPiece && clickedPiece[0] === currentTurn) {
+      clearSelection();
       selectedSq = sq;
       $(this).addClass("c2m-selected");
       return;
     }
 
-    // 4. สั่งจำลองการลากวาง (Drag & Drop) จากช่องแรกไปช่องที่สองเพื่อให้โค้ดเดิมทำงานอัตโนมัติ
+    // 4. สั่งเดินไปยังช่องเป้าหมาย
     simulateDragDrop(selectedSq, sq);
-
-    // ล้างไฮไลต์
-    $("#board [data-square]").removeClass("c2m-selected");
-    selectedSq = null;
+    clearSelection();
   });
 
-  // ฟังก์ชันจำลองการลากเมาส์ให้ chessboard.js ทำงานเหมือนลากเอง
+  function clearSelection() {
+    $("#board [data-square]").removeClass("c2m-selected");
+    selectedSq = null;
+  }
+
+  // ฟังก์ชันจำลองการลากวางให้ chessboard.js ทำงานเหมือนลากเอง
   function simulateDragDrop(fromSq, toSq) {
     const $fromImg = $(`#board [data-square="${fromSq}"] img`);
     const $toSq = $(`#board [data-square="${toSq}"]`);
