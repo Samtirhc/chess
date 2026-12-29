@@ -18,13 +18,10 @@ const Coach = (() => {
     return voiceEnabled;
   }
 
-    function speak(text) {
+  function speak(text) {
     if (!voiceEnabled || !("speechSynthesis" in window) || !text) return;
-    window.speechSynthesis.cancel(); // ตัดทุกอย่างที่ไม่ใช่ตัวอักษรไทย อังกฤษ ตัวเลข และเว้นวรรคออก
-    const cleanText = text.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9\s]/g, "");
-    const utter = new SpeechSynthesisUtterance(cleanText);
-    const blockedChars = /[*#~`x]/gi; // i = ไม่สนตัวพิมพ์เล็ก/ใหญ่, g = ลบทุกตัวที่เจอ
-    const cleanText = text.replace(blockedChars, "");
+    window.speechSynthesis.cancel();
+    const cleanText = text.replace(/[*#`]/g, "").trim();
     const utter = new SpeechSynthesisUtterance(cleanText);
     utter.lang = lang === "en" ? "en-US" : "th-TH";
     utter.rate = 1.02;
@@ -34,7 +31,6 @@ const Coach = (() => {
     if (maleVoice) utter.voice = maleVoice;
     window.speechSynthesis.speak(utter);
   }
-
 
   function getLang() {
     return lang;
@@ -119,7 +115,7 @@ const Coach = (() => {
     const bestMoveInfo = bestMove ? ` | Stockfish Best Move: ${bestMove}` : "";
     const prompt = `คุณคือ Levy Rozman (GothamChess) บน YouTube! พูดจาพลังงานสูง สนุก ดุดัน มีอารมณ์ขัน (เช่น "Danger levels!", "Develop with tempo!", "นี่มันกับดักชัดๆ!")
 อธิบายตาเดินล่าสุด "${lastMoveSan}" ในตำแหน่ง FEN: ${fen} (Stockfish Eval: ${evalScore}${bestMoveInfo})
-ตอบเป็นภาษาไทยสั้นๆ กระชับ 2-3 ประโยค ใช้ศัพท์หมากรุกภาษาอังกฤษมาตรฐาน (เช่น Pin, Tempo, Outpost, Center) บอกเหตุผลว่าตาเดินนี้ดีหรือพลาดตรงไหน และควรวางแผนอย่างไรต่อ ห้ามใช้เครื่องหมาย"*" `;
+ตอบเป็นภาษาไทยสั้นๆ กระชับ 2-3 ประโยค ใช้ศัพท์หมากรุกภาษาอังกฤษมาตรฐาน (เช่น Pin, Tempo, Outpost, Center) บอกเหตุผลว่าตาเดินนี้ดีหรือพลาดตรงไหน และควรวางแผนอย่างไรต่อ (ห้ามใช้เครื่องหมายดอกจัน * หรือ Markdown)`;
 
     try {
       const model = getModel();
@@ -138,7 +134,8 @@ const Coach = (() => {
         throw new Error(errMsg);
       }
       const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่สามารถดึงคำอธิบายได้";
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่สามารถดึงคำอธิบายได้";
+      const text = rawText.replace(/[*#`]/g, "").trim();
 
       localStorage.setItem(cacheKey, text);
       renderCoach(text, "", "AI Coach", `Gemini (${model})`);
@@ -172,7 +169,7 @@ const Coach = (() => {
     renderCoach("โค้ชกำลังคิดคำตอบ...", "", "Thinking...", "Gemini API", "...");
 
     const bmInfo = bestMove ? ` | Best: ${bestMove}` : "";
-    const prompt = `คุณคือ Levy Rozman (GothamChess) บน YouTube ตอบคำถามสั้นๆ 2-3 ประโยคเป็นภาษาไทยสไตล์สนุกและเข้าใจง่าย
+    const prompt = `คุณคือ Levy Rozman (GothamChess) บน YouTube ตอบคำถามสั้นๆ 2-3 ประโยคเป็นภาษาไทยสไตล์สนุกและเข้าใจง่าย (ห้ามใช้เครื่องหมายดอกจัน * หรือ Markdown)
 ตำแหน่ง FEN: ${fen} (Eval: ${evalScore}${bmInfo})
 คำถามผู้เล่น: "${q}"`;
 
@@ -189,7 +186,8 @@ const Coach = (() => {
         throw new Error(errData?.error?.message || `HTTP ${res.status}`);
       }
       const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่สามารถดึงคำตอบได้";
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่สามารถดึงคำตอบได้";
+      const text = rawText.replace(/[*#`]/g, "").trim();
       localStorage.setItem(cacheKey, text);
       renderCoach(text, "", "Coach Q&A", `Gemini (${model})`, "☺");
     } catch (err) {
