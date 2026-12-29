@@ -23,8 +23,11 @@ const Coach = (() => {
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = lang === "en" ? "en-US" : "th-TH";
-    utter.rate = 1.08;
-    utter.pitch = 1.05;
+    utter.rate = 1.02;
+    utter.pitch = 0.75; // Deeper male-like voice
+    const voices = window.speechSynthesis.getVoices();
+    const maleVoice = voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /male|man|david|mark|guy|pattara/i.test(v.name));
+    if (maleVoice) utter.voice = maleVoice;
     window.speechSynthesis.speak(utter);
   }
 
@@ -67,7 +70,9 @@ const Coach = (() => {
     if (avatarEl) avatarEl.textContent = mood;
     speechEl.textContent = speech;
     sourceEl.textContent = source;
-    speak(speech);
+    if (source.includes("Gemini")) {
+      speak(speech);
+    }
 
     if (plan) {
       planEl.textContent = `แผนต่อไป: ${plan}`;
