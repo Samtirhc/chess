@@ -20,7 +20,9 @@ const Coach = (() => {
 
     function speak(text) {
     if (!voiceEnabled || !("speechSynthesis" in window) || !text) return;
-    window.speechSynthesis.cancel();
+    window.speechSynthesis.cancel(); // ตัดทุกอย่างที่ไม่ใช่ตัวอักษรไทย อังกฤษ ตัวเลข และเว้นวรรคออก
+    const cleanText = text.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9\s]/g, "");
+    const utter = new SpeechSynthesisUtterance(cleanText);
     const blockedChars = /[*#~`x]/gi; // i = ไม่สนตัวพิมพ์เล็ก/ใหญ่, g = ลบทุกตัวที่เจอ
     const cleanText = text.replace(blockedChars, "");
     const utter = new SpeechSynthesisUtterance(cleanText);
