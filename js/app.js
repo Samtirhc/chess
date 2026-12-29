@@ -265,16 +265,37 @@ const App = (() => {
   }
 
   function playStockfishReply(oppMode) {
-    const depthMap = { "sf-easy": 3, "sf-medium": 8, "sf-hard": 13 };
+    const depthMap = { "sf-blunder": 2, "sf-easy": 5, "sf-medium": 8, "sf-hard": 12 };
     const depth = depthMap[oppMode] || 8;
     const expectedTurn = game.turn();
-    Engine.evaluate(game.fen(), depth, (bm) => {
+
+    Engine.evaluate(game.fen(), depth, (bm, pvMoves) => {
       if (game.game_over() || game.turn() !== expectedTurn) return;
-      if (bm && bm.length >= 4) {
-        game.move({ from: bm.slice(0, 2), to: bm.slice(2, 4), promotion: "q" });
+
+      let chosen = bm;
+      const legal = game.moves({ verbose: true });
+      if (oppMode === "sf-blunder") {
+        // 0%: pick worst PV or random legal move
+        chosen = pvMoves?.[4] || pvMoves?.[3] || (legal.length ? legal[Math.floor(Math.random() * legal.length)].from + legal[0].to : bm);
+      } else if (oppMode === "sf-easy") {
+        // 33%: 33% best, 67% weaker PV
+        chosen = Math.random() < 0.33 ? (pvMoves?.[1] || bm) : (pvMoves?.[3] || pvMoves?.[2] || bm);
+      } else if (oppMode === "sf-medium") {
+        // 66%: 66% best, 34% 2nd best
+        chosen = Math.random() < 0.66 ? (pvMoves?.[1] || bm) : (pvMoves?.[2] || bm);
+      } else {
+        // 100%: Best move
+        chosen = pvMoves?.[1] || bm;
+      }
+
+      if (chosen && chosen.length >= 4) {
+        const res = game.move({ from: chosen.slice(0, 2), to: chosen.slice(2, 4), promotion: "q" });
+        if (!res && legal.length > 0) {
+          game.move(legal[0].san);
+        }
         board.position(game.fen());
         updateMoveHistory();
-        Engine.evaluate(game.fen(), 12);
+        Engine.evaluate(game.fen(), 10);
       }
     });
   }
@@ -328,6 +349,21 @@ const App = (() => {
 
     document.getElementById("select-opening").addEventListener("change", (e) => {
       loadOpening(e.target.value);
+    });
+
+    document.getElementById("btn-lang").addEventListener("click", () => {
+      const l = Coach.toggleLang();
+      const isEn = l === "en";
+      document.getElementById("btn-lang").textContent = isEn ? "EN ✓" : "TH ✓";
+      document.getElementById("btn-reset").textContent = isEn ? "↺ Reset" : "↺ เริ่มใหม่";
+      document.getElementById("btn-undo").textContent = isEn ? "← Undo" : "← ย้อนกลับ";
+      document.getElementById("btn-flip").textContent = isEn ? "⇅ Flip" : "⇅ สลับฝั่ง";
+      document.getElementById("btn-theory-arrow").textContent = isEn ? "↗ Theory" : "↗ ทฤษฎี";
+      document.getElementById("btn-best-arrow").textContent = isEn ? "★ Best Move" : "★ ตาที่ดีสุด";
+      document.getElementById("btn-possibilities").textContent = isEn ? "⚡ Possibilities" : "⚡ ความเป็นไปได้";
+      document.getElementById("btn-explain-ai").textContent = isEn ? "✦ Explain (AI)" : "✦ อธิบาย (AI)";
+      document.getElementById("btn-ask-coach").textContent = isEn ? "Ask" : "ถาม";
+      document.getElementById("chat-input").placeholder = isEn ? "Ask coach (e.g. Why this move?)" : "พิมพ์ถามโค้ช (เช่น ทำไมเดินตานี้?)";
     });
 
     document.getElementById("btn-reset").addEventListener("click", () => {

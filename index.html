@@ -15,8 +15,10 @@
       <span class="brand-icon">♞</span>
       <span class="brand-title">AI Chess Coach</span>
       <span class="badge-mono">0-Token Hybrid</span>
+      <span class="badge-mono" title="Updated files">v2.1: index, engine, coach, app</span>
     </div>
-    <div class="topbar-actions">
+    <div class="topbar-actions" style="display:flex;gap:8px;">
+      <button id="btn-lang" class="btn btn-secondary" title="Switch Language">EN / TH</button>
       <button id="btn-settings" class="btn btn-secondary" title="API Settings">⚙ Settings</button>
     </div>
   </header>
@@ -77,9 +79,10 @@
           <select id="select-opponent" class="input-mono" aria-label="Opponent Mode">
             <option value="theory">คู่ต่อสู้: ตามตำรา (Theory Bot)</option>
             <option value="manual">คู่ต่อสู้: เดินเอง (Manual / ทดสอบแก้ทาง)</option>
-            <option value="sf-easy">คู่ต่อสู้: Stockfish (Easy)</option>
-            <option value="sf-medium">คู่ต่อสู้: Stockfish (Medium)</option>
-            <option value="sf-hard">คู่ต่อสู้: Stockfish (Hard)</option>
+            <option value="sf-blunder">บอท: ด๋อย (0% / Worst)</option>
+            <option value="sf-easy">บอท: ง่าย (33%)</option>
+            <option value="sf-medium">บอท: กลาง (66%)</option>
+            <option value="sf-hard">บอท: ยาก (100% / Best)</option>
           </select>
         </div>
         <p id="opening-overview" class="overview-text"></p>

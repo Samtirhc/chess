@@ -2,6 +2,18 @@
 const Coach = (() => {
   const CACHE_PREFIX = "chess_coach_cache_";
 
+  let lang = localStorage.getItem("COACH_LANG") || "th";
+
+  function getLang() {
+    return lang;
+  }
+
+  function toggleLang() {
+    lang = lang === "th" ? "en" : "th";
+    localStorage.setItem("COACH_LANG", lang);
+    return lang;
+  }
+
   function getApiKey() {
     return localStorage.getItem("GEMINI_API_KEY") || "";
   }
@@ -150,5 +162,5 @@ const Coach = (() => {
     }
   }
 
-  return { getApiKey, getModel, saveSettings, clearCache, renderCoach, explainWithGemini, askCoach };
+  return { getLang, toggleLang, getApiKey, getModel, saveSettings, clearCache, renderCoach, explainWithGemini, askCoach };
 })();
