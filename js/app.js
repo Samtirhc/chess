@@ -118,19 +118,6 @@ const App = (() => {
       }
     } else {
       board.position(game.fen());
-      
-      const oppMode = document.getElementById("select-opponent")?.value || "theory";
-
-    // ถ้าอยู่ในโหมด Manual และคุณเพิ่งเดินหมากฝั่งศัตรู: แสดงวิธีแก้ทางจากตำแหน่งก่อนหน้า
-    if (oppMode === "manual" && move.color !== currentOpening?.player_color) {
-      const prevGame = new Chess(game.fen());
-      prevGame.undo();
-      const prevNode = currentOpening?.nodes?.[normalizeFen(prevGame.fen())];
-      const matchPoss = prevNode?.possibilities?.find((p) => p.san === move.san);
-      const tip = matchPoss?.counter_tip || prevNode?.next_plan || "เดินตามหลักการพัฒนาหมากและคุมศูนย์กลาง";
-      Coach.renderCoach(`ศัตรูเดิน ${move.san} — วิธีแก้ทาง: ${tip}`, "", "Counter Tip", "Tournament DB • 0 Tokens", "⚡");
-      prevEval = Engine.getEval();
-      return;
     }
   }
 
@@ -203,6 +190,22 @@ const App = (() => {
     if (move === null) return "snapback";
 
     clearArrows();
+    const oppMode = document.getElementById("select-opponent")?.value || "theory";
+
+    // Manual mode: when user moves the opponent's piece, show counter-tip
+    if (oppMode === "manual" && move.color !== currentOpening?.player_color) {
+      updateMoveHistory();
+      Engine.evaluate(game.fen());
+      const prevGame = new Chess(game.fen());
+      prevGame.undo();
+      const prevNode = currentOpening?.nodes?.[normalizeFen(prevGame.fen())];
+      const matchPoss = prevNode?.possibilities?.find((p) => p.san === move.san);
+      const tip = matchPoss?.counter_tip || prevNode?.next_plan || "เดินตามหลักการพัฒนาหมากและคุมศูนย์กลาง";
+      Coach.renderCoach(`ศัตรูเดิน ${move.san} — วิธีแก้ทาง: ${tip}`, "", "Counter Tip", "Tournament DB • 0 Tokens", "⚡");
+      prevEval = Engine.getEval();
+      return;
+    }
+
     totalPlayerMoves++;
     const normFen = normalizeFen(game.fen());
     updateMoveHistory();
@@ -216,7 +219,7 @@ const App = (() => {
       const mood = node.tag === "Trap Alert" ? "⚠" : "☺";
       Coach.renderCoach(node.coach_speech, node.next_plan, badge, "Local Theory • 0 Tokens", mood);
 
-      if (node.opponent_replies && node.opponent_replies.length > 0) {
+      if (node.opponent_replies && node.opponent_replies.length > 0 && oppMode !== "manual") {
         const oppMode = document.getElementById("select-opponent")?.value || "theory";
         if (oppMode.startsWith("sf-")) {
           playStockfishReply(oppMode);
@@ -395,7 +398,6 @@ const App = (() => {
       const legalMoves = game.moves({ verbose: true });
 
       if (!isPlayerTurn) {
-        // ตาของคู่ต่อสู้ (ขาวหรือดำ): แสดงความเป็นไปได้ของศัตรู + วิธีแก้ทาง
         const node = currentOpening.nodes[normalizeFen(game.fen())];
         const possList = node?.possibilities || (node?.opponent_replies || []).map((san) => ({
           san,
@@ -417,7 +419,6 @@ const App = (() => {
           return;
         }
       } else {
-        // ตาของคุณ (ขาวหรือดำ): แสดงทางเลือกตามทฤษฎีของฝั่งคุณ
         const tips = [];
         for (const m of legalMoves) {
           const testGame = new Chess(game.fen());
