@@ -374,18 +374,22 @@ const App = (() => {
       );
     });
 
-        document.getElementById("btn-possibilities").addEventListener("click", () => {
+    document.getElementById("btn-possibilities").addEventListener("click", () => {
       clearArrows();
-      const normFen = normalizeFen(game.fen());
-      const node = currentOpening?.nodes?.[normFen];
+      if (!currentOpening?.nodes) return;
+
+      const isPlayerTurn = game.turn() === currentOpening.player_color;
       const legalMoves = game.moves({ verbose: true });
 
-      if (node) {
-        const possList = node.possibilities || (node.opponent_replies || []).map((san) => ({
+      if (!isPlayerTurn) {
+        // ตาของคู่ต่อสู้ (ขาวหรือดำ): แสดงความเป็นไปได้ของศัตรู + วิธีแก้ทาง
+        const node = currentOpening.nodes[normalizeFen(game.fen())];
+        const possList = node?.possibilities || (node?.opponent_replies || []).map((san) => ({
           san,
           player: "Tournament Mainline",
           counter_tip: node.next_plan || "พัฒนาหมากตามแผนหลักและคุมศูนย์กลาง"
         }));
+
         const tips = [];
         possList.forEach((p) => {
           const match = legalMoves.find((m) => m.san === p.san);
@@ -394,30 +398,30 @@ const App = (() => {
             tips.push(`• ${p.san} (${p.player}): ${p.counter_tip}`);
           }
         });
+
         if (tips.length > 0) {
-          Coach.renderCoach("ความเป็นไปได้จากทัวร์นาเมนต์ระดับโลก (ลูกศรสีเทา):", tips.join(" | "), "Possibilities", "Tournament DB • 0 Tokens", "⚡");
+          Coach.renderCoach("ตาของคู่ต่อสู้ — ความเป็นไปได้และวิธีแก้ทาง:", tips.join(" | "), "Enemy Possibilities", "Tournament DB • 0 Tokens", "⚡");
+          return;
+        }
+      } else {
+        // ตาของคุณ (ขาวหรือดำ): แสดงทางเลือกตามทฤษฎีของฝั่งคุณ
+        const tips = [];
+        for (const m of legalMoves) {
+          const testGame = new Chess(game.fen());
+          testGame.move(m.san);
+          const nextNode = currentOpening.nodes[normalizeFen(testGame.fen())];
+          if (nextNode) {
+            drawArrow(m.from, m.to, false, false);
+            tips.push(`• ${m.san}: ${nextNode.coach_speech}`);
+          }
+        }
+        if (tips.length > 0) {
+          Coach.renderCoach("ตาของคุณ — ทางเลือกตามทฤษฎี:", tips.join(" | "), "Your Options", "Local Theory • 0 Tokens", "☺");
           return;
         }
       }
 
-      // ถ้าถึงตาผู้เล่นเดิน ให้แสดงทางเลือกตามทฤษฎี + คำตอบที่เป็นไปได้ของคู่ต่อสู้
-      const tips = [];
-      for (const m of legalMoves) {
-        const testGame = new Chess(game.fen());
-        testGame.move(m.san);
-        const nextNode = currentOpening?.nodes?.[normalizeFen(testGame.fen())];
-        if (nextNode) {
-          drawArrow(m.from, m.to, false, false);
-          const replies = (nextNode.opponent_replies || []).join(", ") || "จบสาย";
-          tips.push(`• เดิน ${m.san} → คู่ต่อสู้อาจตอบ: ${replies}`);
-        }
-      }
-
-      if (tips.length > 0) {
-        Coach.renderCoach("ทางเลือกตามทฤษฎีในตานี้และคำตอบของคู่ต่อสู้:", tips.join(" | "), "Possibilities", "Tournament DB • 0 Tokens", "⚡");
-      } else {
-        Coach.renderCoach("ยังไม่มีข้อมูลตาเดินทัวร์นาเมนต์ในตำแหน่งนี้ กด ★ Best Move เพื่อดูตาเดินจาก Stockfish ได้เลย", "", "No Data", "Local Theory • 0 Tokens", "AI");
-      }
+      Coach.renderCoach("ยังไม่มีข้อมูลในตำแหน่งนี้ กด ★ Best Move เพื่อดูตาเดินจาก Stockfish ได้เลย", "", "No Data", "Local Theory • 0 Tokens", "AI");
     });
 
     document.getElementById("btn-ask-coach").addEventListener("click", () => {
