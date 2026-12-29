@@ -29,14 +29,28 @@
           <div id="eval-bar-black" class="eval-bar-black" style="height: 50%;"></div>
           <span id="eval-score" class="eval-score">0.0</span>
         </div>
-        <div id="board" class="chessboard-box"></div>
+        <div class="board-container">
+          <div id="board" class="chessboard-box"></div>
+          <svg id="board-arrows" class="board-arrows" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <marker id="arrowhead-solid" markerWidth="4" markerHeight="4" refX="2.5" refY="2" orient="auto">
+                <polygon points="0 0, 4 2, 0 4" fill="#ffffff" />
+              </marker>
+              <marker id="arrowhead-dashed" markerWidth="4" markerHeight="4" refX="2.5" refY="2" orient="auto">
+                <polygon points="0 0, 4 2, 0 4" fill="#a0a4a8" />
+              </marker>
+            </defs>
+          </svg>
+        </div>
       </div>
 
       <div class="board-controls">
         <button id="btn-reset" class="btn btn-secondary">↺ Reset</button>
         <button id="btn-undo" class="btn btn-secondary">← Undo</button>
         <button id="btn-flip" class="btn btn-secondary">⇅ Flip</button>
-        <button id="btn-explain-ai" class="btn btn-primary">✦ Explain Move (AI)</button>
+        <button id="btn-theory-arrow" class="btn btn-secondary">↗ Theory</button>
+        <button id="btn-best-arrow" class="btn btn-secondary">★ Best Move</button>
+        <button id="btn-explain-ai" class="btn btn-primary">✦ Explain (AI)</button>
       </div>
     </section>
 
@@ -46,6 +60,9 @@
       <div class="card">
         <div class="card-header">
           <h2>บทเรียน (Curriculum)</h2>
+          <span id="accuracy-badge" class="badge-mono">Accuracy: 100%</span>
+        </div>
+        <div style="margin-bottom: 8px;">
           <label class="toggle-label">
             <input type="checkbox" id="toggle-trap-mode" />
             <span>Random / Trap Mode</span>

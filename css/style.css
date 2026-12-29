@@ -124,21 +124,30 @@ body {
   border-radius: 2px;
 }
 
-.chessboard-box {
+.board-container {
+  position: relative;
   flex: 1;
   max-width: 520px;
+}
+
+.chessboard-box {
+  width: 100%;
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
 }
 
-.square-selected {
-  box-shadow: inset 0 0 0 3px var(--accent-white) !important;
+.board-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
 }
 
-.chessboard-box {
-  flex: 1;
-  max-width: 520px;
+.square-selected {
+  box-shadow: inset 0 0 0 3px var(--accent-white) !important;
 }
 
 /* Override chessboard.js colors to X.com monochrome */

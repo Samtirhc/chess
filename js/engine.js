@@ -64,5 +64,9 @@ const Engine = (() => {
     return currentEval;
   }
 
-  return { init, evaluate, getEval };
+  function getBestMove() {
+    return bestMove;
+  }
+
+  return { init, evaluate, getEval, getBestMove };
 })();

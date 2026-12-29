@@ -21,12 +21,14 @@ const Coach = (() => {
     });
   }
 
-  function renderCoach(speech, plan = "", tag = "", source = "Local Theory • 0 Tokens") {
+  function renderCoach(speech, plan = "", tag = "", source = "Local Theory • 0 Tokens", mood = "AI") {
     const speechEl = document.getElementById("coach-speech");
     const planEl = document.getElementById("coach-plan");
     const tagEl = document.getElementById("move-tag-badge");
     const sourceEl = document.getElementById("coach-source");
+    const avatarEl = document.querySelector(".coach-avatar");
 
+    if (avatarEl) avatarEl.textContent = mood;
     speechEl.textContent = speech;
     sourceEl.textContent = source;
 
@@ -45,14 +47,15 @@ const Coach = (() => {
     }
   }
 
-  async function explainWithGemini(fen, lastMoveSan, evalScore) {
+  async function explainWithGemini(fen, lastMoveSan, evalScore, bestMove = "") {
     const apiKey = getApiKey();
     if (!apiKey) {
       renderCoach(
         "ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ Settings มุมขวาบนเพื่อวาง API Key แล้วลองใหม่อีกครั้ง",
         "",
         "API Key Needed",
-        "Gemini API • Not Configured"
+        "Gemini API • Not Configured",
+        "!"
       );
       return;
     }
@@ -60,14 +63,15 @@ const Coach = (() => {
     const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}`;
     const cached = localStorage.getItem(cacheKey);
     if (cached) {
-      renderCoach(cached, "", "AI Cached", "Gemini Cache • 0 Tokens");
+      renderCoach(cached, "", "AI Cached", "Gemini Cache • 0 Tokens", "☺");
       return;
     }
 
-    renderCoach("กำลังวิเคราะห์ตาเดินด้วย Gemini AI...", "", "Thinking...", "Gemini API");
+    renderCoach("กำลังวิเคราะห์ตาเดินด้วย Gemini AI...", "", "Thinking...", "Gemini API", "...");
 
+    const bestMoveInfo = bestMove ? ` | Stockfish Best Move: ${bestMove}` : "";
     const prompt = `คุณคือโค้ชหมากรุกสากลสไตล์ GothamChess (พลังงานสูง เข้าใจง่าย ใช้คำเปรียบเทียบเห็นภาพ)
-อธิบายตาเดินล่าสุด "${lastMoveSan}" ในตำแหน่ง FEN: ${fen} (Stockfish Eval: ${evalScore})
+อธิบายตาเดินล่าสุด "${lastMoveSan}" ในตำแหน่ง FEN: ${fen} (Stockfish Eval: ${evalScore}${bestMoveInfo})
 ตอบเป็นภาษาไทยสั้นๆ กระชับ 2-3 ประโยค ใช้ศัพท์หมากรุกภาษาอังกฤษมาตรฐาน (เช่น Pin, Tempo, Outpost, Center) บอกเหตุผลว่าตาเดินนี้ดีหรือพลาดตรงไหน และควรวางแผนอย่างไรต่อ`;
 
     try {

@@ -5,7 +5,9 @@ const App = (() => {
   let curriculum = null;
   let currentOpening = null;
   let prevEval = 0.0;
-  let selectedSquare = null; // [เพิ่มใหม่] เก็บค่าช่องที่ถูกคลิกเลือก
+  let selectedSquare = null;
+  let totalPlayerMoves = 0;
+  let inBookMoves = 0;
 
   // Strip halfmove & fullmove clocks for transposition-safe FEN matching
   function normalizeFen(fen) {
@@ -14,7 +16,6 @@ const App = (() => {
 
   async function init() {
     initBoard();
-    initClickToMove(); // [เพิ่มใหม่] เปิดใช้งานระบบคลิกเพื่อเดิน
     Engine.init(updateEvalBar);
     await loadCurriculum();
     bindEvents();
@@ -26,7 +27,6 @@ const App = (() => {
       position: "start",
       pieceTheme: "https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png",
       onDragStart: (source, piece) => {
-        clearHighlights(); // [เพิ่มใหม่] ล้างไฮไลต์หากผู้เล่นเปลี่ยนใจใช้วิธีลากแทน
         if (game.game_over()) return false;
         const turn = game.turn();
         if ((turn === "w" && piece.search(/^b/) !== -1) || (turn === "b" && piece.search(/^w/) !== -1)) {
@@ -37,86 +37,89 @@ const App = (() => {
       onSnapEnd: () => board.position(game.fen())
     });
     $(window).resize(() => board.resize());
-  }
 
-  // ==========================================
-  // [เพิ่มใหม่] ระบบ Click-to-Move & ไฮไลต์ช่อง
-  // ==========================================
-  function initClickToMove() {
-    const style = document.createElement("style");
-    style.innerHTML = `
-      .highlight-selected {
-        box-shadow: inset 0 0 3px 3px rgba(255, 255, 0, 0.85) !important;
-        background-color: rgba(255, 255, 51, 0.4) !important;
-      }
-      .highlight-legal {
-        background-image: radial-gradient(circle, rgba(0, 0, 0, 0.25) 22%, transparent 24%) !important;
-      }
-      .highlight-capture {
-        box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.25) !important;
-      }
-    `;
-    document.head.appendChild(style);
-
+    // Tap / Click-to-move support for mobile & desktop
     $("#board").on("click", ".square-55d63", function () {
       if (game.game_over()) return;
-
-      const clickedSquare = $(this).attr("data-square");
-      const pieceOnSquare = game.get(clickedSquare);
-      const turn = game.turn();
-
-      // 1. หากยังไม่ได้เลือกตัวหมาก -> เลือกตัวหมากฝ่ายตัวเอง
-      if (!selectedSquare) {
-        if (pieceOnSquare && pieceOnSquare.color === turn) {
-          selectSquare(clickedSquare);
-        }
-        return;
-      }
-
-      // 2. หากคลิกซ้ำช่องเดิม -> ยกเลิกการเลือก
-      if (selectedSquare === clickedSquare) {
-        clearHighlights();
-        return;
-      }
-
-      // 3. หากคลิกตัวหมากฝ่ายตัวเองตัวอื่น -> เปลี่ยนไปเลือกตัวนั้นแทน
-      if (pieceOnSquare && pieceOnSquare.color === turn) {
-        selectSquare(clickedSquare);
-        return;
-      }
-
-      // 4. พยายามเดินหมากไปยังช่องเป้าหมาย (เรียกใช้ฟังก์ชันเดิม)
-      const moveResult = handlePlayerMove(selectedSquare, clickedSquare);
-      clearHighlights();
-
-      if (moveResult !== "snapback") {
-        board.position(game.fen()); // อัปเดตกระดานให้ตรงกับสถานะเกม
-      }
+      const square = $(this).attr("data-square");
+      handleSquareClick(square);
     });
   }
 
-  function selectSquare(square) {
-    clearHighlights();
-    selectedSquare = square;
-    $(`#board .square-${square}`).addClass("highlight-selected");
-
-    // ไฮไลต์ช่องที่ตัวหมากนี้สามารถเดินไปได้
-    const moves = game.moves({ square: square, verbose: true });
-    moves.forEach((m) => {
-      const targetEl = $(`#board .square-${m.to}`);
-      if (m.captured) {
-        targetEl.addClass("highlight-capture");
-      } else {
-        targetEl.addClass("highlight-legal");
-      }
-    });
+  function clearArrows() {
+    const svg = document.getElementById("board-arrows");
+    if (!svg) return;
+    svg.querySelectorAll("line").forEach((el) => el.remove());
   }
 
-  function clearHighlights() {
+  function squareToCoords(sq) {
+    const files = "abcdefgh";
+    const fileIdx = files.indexOf(sq[0]);
+    const rankIdx = parseInt(sq[1], 10) - 1;
+    const isFlipped = board && board.orientation() === "black";
+    const x = (isFlipped ? 7 - fileIdx : fileIdx) * 12.5 + 6.25;
+    const y = (isFlipped ? rankIdx : 7 - rankIdx) * 12.5 + 6.25;
+    return { x, y };
+  }
+
+  function drawArrow(fromSq, toSq, isDashed = false) {
+    clearArrows();
+    const svg = document.getElementById("board-arrows");
+    if (!svg || !fromSq || !toSq) return;
+
+    const from = squareToCoords(fromSq);
+    const to = squareToCoords(toSq);
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", from.x);
+    line.setAttribute("y1", from.y);
+    line.setAttribute("x2", to.x);
+    line.setAttribute("y2", to.y);
+    line.setAttribute("stroke", isDashed ? "#a0a4a8" : "#ffffff");
+    line.setAttribute("stroke-width", "1.8");
+    line.setAttribute("stroke-linecap", "round");
+    if (isDashed) line.setAttribute("stroke-dasharray", "3 2");
+    line.setAttribute("marker-end", isDashed ? "url(#arrowhead-dashed)" : "url(#arrowhead-solid)");
+    svg.appendChild(line);
+  }
+
+  function updateAccuracy() {
+    const pct = totalPlayerMoves === 0 ? 100 : Math.round((inBookMoves / totalPlayerMoves) * 100);
+    const badge = document.getElementById("accuracy-badge");
+    if (badge) badge.textContent = `Accuracy: ${pct}%`;
+  }
+
+  function clearSelection() {
     selectedSquare = null;
-    $("#board .square-55d63").removeClass("highlight-selected highlight-legal highlight-capture");
+    $("#board .square-55d63").removeClass("square-selected");
   }
-  // ==========================================
+
+  function handleSquareClick(square) {
+    if (!selectedSquare) {
+      const piece = game.get(square);
+      if (!piece || piece.color !== game.turn()) return;
+      selectedSquare = square;
+      $(`#board .square-${square}`).addClass("square-selected");
+      return;
+    }
+
+    if (selectedSquare === square) {
+      clearSelection();
+      return;
+    }
+
+    const result = handlePlayerMove(selectedSquare, square);
+    clearSelection();
+    if (result === "snapback") {
+      // If clicked another own piece, select it instead
+      const piece = game.get(square);
+      if (piece && piece.color === game.turn()) {
+        selectedSquare = square;
+        $(`#board .square-${square}`).addClass("square-selected");
+      }
+    } else {
+      board.position(game.fen());
+    }
+  }
 
   async function loadCurriculum() {
     const res = await fetch("data/curriculum.json");
@@ -178,14 +181,19 @@ const App = (() => {
     const move = game.move({ from: source, to: target, promotion: "q" });
     if (move === null) return "snapback";
 
+    clearArrows();
+    totalPlayerMoves++;
     const normFen = normalizeFen(game.fen());
     updateMoveHistory();
     Engine.evaluate(game.fen());
 
     const node = currentOpening?.nodes?.[normFen];
     if (node) {
+      inBookMoves++;
+      updateAccuracy();
       const badge = node.must_memorize ? `${node.tag} • ต้องจำ!` : node.tag;
-      Coach.renderCoach(node.coach_speech, node.next_plan, badge, "Local Theory • 0 Tokens");
+      const mood = node.tag === "Trap Alert" ? "⚠" : "☺";
+      Coach.renderCoach(node.coach_speech, node.next_plan, badge, "Local Theory • 0 Tokens", mood);
 
       if (node.opponent_replies && node.opponent_replies.length > 0) {
         const trapMode = document.getElementById("toggle-trap-mode").checked;
@@ -201,17 +209,19 @@ const App = (() => {
         }, 400);
       }
     } else {
+      updateAccuracy();
       // Off-book: check if blunder (>= 0.8 pawns drop)
       const currentEval = Engine.getEval();
       const drop = game.turn() === "b" ? prevEval - currentEval : currentEval - prevEval;
       if (drop >= 0.8) {
-        Coach.explainWithGemini(game.fen(), move.san, currentEval.toFixed(1));
+        Coach.explainWithGemini(game.fen(), move.san, currentEval.toFixed(1), Engine.getBestMove());
       } else {
         Coach.renderCoach(
-          `เดิน ${move.san} (นอกตำราหลัก) — กด "Explain Move (AI)" หากต้องการให้โค้ชวิเคราะห์ตานี้`,
+          `เดิน ${move.san} (นอกตำราหลัก) — กด "✦ Explain (AI)" หากต้องการให้โค้ชวิเคราะห์ตานี้`,
           "",
           "Off-Book",
-          "Local Check • 0 Tokens"
+          "Local Check • 0 Tokens",
+          "AI"
         );
       }
     }
@@ -242,12 +252,15 @@ const App = (() => {
   }
 
   function resetGame() {
-    clearHighlights(); // [เพิ่มใหม่] ล้างไฮไลต์เมื่อเริ่มเกมใหม่
     game.reset();
     const orientation = currentOpening?.player_color === "b" ? "black" : "white";
     board.orientation(orientation);
     board.position("start");
     prevEval = 0.0;
+    totalPlayerMoves = 0;
+    inBookMoves = 0;
+    clearArrows();
+    updateAccuracy();
     updateEvalBar(0.0);
     updateMoveHistory();
     Coach.renderCoach(
@@ -275,7 +288,6 @@ const App = (() => {
     });
 
     document.getElementById("btn-undo").addEventListener("click", () => {
-      clearHighlights(); // [เพิ่มใหม่] ล้างไฮไลต์เมื่อกด Undo
       game.undo();
       game.undo();
       board.position(game.fen());
@@ -284,14 +296,52 @@ const App = (() => {
     });
 
     document.getElementById("btn-flip").addEventListener("click", () => {
-      clearHighlights(); // [เพิ่มใหม่] ล้างไฮไลต์เมื่อพลิกกระดาน
       board.flip();
+      clearArrows();
+    });
+
+    document.getElementById("btn-theory-arrow").addEventListener("click", () => {
+      if (!currentOpening?.nodes) return;
+      const legalMoves = game.moves({ verbose: true });
+      for (const m of legalMoves) {
+        const testGame = new Chess(game.fen());
+        testGame.move(m.san);
+        const node = currentOpening.nodes[normalizeFen(testGame.fen())];
+        if (node) {
+          drawArrow(m.from, m.to, false);
+          Coach.renderCoach(
+            `แนะนำตามทฤษฎี (${m.san}): ${node.coach_speech}`,
+            node.next_plan,
+            "Theory Hint",
+            "Local Theory • 0 Tokens",
+            "☺"
+          );
+          return;
+        }
+      }
+      Coach.renderCoach("ตำแหน่งนี้หลุดจากสายทฤษฎีหลักแล้ว ลองกด ★ Best Move เพื่อดูตาเดินที่ดีที่สุด", "", "Off-Book", "Local Check • 0 Tokens", "AI");
+    });
+
+    document.getElementById("btn-best-arrow").addEventListener("click", () => {
+      const bm = Engine.getBestMove();
+      if (!bm || bm.length < 4) {
+        Coach.renderCoach("Stockfish กำลังคำนวณ... ลองกดอีกครั้งใน 1 วินาที", "", "Engine", "Stockfish", "...");
+        return;
+      }
+      drawArrow(bm.slice(0, 2), bm.slice(2, 4), true);
+      Coach.renderCoach(
+        `Stockfish แนะนำตาเดิน ${bm.slice(0, 2)} → ${bm.slice(2, 4)} (Eval: ${Engine.getEval().toFixed(1)})`,
+        "กด ✦ Explain (AI) เพื่อให้อธิบายเหตุผลของตานี้แบบละเอียด",
+        "Best Move",
+        "Stockfish • 0 Tokens",
+        "★"
+      );
     });
 
     document.getElementById("btn-explain-ai").addEventListener("click", () => {
       const history = game.history();
       const lastMove = history[history.length - 1] || "Start";
-      Coach.explainWithGemini(game.fen(), lastMove, Engine.getEval().toFixed(1));
+      Coach.explainWithGemini(game.fen(), lastMove, Engine.getEval().toFixed(1), Engine.getBestMove());
     });
 
     // Settings Modal
@@ -313,7 +363,7 @@ const App = (() => {
 
     document.getElementById("btn-clear-cache").addEventListener("click", () => {
       Coach.clearCache();
-      alert("ล้าง Cache เรียบร้อยแล้ว");
+      alert("ล้าง Cache คำอธิบาย AI เรียบร้อยแล้ว");
     });
   }
 
