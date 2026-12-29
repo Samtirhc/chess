@@ -25,7 +25,7 @@ const Coach = (() => {
     const utter = new SpeechSynthesisUtterance(cleanText);
     utter.lang = lang === "en" ? "en-US" : "th-TH";
     utter.rate = 1.02;
-    utter.pitch = 0.75; // Deeper male-like voice
+    utter.pitch = 0.9; // Deeper male-like voice
     const voices = window.speechSynthesis.getVoices();
     const maleVoice = voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /male|man|david|mark|guy|pattara/i.test(v.name));
     if (maleVoice) utter.voice = maleVoice;
