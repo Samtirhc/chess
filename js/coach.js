@@ -1,9 +1,32 @@
 // Hybrid Coach: Local JSON Book (0 Tokens) -> On-Demand Gemini API + localStorage Cache
 const Coach = (() => {
   const CACHE_PREFIX = "coach_v3_";
+  const AUTO_DELAY_MS = 650;      // ดีเลย์สำหรับ Auto-Coach (รอให้กระดาน/eval นิ่ง)
+  const MANUAL_DELAY_MS = 150;    // ดีเลย์สั้น ๆ กันกดซ้ำรัว ๆ
+  const MIN_GAP_MS = 1200;        // ระยะห่างขั้นต่ำระหว่างการยิง API จริง
 
   let lang = localStorage.getItem("COACH_LANG") || "th";
   let voiceEnabled = localStorage.getItem("COACH_VOICE") !== "false";
+  let lastApiCallTime = 0;
+  let activeRequestId = 0;
+
+  function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  async function waitForApiSlot(delayMs, requestId) {
+    if (delayMs > 0) await sleep(delayMs);
+    if (requestId !== activeRequestId) return false; // มีคำขอใหม่เข้ามาแทนแล้ว
+
+    const now = Date.now();
+    const elapsed = now - lastApiCallTime;
+    if (elapsed < MIN_GAP_MS) {
+      await sleep(MIN_GAP_MS - elapsed);
+      if (requestId !== activeRequestId) return false;
+    }
+    lastApiCallTime = Date.now();
+    return true;
+  }
 
   function isVoiceEnabled() {
     return voiceEnabled;
@@ -127,7 +150,12 @@ pgn: ${f.pgn}`;
       return;
     }
 
+    const requestId = ++activeRequestId;
+    const isAuto = triggerTag !== "MANUAL";
     renderCoach(lang === "en" ? "Coach is analyzing..." : "โค้ชกำลังวิเคราะห์ตาเดิน...", "", triggerTag, "Gemini API", "...");
+
+    const slotReady = await waitForApiSlot(isAuto ? AUTO_DELAY_MS : MANUAL_DELAY_MS, requestId);
+    if (!slotReady) return;
 
     const verifiedBlock = buildVerifiedBlock(facts, bestMove);
     const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
@@ -157,6 +185,7 @@ FEN (reference only): ${fen}`;
           contents: [{ parts: [{ text: prompt }] }]
         })
       });
+      if (requestId !== activeRequestId) return;
 
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
@@ -170,6 +199,7 @@ FEN (reference only): ${fen}`;
       localStorage.setItem(cacheKey, text);
       renderCoach(text, "", "AI Coach", `Gemini (${model})`);
     } catch (err) {
+      if (requestId !== activeRequestId) return;
       renderCoach(
         `เกิดข้อผิดพลาดในการเรียก Gemini API: ${err.message}`,
         "",
@@ -196,7 +226,11 @@ FEN (reference only): ${fen}`;
       return;
     }
 
+    const requestId = ++activeRequestId;
     renderCoach(lang === "en" ? "Coach is thinking..." : "โค้ชกำลังคิดคำตอบ...", "", "Thinking...", "Gemini API", "...");
+
+    const slotReady = await waitForApiSlot(MANUAL_DELAY_MS, requestId);
+    if (!slotReady) return;
 
     const verifiedBlock = buildVerifiedBlock(telemetry, bestMove);
     const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
@@ -215,6 +249,7 @@ FEN (reference only): ${fen}`;
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
       });
+      if (requestId !== activeRequestId) return;
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
         throw new Error(errData?.error?.message || `HTTP ${res.status}`);
@@ -225,6 +260,7 @@ FEN (reference only): ${fen}`;
       localStorage.setItem(cacheKey, text);
       renderCoach(text, "", "Coach Q&A", `Gemini (${model})`, "☺");
     } catch (err) {
+      if (requestId !== activeRequestId) return;
       renderCoach(`เกิดข้อผิดพลาด: ${err.message}`, "", "Error", "Gemini API", "!");
     }
   }
