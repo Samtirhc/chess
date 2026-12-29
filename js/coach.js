@@ -1,0 +1,101 @@
+// Hybrid Coach: Local JSON Book (0 Tokens) -> On-Demand Gemini API + localStorage Cache
+const Coach = (() => {
+  const CACHE_PREFIX = "chess_coach_cache_";
+
+  function getApiKey() {
+    return localStorage.getItem("GEMINI_API_KEY") || "";
+  }
+
+  function getModel() {
+    return localStorage.getItem("GEMINI_MODEL") || "gemini-2.5-flash";
+  }
+
+  function saveSettings(apiKey, model) {
+    localStorage.setItem("GEMINI_API_KEY", apiKey.trim());
+    localStorage.setItem("GEMINI_MODEL", model);
+  }
+
+  function clearCache() {
+    Object.keys(localStorage).forEach((k) => {
+      if (k.startsWith(CACHE_PREFIX)) localStorage.removeItem(k);
+    });
+  }
+
+  function renderCoach(speech, plan = "", tag = "", source = "Local Theory • 0 Tokens") {
+    const speechEl = document.getElementById("coach-speech");
+    const planEl = document.getElementById("coach-plan");
+    const tagEl = document.getElementById("move-tag-badge");
+    const sourceEl = document.getElementById("coach-source");
+
+    speechEl.textContent = speech;
+    sourceEl.textContent = source;
+
+    if (plan) {
+      planEl.textContent = `แผนต่อไป: ${plan}`;
+      planEl.classList.remove("hidden");
+    } else {
+      planEl.classList.add("hidden");
+    }
+
+    if (tag) {
+      tagEl.textContent = tag;
+      tagEl.classList.remove("hidden");
+    } else {
+      tagEl.classList.add("hidden");
+    }
+  }
+
+  async function explainWithGemini(fen, lastMoveSan, evalScore) {
+    const apiKey = getApiKey();
+    if (!apiKey) {
+      renderCoach(
+        "ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ Settings มุมขวาบนเพื่อวาง API Key แล้วลองใหม่อีกครั้ง",
+        "",
+        "API Key Needed",
+        "Gemini API • Not Configured"
+      );
+      return;
+    }
+
+    const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}`;
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) {
+      renderCoach(cached, "", "AI Cached", "Gemini Cache • 0 Tokens");
+      return;
+    }
+
+    renderCoach("กำลังวิเคราะห์ตาเดินด้วย Gemini AI...", "", "Thinking...", "Gemini API");
+
+    const prompt = `คุณคือโค้ชหมากรุกสากลสไตล์ GothamChess (พลังงานสูง เข้าใจง่าย ใช้คำเปรียบเทียบเห็นภาพ)
+อธิบายตาเดินล่าสุด "${lastMoveSan}" ในตำแหน่ง FEN: ${fen} (Stockfish Eval: ${evalScore})
+ตอบเป็นภาษาไทยสั้นๆ กระชับ 2-3 ประโยค ใช้ศัพท์หมากรุกภาษาอังกฤษมาตรฐาน (เช่น Pin, Tempo, Outpost, Center) บอกเหตุผลว่าตาเดินนี้ดีหรือพลาดตรงไหน และควรวางแผนอย่างไรต่อ`;
+
+    try {
+      const model = getModel();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }]
+        })
+      });
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่สามารถดึงคำอธิบายได้";
+
+      localStorage.setItem(cacheKey, text);
+      renderCoach(text, "", "AI Coach", `Gemini (${model})`);
+    } catch (err) {
+      renderCoach(
+        `เกิดข้อผิดพลาดในการเรียก Gemini API: ${err.message}`,
+        "",
+        "Error",
+        "Gemini API"
+      );
+    }
+  }
+
+  return { getApiKey, getModel, saveSettings, clearCache, renderCoach, explainWithGemini };
+})();

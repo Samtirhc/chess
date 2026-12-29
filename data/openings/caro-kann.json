@@ -1,0 +1,42 @@
+{
+  "id": "caro-kann",
+  "title": "Caro-Kann Defense",
+  "category": "defending",
+  "difficulty": 1,
+  "player_color": "b",
+  "overview": "การรับมือ 1. e4 ของฝั่งดำที่แข็งแกร่งและปลอดภัย เตรียมดัน d5 โดยไม่ขังบิชอปขาวของตัวเอง",
+  "nodes": {
+    "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+      "san": "c6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เดิน c6 เตรียมฐานให้เบี้ย d5! ข้อดีของ Caro-Kann คือเราไม่ขังบิชอปช่องขาวของตัวเองเหมือน French Defense",
+      "next_plan": "ตาต่อไปดัน d5 ท้าทายเบี้ย e4 ของขาวทันที",
+      "opponent_replies": ["d4"]
+    },
+    "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq -": {
+      "san": "d5",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "ดัน d5 โจมตีศูนย์กลาง! ถ้าขาวกินเราก็มีเบี้ย c6 รอกินกลับอย่างมั่นคง",
+      "next_plan": "ถ้าขาวเดิน Nc3 ป้องกัน e4 ให้เรากิน dxe4 เพื่อเปิดทางให้บิชอป",
+      "opponent_replies": ["Nc3"]
+    },
+    "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq -": {
+      "san": "dxe4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "กิน dxe4 เพื่อคลายความตึงเครียดกลางกระดาน และเตรียมส่งบิชอปช่องขาวออกมาใช้งานนอกโครงสร้างเบี้ย",
+      "next_plan": "หลังขาวกินกลับ Nxe4 ให้รีบส่งบิชอป Bf5 ออกมาคุมช่องสำคัญทันที",
+      "opponent_replies": ["Nxe4"]
+    },
+    "rn1qkbnr/pp2pppp/2p5/5b2/3PN3/8/PPP2PPP/R1BQKBNR w KQkq -": {
+      "san": "Bf5",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "นี่คือตาเดินพระเอกของ Caro-Kann! ส่งบิชอป Bf5 ออกมาไล่ม้าขาวก่อนที่จะปิดประตูด้วย e6",
+      "next_plan": "เมื่อม้าขาวถอย ให้เดิน e6, Nd7, Ngf6 เพื่อพัฒนาหมากให้ครบและเข้าป้อมสั้น",
+      "opponent_replies": []
+    }
+  }
+}

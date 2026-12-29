@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chess Opening Coach — Monochrome Trainer</title>
+
+  <!-- Chessboard.js CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">♞</span>
+      <span class="brand-title">AI Chess Coach</span>
+      <span class="badge-mono">0-Token Hybrid</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-settings" class="btn btn-secondary" title="API Settings">⚙ Settings</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: Eval Bar + Chessboard -->
+    <section class="board-section">
+      <div class="board-wrapper">
+        <div class="eval-bar-container" title="Stockfish Evaluation">
+          <div id="eval-bar-black" class="eval-bar-black" style="height: 50%;"></div>
+          <span id="eval-score" class="eval-score">0.0</span>
+        </div>
+        <div id="board" class="chessboard-box"></div>
+      </div>
+
+      <div class="board-controls">
+        <button id="btn-reset" class="btn btn-secondary">↺ Reset</button>
+        <button id="btn-undo" class="btn btn-secondary">← Undo</button>
+        <button id="btn-flip" class="btn btn-secondary">⇅ Flip</button>
+        <button id="btn-explain-ai" class="btn btn-primary">✦ Explain Move (AI)</button>
+      </div>
+    </section>
+
+    <!-- Right: Curriculum, Coach Bubble, Move List -->
+    <aside class="sidebar">
+      <!-- Lesson Selector -->
+      <div class="card">
+        <div class="card-header">
+          <h2>บทเรียน (Curriculum)</h2>
+          <label class="toggle-label">
+            <input type="checkbox" id="toggle-trap-mode" />
+            <span>Random / Trap Mode</span>
+          </label>
+        </div>
+        <div class="selector-grid">
+          <select id="select-category" class="input-mono" aria-label="Category"></select>
+          <select id="select-opening" class="input-mono" aria-label="Opening"></select>
+        </div>
+        <p id="opening-overview" class="overview-text"></p>
+      </div>
+
+      <!-- Coach Speech Bubble -->
+      <div class="card coach-card">
+        <div class="coach-header">
+          <div class="coach-avatar">AI</div>
+          <div>
+            <div class="coach-name">Coach (Gotham-Style)</div>
+            <div id="coach-source" class="coach-source">Local Theory • 0 Tokens</div>
+          </div>
+          <span id="move-tag-badge" class="move-tag hidden">Mainline</span>
+        </div>
+        <div id="coach-speech" class="coach-speech">
+          เลือกบทเรียนด้านบนแล้วเริ่มเดินหมากได้เลย! ระบบจะตรวจตำราให้อัตโนมัติแบบไม่เสีย Token
+        </div>
+        <div id="coach-plan" class="coach-plan hidden"></div>
+      </div>
+
+      <!-- Move History -->
+      <div class="card moves-card">
+        <div class="card-header">
+          <h2>ประวัติตาเดิน (Moves)</h2>
+          <span id="engine-status" class="status-text">Stockfish: Loading...</span>
+        </div>
+        <div id="move-history" class="move-history"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>ตั้งค่า Gemini API</h3>
+        <button id="btn-close-modal" class="btn-icon">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note">
+          API Key จะถูกเก็บไว้ใน <code>localStorage</code> บนเครื่องของคุณเท่านั้น (ไม่ส่งไปที่อื่น)
+        </p>
+        <label class="field-label" for="input-api-key">Gemini API Key</label>
+        <input type="password" id="input-api-key" class="input-mono" placeholder="AIzaSy..." />
+
+        <label class="field-label" for="select-model">Gemini Model</label>
+        <select id="select-model" class="input-mono">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (แนะนำ / เร็ว)</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-clear-cache" class="btn btn-secondary">ล้าง Cache AI</button>
+        <button id="btn-save-settings" class="btn btn-primary">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Libraries via CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
+
+  <!-- App Modules -->
+  <script src="js/engine.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
