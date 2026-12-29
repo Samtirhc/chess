@@ -1,0 +1,45 @@
+{
+  "id": "desprez-opening",
+  "title": "[Lv.3] Desprez Opening",
+  "category": "openings",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "เปิดจุดอ่อนฝั่งคิง โดนสวนกลับง่าย",
+  "takeaways": [
+    "เปิดจุดอ่อนฝั่งคิง โดนสวนกลับง่าย",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/7P/8/PPPPPPP1/RNBQKBNR b KQkq": {
+      "san": "h4",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Desprez Opening: เดิน h4 — เปิดจุดอ่อนฝั่งคิง โดนสวนกลับง่าย",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    }
+  }
+}

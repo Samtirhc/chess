@@ -1,0 +1,160 @@
+{
+  "id": "blackburne-evans-combined-traps",
+  "title": "[Lv.3] Blackburne / Evans Combined Traps",
+  "category": "traps",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด",
+  "takeaways": [
+    "กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq": {
+      "san": "e4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Blackburne / Evans Combined Traps: เดิน e4 — กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq": {
+      "san": "Nf3",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Blackburne / Evans Combined Traps: เดิน Nf3 — กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nc6",
+      "opponent_replies": [
+        "Nc6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc6",
+          "player": "Mainline",
+          "counter_tip": "กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq": {
+      "san": "Bc4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Blackburne / Evans Combined Traps: เดิน Bc4 — กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Bc5",
+      "opponent_replies": [
+        "Bc5"
+      ],
+      "possibilities": [
+        {
+          "san": "Bc5",
+          "player": "Mainline",
+          "counter_tip": "กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq": {
+      "san": "b4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Blackburne / Evans Combined Traps: เดิน b4 — กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Bxb4",
+      "opponent_replies": [
+        "Bxb4"
+      ],
+      "possibilities": [
+        {
+          "san": "Bxb4",
+          "player": "Mainline",
+          "counter_tip": "กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "r1bqk1nr/pppp1ppp/2n5/4p3/1bB1P3/2P2N2/P2P1PPP/RNBQK2R b KQkq": {
+      "san": "c3",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Blackburne / Evans Combined Traps: เดิน c3 — กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Ba5",
+      "opponent_replies": [
+        "Ba5"
+      ],
+      "possibilities": [
+        {
+          "san": "Ba5",
+          "player": "Mainline",
+          "counter_tip": "กับดักต่อเนื่องจากการสละเบี้ยหลายตัวในเกมเปิด"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    }
+  }
+}

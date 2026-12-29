@@ -1,196 +1,124 @@
 {
   "id": "evans-gambit",
-  "title": "Evans Gambit",
+  "title": "[Lv.1] Evans Gambit",
   "category": "gambits",
-  "difficulty": 2,
+  "difficulty": 1,
   "player_color": "w",
-  "overview": "สละเบี้ย b4 ใน Italian Game เพื่อชิง Tempo ไล่บิชอปดำและสร้างศูนย์กลาง e4-d4",
+  "overview": "สละเบี้ยเพื่อยึดกลางกระดาน แผนบุกชัดเจนและทรงพลัง",
   "takeaways": [
-    "ใช้เบี้ย b4 ซื้อ Tempo ฟรี",
-    "ดัน c3-d4 ยึดศูนย์กลางทันที",
-    "โจมตีคิงดำที่ยังอยู่กลางกระดาน"
+    "สละเบี้ยเพื่อยึดกลางกระดาน แผนบุกชัดเจนและทรงพลัง",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
   ],
   "nodes": {
-    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq": {
       "san": "e4",
       "tag": "Mainline",
       "must_memorize": true,
-      "coach_speech": "เปิดเกมด้วย e4",
-      "next_plan": "พัฒนาม้า Nf3",
+      "coach_speech": "Evans Gambit: เดิน e4 — สละเบี้ยเพื่อยึดกลางกระดาน แผนบุกชัดเจนและทรงพลัง",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
       "opponent_replies": [
         "e5"
       ],
       "possibilities": [
         {
           "san": "e5",
-          "player": "GM / Tournament",
-          "counter_tip": "พัฒนาม้า Nf3"
+          "player": "Mainline",
+          "counter_tip": "สละเบี้ยเพื่อยึดกลางกระดาน แผนบุกชัดเจนและทรงพลัง"
         },
         {
           "san": "c5",
-          "player": "Sicilian Defense (GM Favorite)",
-          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
         },
         {
           "san": "e6",
-          "player": "French / QGD Structure",
-          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
         },
         {
           "san": "c6",
           "player": "Caro-Kann / Slav",
-          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
-        },
-        {
-          "san": "d5",
-          "player": "Classical Center",
-          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
         }
       ]
     },
-    "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq": {
       "san": "Nf3",
       "tag": "Mainline",
       "must_memorize": true,
-      "coach_speech": "พัฒนาม้า Nf3",
-      "next_plan": "ส่ง Bc4",
+      "coach_speech": "Evans Gambit: เดิน Nf3 — สละเบี้ยเพื่อยึดกลางกระดาน แผนบุกชัดเจนและทรงพลัง",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nc6",
       "opponent_replies": [
         "Nc6"
       ],
       "possibilities": [
         {
           "san": "Nc6",
-          "player": "GM / Tournament",
-          "counter_tip": "ส่ง Bc4"
+          "player": "Mainline",
+          "counter_tip": "สละเบี้ยเพื่อยึดกลางกระดาน แผนบุกชัดเจนและทรงพลัง"
         },
         {
           "san": "c5",
-          "player": "Sicilian Defense (GM Favorite)",
-          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
         },
         {
           "san": "c6",
           "player": "Caro-Kann / Slav",
-          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
         },
         {
           "san": "d5",
           "player": "Classical Center",
-          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
-        },
-        {
-          "san": "Nf6",
-          "player": "Indian / Hypermodern",
-          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
         }
       ]
     },
-    "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": {
+    "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq": {
       "san": "Bc4",
       "tag": "Mainline",
       "must_memorize": true,
-      "coach_speech": "ส่ง Bc4",
-      "next_plan": "รอดู Bc5 แล้วเดิน b4!",
+      "coach_speech": "Evans Gambit: เดิน Bc4 — สละเบี้ยเพื่อยึดกลางกระดาน แผนบุกชัดเจนและทรงพลัง",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Bc5",
       "opponent_replies": [
         "Bc5"
       ],
       "possibilities": [
         {
           "san": "Bc5",
-          "player": "GM / Tournament",
-          "counter_tip": "รอดู Bc5 แล้วเดิน b4!"
+          "player": "Mainline",
+          "counter_tip": "สละเบี้ยเพื่อยึดกลางกระดาน แผนบุกชัดเจนและทรงพลัง"
         },
         {
           "san": "d5",
           "player": "Classical Center",
-          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
         },
         {
           "san": "Nf6",
           "player": "Indian / Hypermodern",
-          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
-        },
-        {
-          "san": "g6",
-          "player": "Fianchetto / Dragon",
-          "counter_tip": "ดำเตรียม Bg7: ส่ง Be3-Qd2 เตรียมบุกฝั่งคิง"
-        },
-        {
-          "san": "a6",
-          "player": "Morphy Defense",
-          "counter_tip": "ดำไล่บิชอป: ถอย Ba4 เพื่อรักษาแรงกดดันบนแนวทแยง"
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
         }
       ]
     },
-    "r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq -": {
+    "r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq": {
       "san": "b4",
       "tag": "Key Idea",
       "must_memorize": true,
-      "coach_speech": "Evans Gambit! แจกเบี้ย b4 ไล่บิชอป c5 เพื่อชิง Tempo ดัน c3-d4",
-      "next_plan": "หลัง Bxb4 ให้เดิน c3 ไล่บิชอปอีกรอบ",
-      "opponent_replies": [
-        "Bxb4"
-      ],
-      "possibilities": [
-        {
-          "san": "Bxb4",
-          "player": "GM / Tournament",
-          "counter_tip": "หลัง Bxb4 ให้เดิน c3 ไล่บิชอปอีกรอบ"
-        },
-        {
-          "san": "d5",
-          "player": "Classical Center",
-          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
-        },
-        {
-          "san": "Nf6",
-          "player": "Indian / Hypermodern",
-          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
-        },
-        {
-          "san": "g6",
-          "player": "Fianchetto / Dragon",
-          "counter_tip": "ดำเตรียม Bg7: ส่ง Be3-Qd2 เตรียมบุกฝั่งคิง"
-        },
-        {
-          "san": "a6",
-          "player": "Morphy Defense",
-          "counter_tip": "ดำไล่บิชอป: ถอย Ba4 เพื่อรักษาแรงกดดันบนแนวทแยง"
-        }
-      ]
-    },
-    "r1bqk1nr/pppp1ppp/2n5/4p3/1bB1P3/2P2N2/P2P1PPP/RNBQK2R b KQkq -": {
-      "san": "c3",
-      "tag": "Key Idea",
-      "must_memorize": true,
-      "coach_speech": "เดิน c3 ไล่บิชอปและเตรียมดัน d4 ยึดศูนย์กลางทันที",
-      "next_plan": "ดัน d4 และเข้าป้อมสั้น O-O",
+      "coach_speech": "Evans Gambit: เดิน b4 — สละเบี้ยเพื่อยึดกลางกระดาน แผนบุกชัดเจนและทรงพลัง",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
       "opponent_replies": [],
       "possibilities": [
         {
           "san": "d5",
           "player": "Classical Center",
-          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
         },
         {
           "san": "Nf6",
           "player": "Indian / Hypermodern",
-          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
-        },
-        {
-          "san": "Bc5",
-          "player": "Giuoco Piano",
-          "counter_tip": "ดำส่งบิชอปสู้: เดิน c3 เตรียมดัน d4 หรือ b4 (Evans Gambit)"
-        },
-        {
-          "san": "g6",
-          "player": "Fianchetto / Dragon",
-          "counter_tip": "ดำเตรียม Bg7: ส่ง Be3-Qd2 เตรียมบุกฝั่งคิง"
-        },
-        {
-          "san": "a6",
-          "player": "Morphy Defense",
-          "counter_tip": "ดำไล่บิชอป: ถอย Ba4 เพื่อรักษาแรงกดดันบนแนวทแยง"
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
         }
       ]
     }

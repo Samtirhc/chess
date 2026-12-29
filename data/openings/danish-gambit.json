@@ -1,159 +1,107 @@
 {
   "id": "danish-gambit",
-  "title": "Danish Gambit",
+  "title": "[Lv.2] Danish Gambit",
   "category": "gambits",
-  "difficulty": 1,
+  "difficulty": 2,
   "player_color": "w",
-  "overview": "สละเบี้ย 2 ตัว (d4 และ c3) เพื่อเปิดแนวทแยงให้บิชอปคู่ถล่มฝั่งคิงดำ",
+  "overview": "สละ 2 เบี้ย บิชอปคู่ทำงานโหดมาก แต่ต้องรีบปิดเกม",
   "takeaways": [
-    "แลกเบี้ย 2 ตัวเพื่อแนวทแยงบิชอปคู่",
-    "ห้ามเสีย Tempo เดินหมากตัวเดิมซ้ำ",
-    "โจมตี f7 ก่อนดำเข้าป้อม"
+    "สละ 2 เบี้ย บิชอปคู่ทำงานโหดมาก แต่ต้องรีบปิดเกม",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
   ],
   "nodes": {
-    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq": {
       "san": "e4",
       "tag": "Mainline",
-      "must_memorize": true,
-      "coach_speech": "เปิดเกมด้วย e4",
-      "next_plan": "ดัน d4 ท้าทาย e5",
+      "must_memorize": false,
+      "coach_speech": "Danish Gambit: เดิน e4 — สละ 2 เบี้ย บิชอปคู่ทำงานโหดมาก แต่ต้องรีบปิดเกม",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
       "opponent_replies": [
         "e5"
       ],
       "possibilities": [
         {
           "san": "e5",
-          "player": "GM / Tournament",
-          "counter_tip": "ดัน d4 ท้าทาย e5"
+          "player": "Mainline",
+          "counter_tip": "สละ 2 เบี้ย บิชอปคู่ทำงานโหดมาก แต่ต้องรีบปิดเกม"
         },
         {
           "san": "c5",
-          "player": "Sicilian Defense (GM Favorite)",
-          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
         },
         {
           "san": "e6",
-          "player": "French / QGD Structure",
-          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง หรือพัฒนาม้า Nc3 กดดัน"
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
         },
         {
           "san": "c6",
           "player": "Caro-Kann / Slav",
-          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
-        },
-        {
-          "san": "d5",
-          "player": "Classical Center",
-          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
         }
       ]
     },
-    "rnbqkbnr/pppp1ppp/8/4p3/3PP3/8/PPP2PPP/RNBQKBNR b KQkq -": {
+    "rnbqkbnr/pppp1ppp/8/4p3/3PP3/8/PPP2PPP/RNBQKBNR b KQkq": {
       "san": "d4",
       "tag": "Mainline",
-      "must_memorize": true,
-      "coach_speech": "ดัน d4 เปิดเกมเร็ว",
-      "next_plan": "หลัง exd4 ให้เดิน c3 แจกเบี้ยต่อ!",
+      "must_memorize": false,
+      "coach_speech": "Danish Gambit: เดิน d4 — สละ 2 เบี้ย บิชอปคู่ทำงานโหดมาก แต่ต้องรีบปิดเกม",
+      "next_plan": "ตาต่อไปเตรียมรับมือ exd4",
       "opponent_replies": [
         "exd4"
       ],
       "possibilities": [
         {
           "san": "exd4",
-          "player": "GM / Tournament",
-          "counter_tip": "หลัง exd4 ให้เดิน c3 แจกเบี้ยต่อ!"
+          "player": "Mainline",
+          "counter_tip": "สละ 2 เบี้ย บิชอปคู่ทำงานโหดมาก แต่ต้องรีบปิดเกม"
         },
         {
           "san": "c5",
-          "player": "Sicilian Defense (GM Favorite)",
-          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
         },
         {
           "san": "c6",
           "player": "Caro-Kann / Slav",
-          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
         },
         {
           "san": "d5",
           "player": "Classical Center",
-          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
-        },
-        {
-          "san": "Nf6",
-          "player": "Indian / Hypermodern",
-          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
         }
       ]
     },
-    "rnbqkbnr/pppp1ppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq -": {
+    "rnbqkbnr/pppp1ppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq": {
       "san": "c3",
       "tag": "Key Idea",
-      "must_memorize": true,
-      "coach_speech": "Danish Gambit! แจกเบี้ย c3 เพื่อล่อให้ดำเสียเวลาเดินเบี้ย",
-      "next_plan": "ถ้าดำกิน dxc3 ให้ส่ง Bc4",
-      "opponent_replies": [
-        "dxc3"
-      ],
-      "possibilities": [
-        {
-          "san": "dxc3",
-          "player": "GM / Tournament",
-          "counter_tip": "ถ้าดำกิน dxc3 ให้ส่ง Bc4"
-        },
-        {
-          "san": "c5",
-          "player": "Sicilian Defense (GM Favorite)",
-          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
-        },
-        {
-          "san": "c6",
-          "player": "Caro-Kann / Slav",
-          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
-        },
-        {
-          "san": "d5",
-          "player": "Classical Center",
-          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
-        },
-        {
-          "san": "Nf6",
-          "player": "Indian / Hypermodern",
-          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
-        }
-      ]
-    },
-    "rnbqkbnr/pppp1ppp/8/8/2B1P3/2p5/PP3PPP/RNBQK1NR b KQkq -": {
-      "san": "Bc4",
-      "tag": "Key Idea",
-      "must_memorize": true,
-      "coach_speech": "ส่งบิชอป Bc4 เล็ง f7 และเปิดทางให้ Bxb2-Qxb2",
-      "next_plan": "เร่งพัฒนาหมากทุกตัวเข้าโจมตีคิงดำ",
+      "must_memorize": false,
+      "coach_speech": "Danish Gambit: เดิน c3 — สละ 2 เบี้ย บิชอปคู่ทำงานโหดมาก แต่ต้องรีบปิดเกม",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
       "opponent_replies": [],
       "possibilities": [
         {
           "san": "c5",
-          "player": "Sicilian Defense (GM Favorite)",
-          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
         },
         {
           "san": "c6",
           "player": "Caro-Kann / Slav",
-          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4 และพัฒนาหมากเร็ว"
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
         },
         {
           "san": "d5",
           "player": "Classical Center",
-          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5 เพื่อเปิดแนว"
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
         },
         {
           "san": "Nf6",
           "player": "Indian / Hypermodern",
-          "counter_tip": "ดำคุม e4-d5 จากระยะไกล: พัฒนา c4 หรือ Nc3 คุมพื้นที่"
-        },
-        {
-          "san": "Nc6",
-          "player": "Classical Development",
-          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 (Ruy Lopez) หรือ Bc4"
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
         }
       ]
     }

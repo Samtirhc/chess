@@ -1,0 +1,75 @@
+{
+  "id": "dutch-leningrad",
+  "title": "[Lv.2] Dutch Leningrad",
+  "category": "defending",
+  "difficulty": 2,
+  "player_color": "b",
+  "overview": "ดุดันกว่า Stonewall ต้องแม่นแทคติค",
+  "takeaways": [
+    "ดุดันกว่า Stonewall ต้องแม่นแทคติค",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq": {
+      "san": "f5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Dutch Leningrad: เดิน f5 — ดุดันกว่า Stonewall ต้องแม่นแทคติค",
+      "next_plan": "ตาต่อไปเตรียมรับมือ g3",
+      "opponent_replies": [
+        "g3"
+      ],
+      "possibilities": [
+        {
+          "san": "g3",
+          "player": "Mainline",
+          "counter_tip": "ดุดันกว่า Stonewall ต้องแม่นแทคติค"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/ppppp1pp/5n2/5p2/3P4/6P1/PPP1PP1P/RNBQKBNR w KQkq": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Dutch Leningrad: เดิน Nf6 — ดุดันกว่า Stonewall ต้องแม่นแทคติค",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Bg2",
+      "opponent_replies": [
+        "Bg2"
+      ],
+      "possibilities": [
+        {
+          "san": "Bg2",
+          "player": "Mainline",
+          "counter_tip": "ดุดันกว่า Stonewall ต้องแม่นแทคติค"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/ppppp2p/5np1/5p2/3P4/6P1/PPP1PPBP/RNBQK1NR w KQkq": {
+      "san": "g6",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Dutch Leningrad: เดิน g6 — ดุดันกว่า Stonewall ต้องแม่นแทคติค",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "d4"
+}

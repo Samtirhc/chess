@@ -1,0 +1,102 @@
+{
+  "id": "catalan-closed-defense",
+  "title": "[Lv.2] Catalan Closed Defense",
+  "category": "defending",
+  "difficulty": 2,
+  "player_color": "b",
+  "overview": "ต้องอดทนตั้งรับแรงกดดันบิชอปขาว",
+  "takeaways": [
+    "ต้องอดทนตั้งรับแรงกดดันบิชอปขาว",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Catalan Closed Defense: เดิน Nf6 — ต้องอดทนตั้งรับแรงกดดันบิชอปขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c4",
+      "opponent_replies": [
+        "c4"
+      ],
+      "possibilities": [
+        {
+          "san": "c4",
+          "player": "Mainline",
+          "counter_tip": "ต้องอดทนตั้งรับแรงกดดันบิชอปขาว"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq": {
+      "san": "e6",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Catalan Closed Defense: เดิน e6 — ต้องอดทนตั้งรับแรงกดดันบิชอปขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ g3",
+      "opponent_replies": [
+        "g3"
+      ],
+      "possibilities": [
+        {
+          "san": "g3",
+          "player": "Mainline",
+          "counter_tip": "ต้องอดทนตั้งรับแรงกดดันบิชอปขาว"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq": {
+      "san": "d5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Catalan Closed Defense: เดิน d5 — ต้องอดทนตั้งรับแรงกดดันบิชอปขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Bg2",
+      "opponent_replies": [
+        "Bg2"
+      ],
+      "possibilities": [
+        {
+          "san": "Bg2",
+          "player": "Mainline",
+          "counter_tip": "ต้องอดทนตั้งรับแรงกดดันบิชอปขาว"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        }
+      ]
+    },
+    "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq": {
+      "san": "Be7",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Catalan Closed Defense: เดิน Be7 — ต้องอดทนตั้งรับแรงกดดันบิชอปขาว",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "d4"
+}

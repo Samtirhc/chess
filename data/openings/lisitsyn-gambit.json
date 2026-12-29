@@ -1,0 +1,77 @@
+{
+  "id": "lisitsyn-gambit",
+  "title": "[Lv.3] Lisitsyn Gambit",
+  "category": "gambits",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "คล้าย Staunton แต่เปิดจาก 1. Nf3",
+  "takeaways": [
+    "คล้าย Staunton แต่เปิดจาก 1. Nf3",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq": {
+      "san": "Nf3",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Lisitsyn Gambit: เดิน Nf3 — คล้าย Staunton แต่เปิดจาก 1. Nf3",
+      "next_plan": "ตาต่อไปเตรียมรับมือ f5",
+      "opponent_replies": [
+        "f5"
+      ],
+      "possibilities": [
+        {
+          "san": "f5",
+          "player": "Mainline",
+          "counter_tip": "คล้าย Staunton แต่เปิดจาก 1. Nf3"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkbnr/ppppp1pp/8/5p2/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq": {
+      "san": "e4",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Lisitsyn Gambit: เดิน e4 — คล้าย Staunton แต่เปิดจาก 1. Nf3",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    }
+  }
+}

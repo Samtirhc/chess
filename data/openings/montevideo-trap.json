@@ -1,0 +1,143 @@
+{
+  "id": "montevideo-trap",
+  "title": "[Lv.3] Montevideo Trap",
+  "category": "traps",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "คำนวณการแลกหมากซ้อนกันหลายชั้นเพื่อดักกินตัวหมาก",
+  "takeaways": [
+    "คำนวณการแลกหมากซ้อนกันหลายชั้นเพื่อดักกินตัวหมาก",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq": {
+      "san": "e4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Montevideo Trap: เดิน e4 — คำนวณการแลกหมากซ้อนกันหลายชั้นเพื่อดักกินตัวหมาก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c6",
+      "opponent_replies": [
+        "c6"
+      ],
+      "possibilities": [
+        {
+          "san": "c6",
+          "player": "Mainline",
+          "counter_tip": "คำนวณการแลกหมากซ้อนกันหลายชั้นเพื่อดักกินตัวหมาก"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Montevideo Trap: เดิน d4 — คำนวณการแลกหมากซ้อนกันหลายชั้นเพื่อดักกินตัวหมาก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d5",
+      "opponent_replies": [
+        "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Mainline",
+          "counter_tip": "คำนวณการแลกหมากซ้อนกันหลายชั้นเพื่อดักกินตัวหมาก"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq": {
+      "san": "Nc3",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Montevideo Trap: เดิน Nc3 — คำนวณการแลกหมากซ้อนกันหลายชั้นเพื่อดักกินตัวหมาก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ dxe4",
+      "opponent_replies": [
+        "dxe4"
+      ],
+      "possibilities": [
+        {
+          "san": "dxe4",
+          "player": "Mainline",
+          "counter_tip": "คำนวณการแลกหมากซ้อนกันหลายชั้นเพื่อดักกินตัวหมาก"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkbnr/pp2pppp/2p5/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq": {
+      "san": "Nxe4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Montevideo Trap: เดิน Nxe4 — คำนวณการแลกหมากซ้อนกันหลายชั้นเพื่อดักกินตัวหมาก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nd7",
+      "opponent_replies": [
+        "Nd7"
+      ],
+      "possibilities": [
+        {
+          "san": "Nd7",
+          "player": "Mainline",
+          "counter_tip": "คำนวณการแลกหมากซ้อนกันหลายชั้นเพื่อดักกินตัวหมาก"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    }
+  }
+}

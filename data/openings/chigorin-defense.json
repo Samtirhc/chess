@@ -1,0 +1,48 @@
+{
+  "id": "chigorin-defense",
+  "title": "[Lv.3] Chigorin Defense",
+  "category": "defending",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "ผิดหลักการเบื้องต้น (ขวางเบี้ย c) ศัตรูแก้ทางได้ถ้าเล่นเป็น",
+  "takeaways": [
+    "ผิดหลักการเบื้องต้น (ขวางเบี้ย c) ศัตรูแก้ทางได้ถ้าเล่นเป็น",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq": {
+      "san": "d5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Chigorin Defense: เดิน d5 — ผิดหลักการเบื้องต้น (ขวางเบี้ย c) ศัตรูแก้ทางได้ถ้าเล่นเป็น",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c4",
+      "opponent_replies": [
+        "c4"
+      ],
+      "possibilities": [
+        {
+          "san": "c4",
+          "player": "Mainline",
+          "counter_tip": "ผิดหลักการเบื้องต้น (ขวางเบี้ย c) ศัตรูแก้ทางได้ถ้าเล่นเป็น"
+        }
+      ]
+    },
+    "r1bqkbnr/ppp1pppp/2n5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq": {
+      "san": "Nc6",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Chigorin Defense: เดิน Nc6 — ผิดหลักการเบื้องต้น (ขวางเบี้ย c) ศัตรูแก้ทางได้ถ้าเล่นเป็น",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "d4"
+}

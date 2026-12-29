@@ -1,0 +1,64 @@
+{
+  "id": "benoni-defense-modern",
+  "title": "[Lv.3] Benoni Defense - Modern",
+  "category": "defending",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "เสียเปรียบพื้นที่ ต้องใช้ความแม่นยำสูงในการสวนกลับ",
+  "takeaways": [
+    "เสียเปรียบพื้นที่ ต้องใช้ความแม่นยำสูงในการสวนกลับ",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Benoni Defense - Modern: เดิน Nf6 — เสียเปรียบพื้นที่ ต้องใช้ความแม่นยำสูงในการสวนกลับ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c4",
+      "opponent_replies": [
+        "c4"
+      ],
+      "possibilities": [
+        {
+          "san": "c4",
+          "player": "Mainline",
+          "counter_tip": "เสียเปรียบพื้นที่ ต้องใช้ความแม่นยำสูงในการสวนกลับ"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/8/PP2PPPP/RNBQKBNR w KQkq": {
+      "san": "c5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Benoni Defense - Modern: เดิน c5 — เสียเปรียบพื้นที่ ต้องใช้ความแม่นยำสูงในการสวนกลับ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d5",
+      "opponent_replies": [
+        "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Mainline",
+          "counter_tip": "เสียเปรียบพื้นที่ ต้องใช้ความแม่นยำสูงในการสวนกลับ"
+        }
+      ]
+    },
+    "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq": {
+      "san": "e6",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Benoni Defense - Modern: เดิน e6 — เสียเปรียบพื้นที่ ต้องใช้ความแม่นยำสูงในการสวนกลับ",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": []
+    }
+  },
+  "first_opponent_move": "d4"
+}

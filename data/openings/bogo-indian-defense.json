@@ -1,0 +1,74 @@
+{
+  "id": "bogo-indian-defense",
+  "title": "[Lv.1] Bogo-Indian Defense",
+  "category": "defending",
+  "difficulty": 1,
+  "player_color": "b",
+  "overview": "รุกคิงพัฒนาหมากเร็ว จำน้อยกว่า Nimzo",
+  "takeaways": [
+    "รุกคิงพัฒนาหมากเร็ว จำน้อยกว่า Nimzo",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Bogo-Indian Defense: เดิน Nf6 — รุกคิงพัฒนาหมากเร็ว จำน้อยกว่า Nimzo",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c4",
+      "opponent_replies": [
+        "c4"
+      ],
+      "possibilities": [
+        {
+          "san": "c4",
+          "player": "Mainline",
+          "counter_tip": "รุกคิงพัฒนาหมากเร็ว จำน้อยกว่า Nimzo"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq": {
+      "san": "e6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Bogo-Indian Defense: เดิน e6 — รุกคิงพัฒนาหมากเร็ว จำน้อยกว่า Nimzo",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nf3",
+      "opponent_replies": [
+        "Nf3"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf3",
+          "player": "Mainline",
+          "counter_tip": "รุกคิงพัฒนาหมากเร็ว จำน้อยกว่า Nimzo"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/5N2/PP2PPPP/RNBQKB1R w KQkq": {
+      "san": "Bb4+",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "Bogo-Indian Defense: เดิน Bb4+ — รุกคิงพัฒนาหมากเร็ว จำน้อยกว่า Nimzo",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": []
+    }
+  },
+  "first_opponent_move": "d4"
+}

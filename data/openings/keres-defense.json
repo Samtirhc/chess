@@ -1,0 +1,47 @@
+{
+  "id": "keres-defense",
+  "title": "[Lv.3] Keres Defense",
+  "category": "defending",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "เสียจังหวะบิชอปถ้าขาวรับมือถูกวิธี",
+  "takeaways": [
+    "เสียจังหวะบิชอปถ้าขาวรับมือถูกวิธี",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppp1ppp/4p3/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq": {
+      "san": "e6",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Keres Defense: เดิน e6 — เสียจังหวะบิชอปถ้าขาวรับมือถูกวิธี",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c4",
+      "opponent_replies": [
+        "c4"
+      ],
+      "possibilities": [
+        {
+          "san": "c4",
+          "player": "Mainline",
+          "counter_tip": "เสียจังหวะบิชอปถ้าขาวรับมือถูกวิธี"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqk1nr/pppp1ppp/4p3/8/1bPP4/8/PP2PPPP/RNBQKBNR w KQkq": {
+      "san": "Bb4+",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Keres Defense: เดิน Bb4+ — เสียจังหวะบิชอปถ้าขาวรับมือถูกวิธี",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": []
+    }
+  },
+  "first_opponent_move": "d4"
+}

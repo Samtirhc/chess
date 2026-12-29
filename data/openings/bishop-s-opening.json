@@ -1,0 +1,77 @@
+{
+  "id": "bishop-s-opening",
+  "title": "[Lv.1] Bishop's Opening",
+  "category": "openings",
+  "difficulty": 1,
+  "player_color": "w",
+  "overview": "พัฒนาบิชอปก่อนม้า แผนการเล่นไม่ซับซ้อน",
+  "takeaways": [
+    "พัฒนาบิชอปก่อนม้า แผนการเล่นไม่ซับซ้อน",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Bishop's Opening: เดิน e4 — พัฒนาบิชอปก่อนม้า แผนการเล่นไม่ซับซ้อน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "พัฒนาบิชอปก่อนม้า แผนการเล่นไม่ซับซ้อน"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq": {
+      "san": "Bc4",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "Bishop's Opening: เดิน Bc4 — พัฒนาบิชอปก่อนม้า แผนการเล่นไม่ซับซ้อน",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    }
+  }
+}

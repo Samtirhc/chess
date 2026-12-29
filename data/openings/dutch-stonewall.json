@@ -1,0 +1,69 @@
+{
+  "id": "dutch-stonewall",
+  "title": "[Lv.2] Dutch Stonewall",
+  "category": "defending",
+  "difficulty": 2,
+  "player_color": "b",
+  "overview": "โครงสร้างชัดเจน แต่ต้องระวังจุดอ่อนช่อง e5",
+  "takeaways": [
+    "โครงสร้างชัดเจน แต่ต้องระวังจุดอ่อนช่อง e5",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq": {
+      "san": "f5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Dutch Stonewall: เดิน f5 — โครงสร้างชัดเจน แต่ต้องระวังจุดอ่อนช่อง e5",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e3",
+      "opponent_replies": [
+        "e3"
+      ],
+      "possibilities": [
+        {
+          "san": "e3",
+          "player": "Mainline",
+          "counter_tip": "โครงสร้างชัดเจน แต่ต้องระวังจุดอ่อนช่อง e5"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/ppppp1pp/5n2/5p2/3P4/4P3/PPP2PPP/RNBQKBNR w KQkq": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Dutch Stonewall: เดิน Nf6 — โครงสร้างชัดเจน แต่ต้องระวังจุดอ่อนช่อง e5",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Bd3",
+      "opponent_replies": [
+        "Bd3"
+      ],
+      "possibilities": [
+        {
+          "san": "Bd3",
+          "player": "Mainline",
+          "counter_tip": "โครงสร้างชัดเจน แต่ต้องระวังจุดอ่อนช่อง e5"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/ppp1p1pp/5n2/3p1p2/3P4/3BP3/PPP2PPP/RNBQK1NR w KQkq": {
+      "san": "d5",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Dutch Stonewall: เดิน d5 — โครงสร้างชัดเจน แต่ต้องระวังจุดอ่อนช่อง e5",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": []
+    }
+  },
+  "first_opponent_move": "d4"
+}

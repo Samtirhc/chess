@@ -1,0 +1,47 @@
+{
+  "id": "englund-gambit",
+  "title": "[Lv.3] Englund Gambit",
+  "category": "gambits",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "เป็นรองในเชิงทฤษฎี 100% ใช้ได้ผลเฉพาะตอนศัตรูไม่ระวังกับดัก",
+  "takeaways": [
+    "เป็นรองในเชิงทฤษฎี 100% ใช้ได้ผลเฉพาะตอนศัตรูไม่ระวังกับดัก",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Englund Gambit: เดิน d4 — เป็นรองในเชิงทฤษฎี 100% ใช้ได้ผลเฉพาะตอนศัตรูไม่ระวังกับดัก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "เป็นรองในเชิงทฤษฎี 100% ใช้ได้ผลเฉพาะตอนศัตรูไม่ระวังกับดัก"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    }
+  }
+}

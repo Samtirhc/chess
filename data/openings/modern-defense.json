@@ -1,0 +1,31 @@
+{
+  "id": "modern-defense",
+  "title": "[Lv.2] Modern Defense",
+  "category": "defending",
+  "difficulty": 2,
+  "player_color": "b",
+  "overview": "ยืดหยุ่นสูง แต่เสี่ยงโดนขาวบีบพื้นที่จนหายใจไม่ออก",
+  "takeaways": [
+    "ยืดหยุ่นสูง แต่เสี่ยงโดนขาวบีบพื้นที่จนหายใจไม่ออก",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq": {
+      "san": "g6",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Modern Defense: เดิน g6 — ยืดหยุ่นสูง แต่เสี่ยงโดนขาวบีบพื้นที่จนหายใจไม่ออก",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "e4"
+}

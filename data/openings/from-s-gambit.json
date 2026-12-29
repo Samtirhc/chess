@@ -1,0 +1,47 @@
+{
+  "id": "from-s-gambit",
+  "title": "[Lv.3] From's Gambit",
+  "category": "gambits",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "สวนกลับ Bird's Opening แบบบ้าคลั่ง",
+  "takeaways": [
+    "สวนกลับ Bird's Opening แบบบ้าคลั่ง",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq": {
+      "san": "f4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "From's Gambit: เดิน f4 — สวนกลับ Bird's Opening แบบบ้าคลั่ง",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "สวนกลับ Bird's Opening แบบบ้าคลั่ง"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    }
+  }
+}

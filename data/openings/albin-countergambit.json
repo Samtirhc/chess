@@ -1,0 +1,79 @@
+{
+  "id": "albin-countergambit",
+  "title": "[Lv.2] Albin Countergambit",
+  "category": "gambits",
+  "difficulty": 2,
+  "player_color": "w",
+  "overview": "สร้างเบี้ยลิ่มที่ e4 กวนใจขาวได้ดี",
+  "takeaways": [
+    "สร้างเบี้ยลิ่มที่ e4 กวนใจขาวได้ดี",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Albin Countergambit: เดิน d4 — สร้างเบี้ยลิ่มที่ e4 กวนใจขาวได้ดี",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d5",
+      "opponent_replies": [
+        "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Mainline",
+          "counter_tip": "สร้างเบี้ยลิ่มที่ e4 กวนใจขาวได้ดี"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq": {
+      "san": "c4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Albin Countergambit: เดิน c4 — สร้างเบี้ยลิ่มที่ e4 กวนใจขาวได้ดี",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "สร้างเบี้ยลิ่มที่ e4 กวนใจขาวได้ดี"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    }
+  }
+}

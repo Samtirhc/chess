@@ -1,0 +1,58 @@
+{
+  "id": "king-s-indian-defense-kid",
+  "title": "[Lv.3] King's Indian Defense - KID",
+  "category": "defending",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "บุกมันส์มาก แต่ต้องจำทฤษฎีและแทคติคการบุกฝั่งคิงอย่างลึกซึ้ง",
+  "takeaways": [
+    "บุกมันส์มาก แต่ต้องจำทฤษฎีและแทคติคการบุกฝั่งคิงอย่างลึกซึ้ง",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "King's Indian Defense - KID: เดิน Nf6 — บุกมันส์มาก แต่ต้องจำทฤษฎีและแทคติคการบุกฝั่งคิงอย่างลึกซึ้ง",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c4",
+      "opponent_replies": [
+        "c4"
+      ],
+      "possibilities": [
+        {
+          "san": "c4",
+          "player": "Mainline",
+          "counter_tip": "บุกมันส์มาก แต่ต้องจำทฤษฎีและแทคติคการบุกฝั่งคิงอย่างลึกซึ้ง"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq": {
+      "san": "g6",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "King's Indian Defense - KID: เดิน g6 — บุกมันส์มาก แต่ต้องจำทฤษฎีและแทคติคการบุกฝั่งคิงอย่างลึกซึ้ง",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "d4"
+}

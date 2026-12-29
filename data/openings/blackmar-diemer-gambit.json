@@ -1,0 +1,141 @@
+{
+  "id": "blackmar-diemer-gambit",
+  "title": "[Lv.2] Blackmar-Diemer Gambit",
+  "category": "gambits",
+  "difficulty": 2,
+  "player_color": "w",
+  "overview": "เปิดไฟล์ f โจมตีสนุก",
+  "takeaways": [
+    "เปิดไฟล์ f โจมตีสนุก",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Blackmar-Diemer Gambit: เดิน d4 — เปิดไฟล์ f โจมตีสนุก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d5",
+      "opponent_replies": [
+        "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Mainline",
+          "counter_tip": "เปิดไฟล์ f โจมตีสนุก"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3p4/3PP3/8/PPP2PPP/RNBQKBNR b KQkq": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Blackmar-Diemer Gambit: เดิน e4 — เปิดไฟล์ f โจมตีสนุก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ dxe4",
+      "opponent_replies": [
+        "dxe4"
+      ],
+      "possibilities": [
+        {
+          "san": "dxe4",
+          "player": "Mainline",
+          "counter_tip": "เปิดไฟล์ f โจมตีสนุก"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/8/3Pp3/2N5/PPP2PPP/R1BQKBNR b KQkq": {
+      "san": "Nc3",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Blackmar-Diemer Gambit: เดิน Nc3 — เปิดไฟล์ f โจมตีสนุก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nf6",
+      "opponent_replies": [
+        "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "Mainline",
+          "counter_tip": "เปิดไฟล์ f โจมตีสนุก"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkb1r/ppp1pppp/5n2/8/3Pp3/2N2P2/PPP3PP/R1BQKBNR b KQkq": {
+      "san": "f3",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Blackmar-Diemer Gambit: เดิน f3 — เปิดไฟล์ f โจมตีสนุก",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    }
+  }
+}

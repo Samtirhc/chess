@@ -1,107 +1,28 @@
 {
   "id": "french-defense",
-  "title": "French Defense",
+  "title": "[Lv.1] French Defense",
   "category": "defending",
-  "difficulty": 2,
+  "difficulty": 1,
   "player_color": "b",
-  "overview": "รับมือ 1. e4 ด้วยกำแพงเบี้ย e6-d5 แล้วสวนกลับด้วย c5",
+  "overview": "แข็งแกร่ง แต่ต้องเข้าใจวิธีแก้ปัญหาบิชอปช่องขาวถูกขัง",
   "takeaways": [
-    "สร้างกำแพง e6-d5",
-    "โจมตีฐานเบี้ย d4 ด้วย c5 เสมอ",
-    "ระวังบิชอป c8 ที่อาจถูกขัง"
+    "แข็งแกร่ง แต่ต้องเข้าใจวิธีแก้ปัญหาบิชอปช่องขาวถูกขัง",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
   ],
   "nodes": {
-    "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+    "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq": {
       "san": "e6",
-      "tag": "Mainline",
-      "must_memorize": true,
-      "coach_speech": "French Defense! เตรียมฐานให้เบี้ย d5",
-      "next_plan": "ดัน d5 ท้าทาย e4 ทันที",
-      "opponent_replies": [
-        "d4"
-      ],
-      "possibilities": [
-        {
-          "san": "d4",
-          "player": "GM / Tournament",
-          "counter_tip": "ดัน d5 ท้าทาย e4 ทันที"
-        },
-        {
-          "san": "e5",
-          "player": "Open Game (GM Mainline)",
-          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4 เล็ง f7"
-        },
-        {
-          "san": "Nh3",
-          "player": "Tournament Alternative",
-          "counter_tip": "ดัน d5 ท้าทาย e4 ทันที"
-        },
-        {
-          "san": "Nf3",
-          "player": "Tournament Alternative",
-          "counter_tip": "ดัน d5 ท้าทาย e4 ทันที"
-        }
-      ]
-    },
-    "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq -": {
-      "san": "d5",
       "tag": "Key Idea",
       "must_memorize": true,
-      "coach_speech": "ดัน d5 โจมตีเบี้ย e4 เพื่อบังคับให้ขาวตัดสินใจ",
-      "next_plan": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที",
-      "opponent_replies": [
-        "e5"
-      ],
-      "possibilities": [
-        {
-          "san": "e5",
-          "player": "GM / Tournament",
-          "counter_tip": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที"
-        },
-        {
-          "san": "Nh3",
-          "player": "Tournament Alternative",
-          "counter_tip": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที"
-        },
-        {
-          "san": "Nf3",
-          "player": "Tournament Alternative",
-          "counter_tip": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที"
-        },
-        {
-          "san": "Ne2",
-          "player": "Tournament Alternative",
-          "counter_tip": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที"
-        }
-      ]
-    },
-    "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq -": {
-      "san": "c5",
-      "tag": "Key Idea",
-      "must_memorize": true,
-      "coach_speech": "หัวใจของ French Defense! โจมตีฐานเบี้ย d4 ของขาวทันที",
-      "next_plan": "ส่ง Nc6, Qb6 กดดันจุด d4 ต่อเนื่อง",
+      "coach_speech": "French Defense: เดิน e6 — แข็งแกร่ง แต่ต้องเข้าใจวิธีแก้ปัญหาบิชอปช่องขาวถูกขัง",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
       "opponent_replies": [],
       "possibilities": [
         {
-          "san": "Nh3",
-          "player": "Tournament Alternative",
-          "counter_tip": "ส่ง Nc6, Qb6 กดดันจุด d4 ต่อเนื่อง"
-        },
-        {
-          "san": "Nf3",
-          "player": "Tournament Alternative",
-          "counter_tip": "ส่ง Nc6, Qb6 กดดันจุด d4 ต่อเนื่อง"
-        },
-        {
-          "san": "Ne2",
-          "player": "Tournament Alternative",
-          "counter_tip": "ส่ง Nc6, Qb6 กดดันจุด d4 ต่อเนื่อง"
-        },
-        {
-          "san": "Ba6",
-          "player": "Tournament Alternative",
-          "counter_tip": "ส่ง Nc6, Qb6 กดดันจุด d4 ต่อเนื่อง"
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
         }
       ]
     }

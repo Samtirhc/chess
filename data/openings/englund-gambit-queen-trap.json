@@ -1,0 +1,133 @@
+{
+  "id": "englund-gambit-queen-trap",
+  "title": "[Lv.1] Englund Gambit Queen Trap",
+  "category": "traps",
+  "difficulty": 1,
+  "player_color": "w",
+  "overview": "ล่อให้ขาวใช้บิชอปกันรุกแล้วกินเรือฟรีใน 8 ตา",
+  "takeaways": [
+    "ล่อให้ขาวใช้บิชอปกันรุกแล้วกินเรือฟรีใน 8 ตา",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Englund Gambit Queen Trap: เดิน d4 — ล่อให้ขาวใช้บิชอปกันรุกแล้วกินเรือฟรีใน 8 ตา",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวใช้บิชอปกันรุกแล้วกินเรือฟรีใน 8 ตา"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "dxe5",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Englund Gambit Queen Trap: เดิน dxe5 — ล่อให้ขาวใช้บิชอปกันรุกแล้วกินเรือฟรีใน 8 ตา",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nc6",
+      "opponent_replies": [
+        "Nc6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc6",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวใช้บิชอปกันรุกแล้วกินเรือฟรีใน 8 ตา"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R b KQkq": {
+      "san": "Nf3",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Englund Gambit Queen Trap: เดิน Nf3 — ล่อให้ขาวใช้บิชอปกันรุกแล้วกินเรือฟรีใน 8 ตา",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Qe7",
+      "opponent_replies": [
+        "Qe7"
+      ],
+      "possibilities": [
+        {
+          "san": "Qe7",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวใช้บิชอปกันรุกแล้วกินเรือฟรีใน 8 ตา"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "r1b1kbnr/ppppqppp/2n5/4P3/5B2/5N2/PPP1PPPP/RN1QKB1R b KQkq": {
+      "san": "Bf4",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Englund Gambit Queen Trap: เดิน Bf4 — ล่อให้ขาวใช้บิชอปกันรุกแล้วกินเรือฟรีใน 8 ตา",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Qb4+",
+      "opponent_replies": [
+        "Qb4+"
+      ],
+      "possibilities": [
+        {
+          "san": "Qb4+",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวใช้บิชอปกันรุกแล้วกินเรือฟรีใน 8 ตา"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    }
+  }
+}

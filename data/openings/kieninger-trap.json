@@ -1,0 +1,224 @@
+{
+  "id": "kieninger-trap",
+  "title": "[Lv.2] Kieninger Trap",
+  "category": "traps",
+  "difficulty": 2,
+  "player_color": "w",
+  "overview": "ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate",
+  "takeaways": [
+    "ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Kieninger Trap: เดิน d4 — ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nf6",
+      "opponent_replies": [
+        "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq": {
+      "san": "c4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Kieninger Trap: เดิน c4 — ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkb1r/pppp1ppp/5n2/4P3/2P5/8/PP2PPPP/RNBQKBNR b KQkq": {
+      "san": "dxe5",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Kieninger Trap: เดิน dxe5 — ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Ng4",
+      "opponent_replies": [
+        "Ng4"
+      ],
+      "possibilities": [
+        {
+          "san": "Ng4",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/pppp1ppp/8/4P3/2P2Bn1/8/PP2PPPP/RN1QKBNR b KQkq": {
+      "san": "Bf4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Kieninger Trap: เดิน Bf4 — ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nc6",
+      "opponent_replies": [
+        "Nc6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc6",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "r1bqkb1r/pppp1ppp/2n5/4P3/2P2Bn1/5N2/PP2PPPP/RN1QKB1R b KQkq": {
+      "san": "Nf3",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Kieninger Trap: เดิน Nf3 — ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Bb4+",
+      "opponent_replies": [
+        "Bb4+"
+      ],
+      "possibilities": [
+        {
+          "san": "Bb4+",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "r1bqk2r/pppp1ppp/2n5/4P3/1bP2Bn1/5N2/PP1NPPPP/R2QKB1R b KQkq": {
+      "san": "Nbd2",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Kieninger Trap: เดิน Nbd2 — ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Qe7",
+      "opponent_replies": [
+        "Qe7"
+      ],
+      "possibilities": [
+        {
+          "san": "Qe7",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "r1b1k2r/ppppqppp/2n5/4P3/1bP2Bn1/P4N2/1P1NPPPP/R2QKB1R b KQkq": {
+      "san": "a3",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Kieninger Trap: เดิน a3 — ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Ngxe5",
+      "opponent_replies": [
+        "Ngxe5"
+      ],
+      "possibilities": [
+        {
+          "san": "Ngxe5",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวปกป้องเบี้ยผิดวิธีจนโดนม้ารุกฆาตแบบ Smothered Mate"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "borg-defense",
+  "title": "[Lv.3] Borg Defense",
+  "category": "defending",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "เปิดหน้าคิงตัวเอง โดนลงโทษง่ายที่สุด",
+  "takeaways": [
+    "เปิดหน้าคิงตัวเอง โดนลงโทษง่ายที่สุด",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppp1p/8/6p1/4P3/8/PPPP1PPP/RNBQKBNR w KQkq": {
+      "san": "g5",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Borg Defense: เดิน g5 — เปิดหน้าคิงตัวเอง โดนลงโทษง่ายที่สุด",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "e4"
+}

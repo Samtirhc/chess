@@ -1,0 +1,143 @@
+{
+  "id": "halosar-trap-qgd",
+  "title": "[Lv.3] Halosar Trap (QGD)",
+  "category": "traps",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "ใช้การรุกเช็กและเปิดแนวควีนเก็บหมาก",
+  "takeaways": [
+    "ใช้การรุกเช็กและเปิดแนวควีนเก็บหมาก",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Halosar Trap (QGD): เดิน d4 — ใช้การรุกเช็กและเปิดแนวควีนเก็บหมาก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d5",
+      "opponent_replies": [
+        "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Mainline",
+          "counter_tip": "ใช้การรุกเช็กและเปิดแนวควีนเก็บหมาก"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq": {
+      "san": "c4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Halosar Trap (QGD): เดิน c4 — ใช้การรุกเช็กและเปิดแนวควีนเก็บหมาก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e6",
+      "opponent_replies": [
+        "e6"
+      ],
+      "possibilities": [
+        {
+          "san": "e6",
+          "player": "Mainline",
+          "counter_tip": "ใช้การรุกเช็กและเปิดแนวควีนเก็บหมาก"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq": {
+      "san": "Nc3",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Halosar Trap (QGD): เดิน Nc3 — ใช้การรุกเช็กและเปิดแนวควีนเก็บหมาก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nf6",
+      "opponent_replies": [
+        "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "Mainline",
+          "counter_tip": "ใช้การรุกเช็กและเปิดแนวควีนเก็บหมาก"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq": {
+      "san": "Bg5",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Halosar Trap (QGD): เดิน Bg5 — ใช้การรุกเช็กและเปิดแนวควีนเก็บหมาก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Be7",
+      "opponent_replies": [
+        "Be7"
+      ],
+      "possibilities": [
+        {
+          "san": "Be7",
+          "player": "Mainline",
+          "counter_tip": "ใช้การรุกเช็กและเปิดแนวควีนเก็บหมาก"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    }
+  }
+}

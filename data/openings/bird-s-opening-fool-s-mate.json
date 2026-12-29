@@ -1,0 +1,79 @@
+{
+  "id": "bird-s-opening-fool-s-mate",
+  "title": "[Lv.1] Bird's Opening Fool's Mate",
+  "category": "traps",
+  "difficulty": 1,
+  "player_color": "w",
+  "overview": "คล้าย Fool's Mate แต่เกิดในฝั่งขาวที่เปิด 1. f4",
+  "takeaways": [
+    "คล้าย Fool's Mate แต่เกิดในฝั่งขาวที่เปิด 1. f4",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq": {
+      "san": "f4",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Bird's Opening Fool's Mate: เดิน f4 — คล้าย Fool's Mate แต่เกิดในฝั่งขาวที่เปิด 1. f4",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "คล้าย Fool's Mate แต่เกิดในฝั่งขาวที่เปิด 1. f4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p3/5PP1/8/PPPPP2P/RNBQKBNR b KQkq": {
+      "san": "g4",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Bird's Opening Fool's Mate: เดิน g4 — คล้าย Fool's Mate แต่เกิดในฝั่งขาวที่เปิด 1. f4",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Qh4#",
+      "opponent_replies": [
+        "Qh4#"
+      ],
+      "possibilities": [
+        {
+          "san": "Qh4#",
+          "player": "Mainline",
+          "counter_tip": "คล้าย Fool's Mate แต่เกิดในฝั่งขาวที่เปิด 1. f4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    }
+  }
+}

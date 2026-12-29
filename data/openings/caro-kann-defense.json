@@ -1,0 +1,31 @@
+{
+  "id": "caro-kann-defense",
+  "title": "[Lv.1] Caro-Kann Defense",
+  "category": "defending",
+  "difficulty": 1,
+  "player_color": "b",
+  "overview": "แข็งแกร่งมาก โครงสร้างเบี้ยดี บิชอปไม่โดนขัง",
+  "takeaways": [
+    "แข็งแกร่งมาก โครงสร้างเบี้ยดี บิชอปไม่โดนขัง",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq": {
+      "san": "c6",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "Caro-Kann Defense: เดิน c6 — แข็งแกร่งมาก โครงสร้างเบี้ยดี บิชอปไม่โดนขัง",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "e4"
+}

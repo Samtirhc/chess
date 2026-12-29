@@ -1,0 +1,79 @@
+{
+  "id": "charlick-gambit",
+  "title": "[Lv.3] Charlick Gambit",
+  "category": "gambits",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "สละเบี้ยเพิ่ม เสี่ยงสูงมาก",
+  "takeaways": [
+    "สละเบี้ยเพิ่ม เสี่ยงสูงมาก",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Charlick Gambit: เดิน d4 — สละเบี้ยเพิ่ม เสี่ยงสูงมาก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "สละเบี้ยเพิ่ม เสี่ยงสูงมาก"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "dxe5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Charlick Gambit: เดิน dxe5 — สละเบี้ยเพิ่ม เสี่ยงสูงมาก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d6",
+      "opponent_replies": [
+        "d6"
+      ],
+      "possibilities": [
+        {
+          "san": "d6",
+          "player": "Mainline",
+          "counter_tip": "สละเบี้ยเพิ่ม เสี่ยงสูงมาก"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "kieseritzky-gambit",
+  "title": "[Lv.3] Kieseritzky Gambit",
+  "category": "gambits",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "สายหลักของ King's Gambit ที่ซับซ้อนที่สุด",
+  "takeaways": [
+    "สายหลักของ King's Gambit ที่ซับซ้อนที่สุด",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Kieseritzky Gambit: เดิน e4 — สายหลักของ King's Gambit ที่ซับซ้อนที่สุด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "สายหลักของ King's Gambit ที่ซับซ้อนที่สุด"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq": {
+      "san": "f4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Kieseritzky Gambit: เดิน f4 — สายหลักของ King's Gambit ที่ซับซ้อนที่สุด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ exf4",
+      "opponent_replies": [
+        "exf4"
+      ],
+      "possibilities": [
+        {
+          "san": "exf4",
+          "player": "Mainline",
+          "counter_tip": "สายหลักของ King's Gambit ที่ซับซ้อนที่สุด"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R b KQkq": {
+      "san": "Nf3",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Kieseritzky Gambit: เดิน Nf3 — สายหลักของ King's Gambit ที่ซับซ้อนที่สุด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ g5",
+      "opponent_replies": [
+        "g5"
+      ],
+      "possibilities": [
+        {
+          "san": "g5",
+          "player": "Mainline",
+          "counter_tip": "สายหลักของ King's Gambit ที่ซับซ้อนที่สุด"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1p1p/8/6p1/4Pp1P/5N2/PPPP2P1/RNBQKB1R b KQkq": {
+      "san": "h4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Kieseritzky Gambit: เดิน h4 — สายหลักของ King's Gambit ที่ซับซ้อนที่สุด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ g4",
+      "opponent_replies": [
+        "g4"
+      ],
+      "possibilities": [
+        {
+          "san": "g4",
+          "player": "Mainline",
+          "counter_tip": "สายหลักของ King's Gambit ที่ซับซ้อนที่สุด"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1p1p/8/4N3/4PppP/8/PPPP2P1/RNBQKB1R b KQkq": {
+      "san": "Ne5",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Kieseritzky Gambit: เดิน Ne5 — สายหลักของ King's Gambit ที่ซับซ้อนที่สุด",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    }
+  }
+}

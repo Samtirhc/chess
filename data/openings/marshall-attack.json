@@ -1,0 +1,211 @@
+{
+  "id": "marshall-attack",
+  "title": "[Lv.1] Marshall Attack",
+  "category": "gambits",
+  "difficulty": 1,
+  "player_color": "w",
+  "overview": "แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน",
+  "takeaways": [
+    "แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Marshall Attack: เดิน e4 — แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq": {
+      "san": "Nf3",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Marshall Attack: เดิน Nf3 — แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nc6",
+      "opponent_replies": [
+        "Nc6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc6",
+          "player": "Mainline",
+          "counter_tip": "แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq": {
+      "san": "Bb5",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Marshall Attack: เดิน Bb5 — แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ a6",
+      "opponent_replies": [
+        "a6"
+      ],
+      "possibilities": [
+        {
+          "san": "a6",
+          "player": "Mainline",
+          "counter_tip": "แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq": {
+      "san": "Ba4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Marshall Attack: เดิน Ba4 — แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nf6",
+      "opponent_replies": [
+        "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "Mainline",
+          "counter_tip": "แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq": {
+      "san": "O-O",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Marshall Attack: เดิน O-O — แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Be7",
+      "opponent_replies": [
+        "Be7"
+      ],
+      "possibilities": [
+        {
+          "san": "Be7",
+          "player": "Mainline",
+          "counter_tip": "แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQR1K1 b kq": {
+      "san": "Re1",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Marshall Attack: เดิน Re1 — แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ b5",
+      "opponent_replies": [
+        "b5"
+      ],
+      "possibilities": [
+        {
+          "san": "b5",
+          "player": "Mainline",
+          "counter_tip": "แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "r1bqk2r/2ppbppp/p1n2n2/1p2p3/4P3/1B3N2/PPPP1PPP/RNBQR1K1 b kq": {
+      "san": "Bb3",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Marshall Attack: เดิน Bb3 — แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ O-O",
+      "opponent_replies": [
+        "O-O"
+      ],
+      "possibilities": [
+        {
+          "san": "O-O",
+          "player": "Mainline",
+          "counter_tip": "แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "r1bq1rk1/2ppbppp/p1n2n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 b -": {
+      "san": "c3",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Marshall Attack: เดิน c3 — แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d5",
+      "opponent_replies": [
+        "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Mainline",
+          "counter_tip": "แข็งแกร่งระดับแกรนด์มาสเตอร์ ดำบุกจนขาวแทบไม่มีโอกาสสวน"
+        }
+      ]
+    }
+  }
+}

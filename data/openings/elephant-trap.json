@@ -1,223 +1,229 @@
 {
   "id": "elephant-trap",
-  "title": "Elephant Trap (in QGD)",
+  "title": "[Lv.1] Elephant Trap",
   "category": "traps",
-  "difficulty": 2,
-  "player_color": "b",
-  "overview": "กับดักฝั่งดำใน QGD ล่อให้ขาวโลภกินเบี้ย d5 แล้วสละควีนชิงควีนคืนด้วย Bb4+",
+  "difficulty": 1,
+  "player_color": "w",
+  "overview": "ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว",
   "takeaways": [
-    "อย่าโลภกินเบี้ย d5 ด้วยม้าตอนเล่นขาว",
-    "Bb4+ คือตารุกที่บังคับให้ขาวเสียควีนคืน",
-    "ใช้ได้ดีมากใน QGD"
+    "ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
   ],
   "nodes": {
-    "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -": {
-      "san": "d5",
-      "tag": "Mainline",
-      "must_memorize": true,
-      "coach_speech": "เดิน d5 ยึดศูนย์กลาง",
-      "next_plan": "ยันด้วย e6",
-      "opponent_replies": [
-        "c4"
-      ],
-      "possibilities": [
-        {
-          "san": "c4",
-          "player": "GM / Tournament",
-          "counter_tip": "ยันด้วย e6"
-        },
-        {
-          "san": "Nh3",
-          "player": "Tournament Alternative",
-          "counter_tip": "ยันด้วย e6"
-        },
-        {
-          "san": "Nf3",
-          "player": "Tournament Alternative",
-          "counter_tip": "ยันด้วย e6"
-        },
-        {
-          "san": "Qd3",
-          "player": "Tournament Alternative",
-          "counter_tip": "ยันด้วย e6"
-        }
-      ]
-    },
-    "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
-      "san": "e6",
-      "tag": "Mainline",
-      "must_memorize": true,
-      "coach_speech": "เดิน e6 ตั้งรับ QGD",
-      "next_plan": "ส่ง Nf6",
-      "opponent_replies": [
-        "Nc3"
-      ],
-      "possibilities": [
-        {
-          "san": "Nc3",
-          "player": "GM / Tournament",
-          "counter_tip": "ส่ง Nf6"
-        },
-        {
-          "san": "c5",
-          "player": "Sicilian Defense (GM Favorite)",
-          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
-        },
-        {
-          "san": "Nh3",
-          "player": "Tournament Alternative",
-          "counter_tip": "ส่ง Nf6"
-        },
-        {
-          "san": "Nf3",
-          "player": "Tournament Alternative",
-          "counter_tip": "ส่ง Nf6"
-        }
-      ]
-    },
-    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -": {
-      "san": "Nf6",
-      "tag": "Mainline",
-      "must_memorize": true,
-      "coach_speech": "พัฒนาม้า Nf6",
-      "next_plan": "เมื่อโดน Bg5 ให้เดิน Nbd7",
-      "opponent_replies": [
-        "Bg5"
-      ],
-      "possibilities": [
-        {
-          "san": "Bg5",
-          "player": "GM / Tournament",
-          "counter_tip": "เมื่อโดน Bg5 ให้เดิน Nbd7"
-        },
-        {
-          "san": "c5",
-          "player": "Sicilian Defense (GM Favorite)",
-          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
-        },
-        {
-          "san": "Nxd5",
-          "player": "Tournament Alternative",
-          "counter_tip": "เมื่อโดน Bg5 ให้เดิน Nbd7"
-        },
-        {
-          "san": "Nb5",
-          "player": "Tournament Alternative",
-          "counter_tip": "เมื่อโดน Bg5 ให้เดิน Nbd7"
-        }
-      ]
-    },
-    "r1bqkb1r/pppn1ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq -": {
-      "san": "Nbd7",
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "d4",
       "tag": "Trap Alert",
       "must_memorize": true,
-      "coach_speech": "กับดัก Elephant Trap! ดูเหมือนปล่อยให้ขาวกิน d5 ฟรีๆ แต่จริงๆ มีกับดักซ่อนอยู่",
-      "next_plan": "รอขาวกิน cxd5 แล้วกินกลับ exd5",
+      "coach_speech": "Elephant Trap: เดิน d4 — ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d5",
       "opponent_replies": [
-        "cxd5"
+        "d5"
       ],
       "possibilities": [
         {
-          "san": "cxd5",
-          "player": "GM / Tournament",
-          "counter_tip": "รอขาวกิน cxd5 แล้วกินกลับ exd5"
+          "san": "d5",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
         },
         {
           "san": "c5",
-          "player": "Sicilian Defense (GM Favorite)",
-          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4 ทันที"
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
         },
         {
-          "san": "Bh6",
-          "player": "Tournament Alternative",
-          "counter_tip": "รอขาวกิน cxd5 แล้วกินกลับ exd5"
-        },
-        {
-          "san": "Bxf6",
-          "player": "Tournament Alternative",
-          "counter_tip": "รอขาวกิน cxd5 แล้วกินกลับ exd5"
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
         }
       ]
     },
-    "r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq -": {
-      "san": "exd5",
+    "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq": {
+      "san": "c4",
       "tag": "Trap Alert",
       "must_memorize": true,
-      "coach_speech": "ล่อให้ขาวกิน Nxd5!",
-      "next_plan": "ถ้าขาวโลภกิน Nxd5 ให้กิน Nxd5 แลกม้าเลย!",
+      "coach_speech": "Elephant Trap: เดิน c4 — ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e6",
+      "opponent_replies": [
+        "e6"
+      ],
+      "possibilities": [
+        {
+          "san": "e6",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq": {
+      "san": "Nc3",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Elephant Trap: เดิน Nc3 — ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nf6",
+      "opponent_replies": [
+        "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq": {
+      "san": "Bg5",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Elephant Trap: เดิน Bg5 — ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nbd7",
+      "opponent_replies": [
+        "Nbd7"
+      ],
+      "possibilities": [
+        {
+          "san": "Nbd7",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "r1bqkb1r/pppn1ppp/4pn2/3P2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq": {
+      "san": "cxd5",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Elephant Trap: เดิน cxd5 — ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ exd5",
+      "opponent_replies": [
+        "exd5"
+      ],
+      "possibilities": [
+        {
+          "san": "exd5",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq": {
+      "san": "Nxd5",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Elephant Trap: เดิน Nxd5 — ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nxd5",
       "opponent_replies": [
         "Nxd5"
       ],
       "possibilities": [
         {
           "san": "Nxd5",
-          "player": "GM / Tournament",
-          "counter_tip": "ถ้าขาวโลภกิน Nxd5 ให้กิน Nxd5 แลกม้าเลย!"
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว"
         },
         {
-          "san": "Bh6",
-          "player": "Tournament Alternative",
-          "counter_tip": "ถ้าขาวโลภกิน Nxd5 ให้กิน Nxd5 แลกม้าเลย!"
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
         },
         {
-          "san": "Bxf6",
-          "player": "Tournament Alternative",
-          "counter_tip": "ถ้าขาวโลภกิน Nxd5 ให้กิน Nxd5 แลกม้าเลย!"
-        },
-        {
-          "san": "Bh4",
-          "player": "Tournament Alternative",
-          "counter_tip": "ถ้าขาวโลภกิน Nxd5 ให้กิน Nxd5 แลกม้าเลย!"
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
         }
       ]
     },
-    "r1bqkb1r/pppn1ppp/8/3n2B1/3P4/8/PP2PPPP/R2QKBNR w KQkq -": {
-      "san": "Nxd5",
+    "r1bBkb1r/pppn1ppp/8/3n4/3P4/8/PP2PPPP/R2QKBNR b KQkq": {
+      "san": "Bxd8",
       "tag": "Trap Alert",
       "must_memorize": true,
-      "coach_speech": "สละควีน! ปล่อยให้ขาวกิน Bxd8 ได้เลย",
-      "next_plan": "หลัง Bxd8 ให้เดิน Bb4+ ชิงควีนคืนและได้ม้าฟรี 1 ตัว!",
+      "coach_speech": "Elephant Trap: เดิน Bxd8 — ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Bb4+",
       "opponent_replies": [
-        "Bxd8"
+        "Bb4+"
       ],
       "possibilities": [
         {
-          "san": "Bxd8",
-          "player": "GM / Tournament",
-          "counter_tip": "หลัง Bxd8 ให้เดิน Bb4+ ชิงควีนคืนและได้ม้าฟรี 1 ตัว!"
+          "san": "Bb4+",
+          "player": "Mainline",
+          "counter_tip": "ล่อให้ขาวกินเบี้ย d5 แล้วใช้บิชอปตรึงควีนขาว"
         },
         {
-          "san": "Be7",
-          "player": "Tournament Alternative",
-          "counter_tip": "หลัง Bxd8 ให้เดิน Bb4+ ชิงควีนคืนและได้ม้าฟรี 1 ตัว!"
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
         },
         {
-          "san": "Bh6",
-          "player": "Tournament Alternative",
-          "counter_tip": "หลัง Bxd8 ให้เดิน Bb4+ ชิงควีนคืนและได้ม้าฟรี 1 ตัว!"
-        },
-        {
-          "san": "Bf6",
-          "player": "Tournament Alternative",
-          "counter_tip": "หลัง Bxd8 ให้เดิน Bb4+ ชิงควีนคืนและได้ม้าฟรี 1 ตัว!"
-        }
-      ]
-    },
-    "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP2PPPP/R2QKBNR w KQkq -": {
-      "san": "Bb4+",
-      "tag": "Trap Alert",
-      "must_memorize": true,
-      "coach_speech": "รุกคิง! ขาวต้องเอาควีนมาบัง Qd2 แล้วเรากิน Bxd2+ ได้หมากฟรี 1 ตัวเต็มๆ",
-      "next_plan": "จบกับดัก ฝั่งดำได้เปรียบขาดลอย!",
-      "opponent_replies": [],
-      "possibilities": [
-        {
-          "san": "Qd2",
-          "player": "Tournament Alternative",
-          "counter_tip": "จบกับดัก ฝั่งดำได้เปรียบขาดลอย!"
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
         }
       ]
     }
-  },
-  "first_opponent_move": "d4"
+  }
 }

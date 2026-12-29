@@ -1,0 +1,42 @@
+{
+  "id": "latvian-countergambit",
+  "title": "[Lv.3] Latvian Countergambit",
+  "category": "defending",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "อันตรายต่อตัวเองมาก โดนแก้ทางได้ง่ายในระดับสูง",
+  "takeaways": [
+    "อันตรายต่อตัวเองมาก โดนแก้ทางได้ง่ายในระดับสูง",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq": {
+      "san": "e5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Latvian Countergambit: เดิน e5 — อันตรายต่อตัวเองมาก โดนแก้ทางได้ง่ายในระดับสูง",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nf3",
+      "opponent_replies": [
+        "Nf3"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf3",
+          "player": "Mainline",
+          "counter_tip": "อันตรายต่อตัวเองมาก โดนแก้ทางได้ง่ายในระดับสูง"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp2pp/8/4pp2/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq": {
+      "san": "f5",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Latvian Countergambit: เดิน f5 — อันตรายต่อตัวเองมาก โดนแก้ทางได้ง่ายในระดับสูง",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": []
+    }
+  },
+  "first_opponent_move": "e4"
+}

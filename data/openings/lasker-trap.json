@@ -1,0 +1,239 @@
+{
+  "id": "lasker-trap",
+  "title": "[Lv.2] Lasker Trap",
+  "category": "traps",
+  "difficulty": 2,
+  "player_color": "w",
+  "overview": "โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ",
+  "takeaways": [
+    "โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Lasker Trap: เดิน d4 — โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d5",
+      "opponent_replies": [
+        "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Mainline",
+          "counter_tip": "โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq": {
+      "san": "c4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Lasker Trap: เดิน c4 — โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/ppp2ppp/8/3pP3/2P5/8/PP2PPPP/RNBQKBNR b KQkq": {
+      "san": "dxe5",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Lasker Trap: เดิน dxe5 — โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d4",
+      "opponent_replies": [
+        "d4"
+      ],
+      "possibilities": [
+        {
+          "san": "d4",
+          "player": "Mainline",
+          "counter_tip": "โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "rnbqkbnr/ppp2ppp/8/4P3/2Pp4/4P3/PP3PPP/RNBQKBNR b KQkq": {
+      "san": "e3",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Lasker Trap: เดิน e3 — โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Bb4+",
+      "opponent_replies": [
+        "Bb4+"
+      ],
+      "possibilities": [
+        {
+          "san": "Bb4+",
+          "player": "Mainline",
+          "counter_tip": "โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "rnbqk1nr/ppp2ppp/8/4P3/1bPp4/4P3/PP1B1PPP/RN1QKBNR b KQkq": {
+      "san": "Bd2",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Lasker Trap: เดิน Bd2 — โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ dxe3",
+      "opponent_replies": [
+        "dxe3"
+      ],
+      "possibilities": [
+        {
+          "san": "dxe3",
+          "player": "Mainline",
+          "counter_tip": "โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "rnbqk1nr/ppp2ppp/8/4P3/1BP5/4p3/PP3PPP/RN1QKBNR b KQkq": {
+      "san": "Bxb4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Lasker Trap: เดิน Bxb4 — โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ exf2+",
+      "opponent_replies": [
+        "exf2+"
+      ],
+      "possibilities": [
+        {
+          "san": "exf2+",
+          "player": "Mainline",
+          "counter_tip": "โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "rnbqk1nr/ppp2ppp/8/4P3/1BP5/8/PP2KpPP/RN1Q1BNR b kq": {
+      "san": "Ke2",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Lasker Trap: เดิน Ke2 — โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ fxg1=N+",
+      "opponent_replies": [
+        "fxg1=N+"
+      ],
+      "possibilities": [
+        {
+          "san": "fxg1=N+",
+          "player": "Mainline",
+          "counter_tip": "โปรโมตเบี้ยเป็นม้าเพื่อรุกคิงและชิงความได้เปรียบ"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "caro-kann-advance",
+  "title": "[Lv.2] Caro-Kann Advance",
+  "category": "defending",
+  "difficulty": 2,
+  "player_color": "b",
+  "overview": "ต้องระวังการบุกฝั่งคิงของขาว",
+  "takeaways": [
+    "ต้องระวังการบุกฝั่งคิงของขาว",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq": {
+      "san": "c6",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Caro-Kann Advance: เดิน c6 — ต้องระวังการบุกฝั่งคิงของขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d4",
+      "opponent_replies": [
+        "d4"
+      ],
+      "possibilities": [
+        {
+          "san": "d4",
+          "player": "Mainline",
+          "counter_tip": "ต้องระวังการบุกฝั่งคิงของขาว"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        }
+      ]
+    },
+    "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq": {
+      "san": "d5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Caro-Kann Advance: เดิน d5 — ต้องระวังการบุกฝั่งคิงของขาว",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "ต้องระวังการบุกฝั่งคิงของขาว"
+        }
+      ]
+    },
+    "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/8/PPP2PPP/RNBQKBNR w KQkq": {
+      "san": "Bf5",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Caro-Kann Advance: เดิน Bf5 — ต้องระวังการบุกฝั่งคิงของขาว",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "e4"
+}

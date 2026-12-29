@@ -1,0 +1,48 @@
+{
+  "id": "baltic-defense",
+  "title": "[Lv.3] Baltic Defense",
+  "category": "defending",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "ทิ้งเบี้ย b7 ให้อ่อนแอ โดนโจมตีปีกควีนง่าย",
+  "takeaways": [
+    "ทิ้งเบี้ย b7 ให้อ่อนแอ โดนโจมตีปีกควีนง่าย",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq": {
+      "san": "d5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Baltic Defense: เดิน d5 — ทิ้งเบี้ย b7 ให้อ่อนแอ โดนโจมตีปีกควีนง่าย",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c4",
+      "opponent_replies": [
+        "c4"
+      ],
+      "possibilities": [
+        {
+          "san": "c4",
+          "player": "Mainline",
+          "counter_tip": "ทิ้งเบี้ย b7 ให้อ่อนแอ โดนโจมตีปีกควีนง่าย"
+        }
+      ]
+    },
+    "rn1qkbnr/ppp1pppp/8/3p1b2/2PP4/8/PP2PPPP/RNBQKBNR w KQkq": {
+      "san": "Bf5",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Baltic Defense: เดิน Bf5 — ทิ้งเบี้ย b7 ให้อ่อนแอ โดนโจมตีปีกควีนง่าย",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "d4"
+}

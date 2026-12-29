@@ -1,0 +1,111 @@
+{
+  "id": "budapest-fajarowicz-trap",
+  "title": "[Lv.2] Budapest Fajarowicz Trap",
+  "category": "traps",
+  "difficulty": 2,
+  "player_color": "w",
+  "overview": "เดินม้า Ne4 ล่อให้ขาวเดินผิดตาจนเสียควีน",
+  "takeaways": [
+    "เดินม้า Ne4 ล่อให้ขาวเดินผิดตาจนเสียควีน",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Budapest Fajarowicz Trap: เดิน d4 — เดินม้า Ne4 ล่อให้ขาวเดินผิดตาจนเสียควีน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nf6",
+      "opponent_replies": [
+        "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "Mainline",
+          "counter_tip": "เดินม้า Ne4 ล่อให้ขาวเดินผิดตาจนเสียควีน"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq": {
+      "san": "c4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Budapest Fajarowicz Trap: เดิน c4 — เดินม้า Ne4 ล่อให้ขาวเดินผิดตาจนเสียควีน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "เดินม้า Ne4 ล่อให้ขาวเดินผิดตาจนเสียควีน"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkb1r/pppp1ppp/5n2/4P3/2P5/8/PP2PPPP/RNBQKBNR b KQkq": {
+      "san": "dxe5",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Budapest Fajarowicz Trap: เดิน dxe5 — เดินม้า Ne4 ล่อให้ขาวเดินผิดตาจนเสียควีน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Ne4",
+      "opponent_replies": [
+        "Ne4"
+      ],
+      "possibilities": [
+        {
+          "san": "Ne4",
+          "player": "Mainline",
+          "counter_tip": "เดินม้า Ne4 ล่อให้ขาวเดินผิดตาจนเสียควีน"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    }
+  }
+}

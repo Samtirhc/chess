@@ -1,0 +1,115 @@
+{
+  "id": "jerome-gambit",
+  "title": "[Lv.3] Jerome Gambit",
+  "category": "gambits",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "สละ 2 ตัวรวด ใช้ได้ผลแค่ในเกมบลิตซ์ที่ศัตรูตื่นตระหนก",
+  "takeaways": [
+    "สละ 2 ตัวรวด ใช้ได้ผลแค่ในเกมบลิตซ์ที่ศัตรูตื่นตระหนก",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Jerome Gambit: เดิน e4 — สละ 2 ตัวรวด ใช้ได้ผลแค่ในเกมบลิตซ์ที่ศัตรูตื่นตระหนก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "สละ 2 ตัวรวด ใช้ได้ผลแค่ในเกมบลิตซ์ที่ศัตรูตื่นตระหนก"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq": {
+      "san": "Nf3",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Jerome Gambit: เดิน Nf3 — สละ 2 ตัวรวด ใช้ได้ผลแค่ในเกมบลิตซ์ที่ศัตรูตื่นตระหนก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nc6",
+      "opponent_replies": [
+        "Nc6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc6",
+          "player": "Mainline",
+          "counter_tip": "สละ 2 ตัวรวด ใช้ได้ผลแค่ในเกมบลิตซ์ที่ศัตรูตื่นตระหนก"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq": {
+      "san": "Bc4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Jerome Gambit: เดิน Bc4 — สละ 2 ตัวรวด ใช้ได้ผลแค่ในเกมบลิตซ์ที่ศัตรูตื่นตระหนก",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Bc5",
+      "opponent_replies": [
+        "Bc5"
+      ],
+      "possibilities": [
+        {
+          "san": "Bc5",
+          "player": "Mainline",
+          "counter_tip": "สละ 2 ตัวรวด ใช้ได้ผลแค่ในเกมบลิตซ์ที่ศัตรูตื่นตระหนก"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "r1bqk1nr/pppp1Bpp/2n5/2b1p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq": {
+      "san": "Bxf7+",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Jerome Gambit: เดิน Bxf7+ — สละ 2 ตัวรวด ใช้ได้ผลแค่ในเกมบลิตซ์ที่ศัตรูตื่นตระหนก",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": []
+    }
+  }
+}

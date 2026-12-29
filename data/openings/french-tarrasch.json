@@ -1,0 +1,60 @@
+{
+  "id": "french-tarrasch",
+  "title": "[Lv.2] French Tarrasch",
+  "category": "defending",
+  "difficulty": 2,
+  "player_color": "b",
+  "overview": "ต้องเข้าใจการเปิดเกมของขาวที่เลี่ยงการตรึงม้า",
+  "takeaways": [
+    "ต้องเข้าใจการเปิดเกมของขาวที่เลี่ยงการตรึงม้า",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq": {
+      "san": "e6",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "French Tarrasch: เดิน e6 — ต้องเข้าใจการเปิดเกมของขาวที่เลี่ยงการตรึงม้า",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d4",
+      "opponent_replies": [
+        "d4"
+      ],
+      "possibilities": [
+        {
+          "san": "d4",
+          "player": "Mainline",
+          "counter_tip": "ต้องเข้าใจการเปิดเกมของขาวที่เลี่ยงการตรึงม้า"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        }
+      ]
+    },
+    "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq": {
+      "san": "d5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "French Tarrasch: เดิน d5 — ต้องเข้าใจการเปิดเกมของขาวที่เลี่ยงการตรึงม้า",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nd2",
+      "opponent_replies": [
+        "Nd2"
+      ],
+      "possibilities": [
+        {
+          "san": "Nd2",
+          "player": "Mainline",
+          "counter_tip": "ต้องเข้าใจการเปิดเกมของขาวที่เลี่ยงการตรึงม้า"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "e4"
+}

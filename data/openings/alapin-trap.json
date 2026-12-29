@@ -1,0 +1,175 @@
+{
+  "id": "alapin-trap",
+  "title": "[Lv.2] Alapin Trap",
+  "category": "traps",
+  "difficulty": 2,
+  "player_color": "w",
+  "overview": "หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ",
+  "takeaways": [
+    "หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq": {
+      "san": "e4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Alapin Trap: เดิน e4 — หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c5",
+      "opponent_replies": [
+        "c5"
+      ],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Mainline",
+          "counter_tip": "หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq": {
+      "san": "c3",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Alapin Trap: เดิน c3 — หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d5",
+      "opponent_replies": [
+        "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Mainline",
+          "counter_tip": "หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "rnbqkbnr/pp2pppp/8/2pP4/8/2P5/PP1P1PPP/RNBQKBNR b KQkq": {
+      "san": "exd5",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Alapin Trap: เดิน exd5 — หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Qxd5",
+      "opponent_replies": [
+        "Qxd5"
+      ],
+      "possibilities": [
+        {
+          "san": "Qxd5",
+          "player": "Mainline",
+          "counter_tip": "หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "rnb1kbnr/pp2pppp/8/2pq4/3P4/2P5/PP3PPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Alapin Trap: เดิน d4 — หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nf6",
+      "opponent_replies": [
+        "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "Mainline",
+          "counter_tip": "หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 หรือ Bc4"
+        }
+      ]
+    },
+    "rnb1kb1r/pp2pppp/5n2/2pq4/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq": {
+      "san": "Nf3",
+      "tag": "Trap Alert",
+      "must_memorize": false,
+      "coach_speech": "Alapin Trap: เดิน Nf3 — หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Bg4",
+      "opponent_replies": [
+        "Bg4"
+      ],
+      "possibilities": [
+        {
+          "san": "Bg4",
+          "player": "Mainline",
+          "counter_tip": "หลอกให้เดินเบี้ยผิดจังหวะจนเสียเปรียบ"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 หรือ Bc4"
+        }
+      ]
+    }
+  }
+}

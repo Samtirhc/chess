@@ -1,0 +1,138 @@
+{
+  "id": "blumenfeld-countergambit",
+  "title": "[Lv.2] Blumenfeld Countergambit",
+  "category": "gambits",
+  "difficulty": 2,
+  "player_color": "w",
+  "overview": "ดำได้เปรียบกลางกระดานถ้าขาวกินเบี้ย",
+  "takeaways": [
+    "ดำได้เปรียบกลางกระดานถ้าขาวกินเบี้ย",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Blumenfeld Countergambit: เดิน d4 — ดำได้เปรียบกลางกระดานถ้าขาวกินเบี้ย",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nf6",
+      "opponent_replies": [
+        "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "Mainline",
+          "counter_tip": "ดำได้เปรียบกลางกระดานถ้าขาวกินเบี้ย"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        }
+      ]
+    },
+    "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq": {
+      "san": "c4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Blumenfeld Countergambit: เดิน c4 — ดำได้เปรียบกลางกระดานถ้าขาวกินเบี้ย",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e6",
+      "opponent_replies": [
+        "e6"
+      ],
+      "possibilities": [
+        {
+          "san": "e6",
+          "player": "Mainline",
+          "counter_tip": "ดำได้เปรียบกลางกระดานถ้าขาวกินเบี้ย"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq": {
+      "san": "Nf3",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Blumenfeld Countergambit: เดิน Nf3 — ดำได้เปรียบกลางกระดานถ้าขาวกินเบี้ย",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c5",
+      "opponent_replies": [
+        "c5"
+      ],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Mainline",
+          "counter_tip": "ดำได้เปรียบกลางกระดานถ้าขาวกินเบี้ย"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/5N2/PP2PPPP/RNBQKB1R b KQkq": {
+      "san": "d5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Blumenfeld Countergambit: เดิน d5 — ดำได้เปรียบกลางกระดานถ้าขาวกินเบี้ย",
+      "next_plan": "ตาต่อไปเตรียมรับมือ b5",
+      "opponent_replies": [
+        "b5"
+      ],
+      "possibilities": [
+        {
+          "san": "b5",
+          "player": "Mainline",
+          "counter_tip": "ดำได้เปรียบกลางกระดานถ้าขาวกินเบี้ย"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 หรือ Bc4"
+        }
+      ]
+    }
+  }
+}

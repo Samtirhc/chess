@@ -1,0 +1,106 @@
+{
+  "id": "jaenisch-gambit",
+  "title": "[Lv.3] Jaenisch Gambit",
+  "category": "gambits",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "สวนกลับ Ruy Lopez แบบแลกหมัด เสี่ยงคิงเปิด",
+  "takeaways": [
+    "สวนกลับ Ruy Lopez แบบแลกหมัด เสี่ยงคิงเปิด",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Jaenisch Gambit: เดิน e4 — สวนกลับ Ruy Lopez แบบแลกหมัด เสี่ยงคิงเปิด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e5",
+      "opponent_replies": [
+        "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Mainline",
+          "counter_tip": "สวนกลับ Ruy Lopez แบบแลกหมัด เสี่ยงคิงเปิด"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "e6",
+          "player": "French / QGD",
+          "counter_tip": "ดำสร้างกำแพง: ดัน d4 ยึดศูนย์กลาง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq": {
+      "san": "Nf3",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Jaenisch Gambit: เดิน Nf3 — สวนกลับ Ruy Lopez แบบแลกหมัด เสี่ยงคิงเปิด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nc6",
+      "opponent_replies": [
+        "Nc6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc6",
+          "player": "Mainline",
+          "counter_tip": "สวนกลับ Ruy Lopez แบบแลกหมัด เสี่ยงคิงเปิด"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq": {
+      "san": "Bb5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Jaenisch Gambit: เดิน Bb5 — สวนกลับ Ruy Lopez แบบแลกหมัด เสี่ยงคิงเปิด",
+      "next_plan": "ตาต่อไปเตรียมรับมือ f5",
+      "opponent_replies": [
+        "f5"
+      ],
+      "possibilities": [
+        {
+          "san": "f5",
+          "player": "Mainline",
+          "counter_tip": "สวนกลับ Ruy Lopez แบบแลกหมัด เสี่ยงคิงเปิด"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    }
+  }
+}

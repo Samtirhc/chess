@@ -1,0 +1,170 @@
+{
+  "id": "milner-barry-gambit",
+  "title": "[Lv.2] Milner-Barry Gambit",
+  "category": "gambits",
+  "difficulty": 2,
+  "player_color": "w",
+  "overview": "สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง",
+  "takeaways": [
+    "สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Milner-Barry Gambit: เดิน e4 — สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง",
+      "next_plan": "ตาต่อไปเตรียมรับมือ e6",
+      "opponent_replies": [
+        "e6"
+      ],
+      "possibilities": [
+        {
+          "san": "e6",
+          "player": "Mainline",
+          "counter_tip": "สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq": {
+      "san": "d4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Milner-Barry Gambit: เดิน d4 — สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง",
+      "next_plan": "ตาต่อไปเตรียมรับมือ d5",
+      "opponent_replies": [
+        "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "Mainline",
+          "counter_tip": "สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง"
+        },
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        }
+      ]
+    },
+    "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq": {
+      "san": "e5",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Milner-Barry Gambit: เดิน e5 — สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c5",
+      "opponent_replies": [
+        "c5"
+      ],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Mainline",
+          "counter_tip": "สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง"
+        },
+        {
+          "san": "c6",
+          "player": "Caro-Kann / Slav",
+          "counter_tip": "ดำเล่นสายเหนียว: ยึดศูนย์กลางด้วย d4"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        },
+        {
+          "san": "Nc6",
+          "player": "Classical Development",
+          "counter_tip": "ดำพัฒนาม้า: กดดันด้วย Bb5 หรือ Bc4"
+        }
+      ]
+    },
+    "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq": {
+      "san": "c3",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Milner-Barry Gambit: เดิน c3 — สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nc6",
+      "opponent_replies": [
+        "Nc6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc6",
+          "player": "Mainline",
+          "counter_tip": "สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq": {
+      "san": "Nf3",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Milner-Barry Gambit: เดิน Nf3 — สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Qb6",
+      "opponent_replies": [
+        "Qb6"
+      ],
+      "possibilities": [
+        {
+          "san": "Qb6",
+          "player": "Mainline",
+          "counter_tip": "สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง"
+        },
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    },
+    "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2PB1N2/PP3PPP/RNBQK2R b KQkq": {
+      "san": "Bd3",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Milner-Barry Gambit: เดิน Bd3 — สละเบี้ย d4 เพื่อระดมหมากบุกฝั่งคิง",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "Indian / Hypermodern",
+          "counter_tip": "ดำคุม e4-d5: พัฒนา c4 หรือ Nc3"
+        }
+      ]
+    }
+  }
+}

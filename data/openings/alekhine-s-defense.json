@@ -1,0 +1,31 @@
+{
+  "id": "alekhine-s-defense",
+  "title": "[Lv.3] Alekhine's Defense",
+  "category": "defending",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "ล่อให้ขาวไล่เตะม้า เสี่ยงโดนบีบพื้นที่",
+  "takeaways": [
+    "ล่อให้ขาวไล่เตะม้า เสี่ยงโดนบีบพื้นที่",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq": {
+      "san": "Nf6",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Alekhine's Defense: เดิน Nf6 — ล่อให้ขาวไล่เตะม้า เสี่ยงโดนบีบพื้นที่",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "Open Game (GM Mainline)",
+          "counter_tip": "คุมศูนย์กลาง e5: พัฒนาม้า Nf3 โจมตี e5 หรือส่ง Bc4"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "e4"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "gr-nfeld-defense",
+  "title": "[Lv.3] Grünfeld Defense",
+  "category": "defending",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "ทฤษฎีลึกมาก เดินผิดตาเดียวพังทั้งกระดาน",
+  "takeaways": [
+    "ทฤษฎีลึกมาก เดินผิดตาเดียวพังทั้งกระดาน",
+    "คุมศูนย์กลางและพัฒนาหมากให้ครบ",
+    "เข้าป้อมให้เร็วเพื่อความปลอดภัย"
+  ],
+  "nodes": {
+    "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Grünfeld Defense: เดิน Nf6 — ทฤษฎีลึกมาก เดินผิดตาเดียวพังทั้งกระดาน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ c4",
+      "opponent_replies": [
+        "c4"
+      ],
+      "possibilities": [
+        {
+          "san": "c4",
+          "player": "Mainline",
+          "counter_tip": "ทฤษฎีลึกมาก เดินผิดตาเดียวพังทั้งกระดาน"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq": {
+      "san": "g6",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "Grünfeld Defense: เดิน g6 — ทฤษฎีลึกมาก เดินผิดตาเดียวพังทั้งกระดาน",
+      "next_plan": "ตาต่อไปเตรียมรับมือ Nc3",
+      "opponent_replies": [
+        "Nc3"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc3",
+          "player": "Mainline",
+          "counter_tip": "ทฤษฎีลึกมาก เดินผิดตาเดียวพังทั้งกระดาน"
+        },
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        },
+        {
+          "san": "d5",
+          "player": "Classical Center",
+          "counter_tip": "ดำสู้กลางกระดาน: ท้าทายด้วย c4 หรือ exd5"
+        }
+      ]
+    },
+    "rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq": {
+      "san": "d5",
+      "tag": "Key Idea",
+      "must_memorize": false,
+      "coach_speech": "Grünfeld Defense: เดิน d5 — ทฤษฎีลึกมาก เดินผิดตาเดียวพังทั้งกระดาน",
+      "next_plan": "พัฒนาหมากที่เหลือและเข้าป้อมให้ปลอดภัย!",
+      "opponent_replies": [],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "Sicilian Defense",
+          "counter_tip": "ดำชิงพื้นที่ฝั่งควีน: เปิดเกมด้วย Nf3 และดัน d4"
+        }
+      ]
+    }
+  },
+  "first_opponent_move": "d4"
+}
