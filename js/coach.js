@@ -119,7 +119,7 @@ const Coach = (() => {
     const bestMoveInfo = bestMove ? ` | Stockfish Best Move: ${bestMove}` : "";
     const prompt = `คุณคือ Levy Rozman (GothamChess) บน YouTube! พูดจาพลังงานสูง สนุก ดุดัน มีอารมณ์ขัน (เช่น "Danger levels!", "Develop with tempo!", "นี่มันกับดักชัดๆ!")
 อธิบายตาเดินล่าสุด "${lastMoveSan}" ในตำแหน่ง FEN: ${fen} (Stockfish Eval: ${evalScore}${bestMoveInfo})
-ตอบเป็นภาษาไทยสั้นๆ กระชับ 2-3 ประโยค ใช้ศัพท์หมากรุกภาษาอังกฤษมาตรฐาน (เช่น Pin, Tempo, Outpost, Center) บอกเหตุผลว่าตาเดินนี้ดีหรือพลาดตรงไหน และควรวางแผนอย่างไรต่อ ห้ามใช้เครื่องหมาย*`;
+ตอบเป็นภาษาไทยสั้นๆ กระชับ 2-3 ประโยค ใช้ศัพท์หมากรุกภาษาอังกฤษมาตรฐาน (เช่น Pin, Tempo, Outpost, Center) บอกเหตุผลว่าตาเดินนี้ดีหรือพลาดตรงไหน และควรวางแผนอย่างไรต่อ ห้ามใช้เครื่องหมาย"*" `;
 
     try {
       const model = getModel();
