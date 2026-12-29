@@ -168,8 +168,8 @@ const App = (() => {
   }
 
   function playOpeningFirstMoveForWhite() {
-    // Default 1. e4 for Caro-Kann
-    const move = game.move("e4");
+    const firstMove = currentOpening?.first_opponent_move || "e4";
+    const move = game.move(firstMove);
     if (move) {
       board.position(game.fen());
       updateMoveHistory();
@@ -207,6 +207,9 @@ const App = (() => {
           updateMoveHistory();
           Engine.evaluate(game.fen());
         }, 400);
+      } else if (currentOpening.takeaways && currentOpening.takeaways.length > 0) {
+        const summary = "สรุป 3 ข้อสำคัญ: " + currentOpening.takeaways.join(" | ");
+        Coach.renderCoach(node.coach_speech, summary, "จบสายทฤษฎี!", "Local Theory • 0 Tokens", "★");
       }
     } else {
       updateAccuracy();

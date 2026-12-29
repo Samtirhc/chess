@@ -1,0 +1,43 @@
+{
+  "id": "kings-gambit",
+  "title": "King's Gambit",
+  "category": "gambits",
+  "difficulty": 2,
+  "player_color": "w",
+  "overview": "แกมบิตสุดคลาสสิก ยื่นเบี้ย f4 ล่อเบี้ย e5 เพื่อยึดศูนย์กลางและเปิดไฟล์ f",
+  "takeaways": [
+    "เปิดไฟล์ f ให้เรือหลัง O-O",
+    "เดิน Nf3 กัน Qh4+ เสมอ",
+    "ยึดศูนย์กลางด้วย d4"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เปิดเกมด้วย e4",
+      "next_plan": "ยื่นเบี้ย f4 ท้าทายทันที",
+      "opponent_replies": [
+        "e5"
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq -": {
+      "san": "f4",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "King's Gambit! ยื่นเบี้ย f4 แลกกับเบี้ย e5 เพื่อเปิดไฟล์ f ให้เรือหลังเข้าป้อม",
+      "next_plan": "ถ้าดำกิน exf4 ให้เดิน Nf3 กัน Qh4+",
+      "opponent_replies": [
+        "exf4"
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R b KQkq -": {
+      "san": "Nf3",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "สำคัญมาก! ต้องเดิน Nf3 เพื่อกันควีนดำมาเช็คที่ h4",
+      "next_plan": "เตรียมดัน d4 และส่ง Bc4",
+      "opponent_replies": []
+    }
+  }
+}

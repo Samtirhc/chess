@@ -1,0 +1,54 @@
+{
+  "id": "englund-traps",
+  "title": "Englund Gambit Traps",
+  "category": "traps",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "กับดักฝั่งดำรับมือ 1. d4 ด้วยการสละเบี้ย e5 แล้วเอาควีนมาไล่กินหมากขาว",
+  "takeaways": [
+    "Englund Gambit เน้นกับดักช่วงเปิดเกม",
+    "Qb4+ โจมตี 3 จุดพร้อมกัน (คิง, Bf4, b2)",
+    "ถ้าเล่นขาว ให้ระวัง Qb4+ และเดิน Nc3 แทน Bd2"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppp1ppp/8/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -": {
+      "san": "e5",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Englund Gambit! สละเบี้ย e5 เพื่อล่อให้ขาวเสียจังหวะ",
+      "next_plan": "หลัง dxe5 ให้ส่ง Nc6 โจมตีเบี้ยคืน",
+      "opponent_replies": [
+        "dxe5"
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/4P3/8/8/PPP1PPPP/RNBQKBNR w KQkq -": {
+      "san": "Nc6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "พัฒนาม้า Nc6 ไล่เบี้ย e5",
+      "next_plan": "หลัง Nf3 ให้ส่ง Qe7 โจมตีซ้ำ",
+      "opponent_replies": [
+        "Nf3"
+      ]
+    },
+    "r1b1kbnr/ppppqppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq -": {
+      "san": "Qe7",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "กดดัน e5 ด้วย 2 ตัว! ถ้าขาวเดิน Bf4 ให้ส่ง Qb4+",
+      "next_plan": "หลัง Bf4 ให้เดิน Qb4+ ลักไก่กิน b2 และ b4 พร้อมกัน!",
+      "opponent_replies": [
+        "Bf4"
+      ]
+    },
+    "r1b1kbnr/pppp1ppp/2n5/4P3/1q3B2/5N2/PPP1PPPP/RN1QKB1R w KQkq -": {
+      "san": "Qb4+",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "รุกคิงพร้อมโจมตี b2 และบิชอป f4! ขาวต้องเสียหมากแน่นอน",
+      "next_plan": "ถ้าขาวปิดด้วย Bd2 ให้กิน Qxb2 ชนะทันที!",
+      "opponent_replies": []
+    }
+  },
+  "first_opponent_move": "d4"
+}

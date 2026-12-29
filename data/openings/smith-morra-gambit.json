@@ -1,0 +1,53 @@
+{
+  "id": "smith-morra-gambit",
+  "title": "Smith-Morra Gambit",
+  "category": "gambits",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "อาวุธลับรับมือ Sicilian Defense ด้วยการสละเบี้ย c3 เพื่อเปิดไฟล์ c และ d",
+  "takeaways": [
+    "ไม่ให้ดำเล่นโครงสร้าง Sicilian สบายๆ",
+    "ได้ม้า c3 ออกมาฟรีๆ",
+    "วางเรือที่ไฟล์ c และ d กดดันดำ"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เปิดเกมด้วย e4",
+      "next_plan": "รับมือ c5 ด้วย d4",
+      "opponent_replies": [
+        "c5"
+      ]
+    },
+    "rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq -": {
+      "san": "d4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "ดัน d4 ท้าทาย c5",
+      "next_plan": "หลัง cxd4 ให้เดิน c3!",
+      "opponent_replies": [
+        "cxd4"
+      ]
+    },
+    "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq -": {
+      "san": "c3",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "Smith-Morra Gambit! แจกเบี้ย c3 เพื่อเอาม้า Nxc3 ออกมาคุมศูนย์กลาง",
+      "next_plan": "กินคืนด้วย Nxc3 แล้วส่ง Bc4-Nf3",
+      "opponent_replies": [
+        "dxc3"
+      ]
+    },
+    "rnbqkbnr/pp1ppppp/8/8/4P3/2N5/PP3PPP/R1BQKBNR b KQkq -": {
+      "san": "Nxc3",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เอาม้า Nxc3 ออกมาอย่างรวดเร็ว ได้เปรียบเรื่องการพัฒนาหมาก",
+      "next_plan": "ส่ง Bc4, Nf3, O-O แล้วบุก",
+      "opponent_replies": []
+    }
+  }
+}

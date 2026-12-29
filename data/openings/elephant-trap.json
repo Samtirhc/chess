@@ -1,0 +1,84 @@
+{
+  "id": "elephant-trap",
+  "title": "Elephant Trap (in QGD)",
+  "category": "traps",
+  "difficulty": 2,
+  "player_color": "b",
+  "overview": "กับดักฝั่งดำใน QGD ล่อให้ขาวโลภกินเบี้ย d5 แล้วสละควีนชิงควีนคืนด้วย Bb4+",
+  "takeaways": [
+    "อย่าโลภกินเบี้ย d5 ด้วยม้าตอนเล่นขาว",
+    "Bb4+ คือตารุกที่บังคับให้ขาวเสียควีนคืน",
+    "ใช้ได้ดีมากใน QGD"
+  ],
+  "nodes": {
+    "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -": {
+      "san": "d5",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เดิน d5 ยึดศูนย์กลาง",
+      "next_plan": "ยันด้วย e6",
+      "opponent_replies": [
+        "c4"
+      ]
+    },
+    "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
+      "san": "e6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เดิน e6 ตั้งรับ QGD",
+      "next_plan": "ส่ง Nf6",
+      "opponent_replies": [
+        "Nc3"
+      ]
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "พัฒนาม้า Nf6",
+      "next_plan": "เมื่อโดน Bg5 ให้เดิน Nbd7",
+      "opponent_replies": [
+        "Bg5"
+      ]
+    },
+    "r1bqkb1r/pppn1ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq -": {
+      "san": "Nbd7",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "กับดัก Elephant Trap! ดูเหมือนปล่อยให้ขาวกิน d5 ฟรีๆ แต่จริงๆ มีกับดักซ่อนอยู่",
+      "next_plan": "รอขาวกิน cxd5 แล้วกินกลับ exd5",
+      "opponent_replies": [
+        "cxd5"
+      ]
+    },
+    "r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq -": {
+      "san": "exd5",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "ล่อให้ขาวกิน Nxd5!",
+      "next_plan": "ถ้าขาวโลภกิน Nxd5 ให้กิน Nxd5 แลกม้าเลย!",
+      "opponent_replies": [
+        "Nxd5"
+      ]
+    },
+    "r1bqkb1r/pppn1ppp/8/3n2B1/3P4/8/PP2PPPP/R2QKBNR w KQkq -": {
+      "san": "Nxd5",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "สละควีน! ปล่อยให้ขาวกิน Bxd8 ได้เลย",
+      "next_plan": "หลัง Bxd8 ให้เดิน Bb4+ ชิงควีนคืนและได้ม้าฟรี 1 ตัว!",
+      "opponent_replies": [
+        "Bxd8"
+      ]
+    },
+    "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP2PPPP/R2QKBNR w KQkq -": {
+      "san": "Bb4+",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "รุกคิง! ขาวต้องเอาควีนมาบัง Qd2 แล้วเรากิน Bxd2+ ได้หมากฟรี 1 ตัวเต็มๆ",
+      "next_plan": "จบกับดัก ฝั่งดำได้เปรียบขาดลอย!",
+      "opponent_replies": []
+    }
+  },
+  "first_opponent_move": "d4"
+}

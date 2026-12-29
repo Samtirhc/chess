@@ -1,0 +1,53 @@
+{
+  "id": "catalan-opening",
+  "title": "Catalan Opening",
+  "category": "openings",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "เปิดเกมเชิงกลยุทธ์ ผสม d4+c4 กับการ Fianchetto บิชอป g2 กดดันแนวทแยงยาว",
+  "takeaways": [
+    "ใช้ Bg2 กดดันแนวทแยงยาว",
+    "อย่าเพิ่งรีบกินเบี้ย c4 คืนถ้าไม่จำเป็น",
+    "คุมศูนย์กลางและฝั่งควีนระยะยาว"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -": {
+      "san": "d4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เปิดเกมด้วย d4 ยึดศูนย์กลาง",
+      "next_plan": "เตรียมเดิน c4 และ g3",
+      "opponent_replies": [
+        "Nf6"
+      ]
+    },
+    "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -": {
+      "san": "c4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เดิน c4 ขยายพื้นที่ฝั่งควีน",
+      "next_plan": "เตรียม Fianchetto บิชอปที่ g2",
+      "opponent_replies": [
+        "e6"
+      ]
+    },
+    "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq -": {
+      "san": "g3",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "หัวใจของ Catalan! เดิน g3 เพื่อส่งบิชอป Bg2 คุมแนวทแยงยาว h1-a8",
+      "next_plan": "ส่ง Bg2 แล้วเข้าป้อมสั้น",
+      "opponent_replies": [
+        "d5"
+      ]
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq -": {
+      "san": "Bg2",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "บิชอป Bg2 ทรงพลังมาก กดดันเบี้ย d5 และฝั่งควีนของดำตลอดเกม",
+      "next_plan": "เข้าป้อมสั้น O-O แล้วเล่น Qc2",
+      "opponent_replies": []
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "kings-indian",
+  "title": "King's Indian Defense",
+  "category": "defending",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "รับมือ 1. d4 ด้วยการยอมให้ขาวยึดศูนย์กลางก่อน แล้วค่อยสวนกลับด้วย e5 หรือ c5",
+  "takeaways": [
+    "ปล่อยให้ขาวสร้างศูนย์กลางใหญ่ก่อน",
+    "เข้าป้อมสั้นให้ปลอดภัยแล้วค่อยสวนด้วย e5",
+    "วางแผนบุกฝั่งคิงด้วย f5-f4"
+  ],
+  "nodes": {
+    "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "พัฒนาม้า Nf6 คุม e4",
+      "next_plan": "เตรียม g6-Bg7",
+      "opponent_replies": [
+        "c4"
+      ]
+    },
+    "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
+      "san": "g6",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "เตรียม Fianchetto บิชอป g7",
+      "next_plan": "ส่ง Bg7 แล้วเข้าป้อมสั้น",
+      "opponent_replies": [
+        "Nc3"
+      ]
+    },
+    "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -": {
+      "san": "Bg7",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "วางบิชอป g7 คุมศูนย์กลางจากระยะไกล",
+      "next_plan": "เข้าป้อมสั้น O-O แล้วเตรียมดัน e5",
+      "opponent_replies": [
+        "e4"
+      ]
+    },
+    "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq -": {
+      "san": "d6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เดิน d6 กัน e5 ของขาว และเตรียมดัน e5 เอง",
+      "next_plan": "เข้าป้อมสั้น O-O แล้วระเบิดกลางกระดานด้วย e5",
+      "opponent_replies": []
+    }
+  },
+  "first_opponent_move": "d4"
+}

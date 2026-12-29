@@ -1,0 +1,54 @@
+{
+  "id": "benko-gambit",
+  "title": "Benko Gambit",
+  "category": "gambits",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "แกมบิตฝั่งดำรับมือ d4 ด้วยการสละเบี้ย b5 เพื่อเปิดไฟล์ a และ b กดดันฝั่งควีนขาว",
+  "takeaways": [
+    "สละเบี้ย b5 เพื่อเปิดไฟล์ a และ b",
+    "ใช้ Bg7 เล็งยาวใส่ฝั่งควีนขาว",
+    "เกมยาวฝั่งดำเล่นง่ายมาก"
+  ],
+  "nodes": {
+    "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "พัฒนาม้า Nf6 คุมช่อง e4",
+      "next_plan": "เตรียมดัน c5",
+      "opponent_replies": [
+        "c4"
+      ]
+    },
+    "rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
+      "san": "c5",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "ดัน c5 ท้าทายเบี้ย d4",
+      "next_plan": "หลังขาวดัน d5 ให้เดิน b5!",
+      "opponent_replies": [
+        "d5"
+      ]
+    },
+    "rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq -": {
+      "san": "b5",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "Benko Gambit! สละเบี้ย b5 เพื่อเปิดไฟล์ a และ b ให้เรือและบิชอป g7 กดดันฝั่งควีนขาวตลอดเกม",
+      "next_plan": "หลัง cxb5 ให้เดิน a6 กินเปิดไฟล์",
+      "opponent_replies": [
+        "cxb5"
+      ]
+    },
+    "rnbqkb1r/3ppppp/p4n2/1PpP4/8/8/PP2PPPP/RNBQKBNR w KQkq -": {
+      "san": "a6",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "เดิน a6 เปิดไฟล์ a และ b ให้เรือดำทำงานระยะยาว",
+      "next_plan": "ส่ง g6-Bg7 และวางเรือที่ b8-a8",
+      "opponent_replies": []
+    }
+  },
+  "first_opponent_move": "d4"
+}

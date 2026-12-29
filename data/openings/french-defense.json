@@ -1,0 +1,44 @@
+{
+  "id": "french-defense",
+  "title": "French Defense",
+  "category": "defending",
+  "difficulty": 2,
+  "player_color": "b",
+  "overview": "รับมือ 1. e4 ด้วยกำแพงเบี้ย e6-d5 แล้วสวนกลับด้วย c5",
+  "takeaways": [
+    "สร้างกำแพง e6-d5",
+    "โจมตีฐานเบี้ย d4 ด้วย c5 เสมอ",
+    "ระวังบิชอป c8 ที่อาจถูกขัง"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+      "san": "e6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "French Defense! เตรียมฐานให้เบี้ย d5",
+      "next_plan": "ดัน d5 ท้าทาย e4 ทันที",
+      "opponent_replies": [
+        "d4"
+      ]
+    },
+    "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq -": {
+      "san": "d5",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "ดัน d5 โจมตีเบี้ย e4 เพื่อบังคับให้ขาวตัดสินใจ",
+      "next_plan": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที",
+      "opponent_replies": [
+        "e5"
+      ]
+    },
+    "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq -": {
+      "san": "c5",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "หัวใจของ French Defense! โจมตีฐานเบี้ย d4 ของขาวทันที",
+      "next_plan": "ส่ง Nc6, Qb6 กดดันจุด d4 ต่อเนื่อง",
+      "opponent_replies": []
+    }
+  },
+  "first_opponent_move": "e4"
+}

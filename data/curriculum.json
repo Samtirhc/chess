@@ -4,48 +4,168 @@
       "id": "openings",
       "name": "Openings (เปิดเกมมาตรฐาน)",
       "items": [
-        { "id": "italian-game", "title": "Italian Game", "difficulty": 1, "available": false },
-        { "id": "london-system", "title": "London System", "difficulty": 1, "available": false },
-        { "id": "queens-gambit", "title": "Queen's Gambit & QGD", "difficulty": 2, "available": true },
-        { "id": "ruy-lopez", "title": "Ruy Lopez", "difficulty": 2, "available": false },
-        { "id": "catalan-opening", "title": "Catalan Opening", "difficulty": 3, "available": false },
-        { "id": "sicilian-najdorf", "title": "Sicilian Najdorf", "difficulty": 3, "available": false }
+        {
+          "id": "italian-game",
+          "title": "Italian Game",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "london-system",
+          "title": "London System",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "queens-gambit",
+          "title": "Queen's Gambit & QGD",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "ruy-lopez",
+          "title": "Ruy Lopez",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "catalan-opening",
+          "title": "Catalan Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "sicilian-najdorf",
+          "title": "Sicilian Najdorf",
+          "difficulty": 3,
+          "available": true
+        }
       ]
     },
     {
       "id": "gambits",
       "name": "Gambits (เปิดเกมแลกเบี้ย)",
       "items": [
-        { "id": "scotch-gambit", "title": "Scotch Gambit", "difficulty": 1, "available": false },
-        { "id": "danish-gambit", "title": "Danish Gambit", "difficulty": 1, "available": false },
-        { "id": "kings-gambit", "title": "King's Gambit", "difficulty": 2, "available": false },
-        { "id": "evans-gambit", "title": "Evans Gambit", "difficulty": 2, "available": false },
-        { "id": "smith-morra-gambit", "title": "Smith-Morra Gambit", "difficulty": 3, "available": false },
-        { "id": "benko-gambit", "title": "Benko Gambit", "difficulty": 3, "available": false }
+        {
+          "id": "scotch-gambit",
+          "title": "Scotch Gambit",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "danish-gambit",
+          "title": "Danish Gambit",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "kings-gambit",
+          "title": "King's Gambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "evans-gambit",
+          "title": "Evans Gambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "smith-morra-gambit",
+          "title": "Smith-Morra Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "benko-gambit",
+          "title": "Benko Gambit",
+          "difficulty": 3,
+          "available": true
+        }
       ]
     },
     {
       "id": "defending",
       "name": "Defending (รับมือฝั่งดำ)",
       "items": [
-        { "id": "caro-kann", "title": "Caro-Kann Defense", "difficulty": 1, "available": true },
-        { "id": "scandinavian-defense", "title": "Scandinavian Defense", "difficulty": 1, "available": false },
-        { "id": "qgd-defense", "title": "Queen's Gambit Declined (QGD)", "difficulty": 2, "available": false },
-        { "id": "french-defense", "title": "French Defense", "difficulty": 2, "available": false },
-        { "id": "sicilian-dragon", "title": "Sicilian Dragon", "difficulty": 3, "available": false },
-        { "id": "kings-indian", "title": "King's Indian Defense", "difficulty": 3, "available": false }
+        {
+          "id": "caro-kann",
+          "title": "Caro-Kann Defense",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "scandinavian-defense",
+          "title": "Scandinavian Defense",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "qgd-defense",
+          "title": "Queen's Gambit Declined (QGD)",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "french-defense",
+          "title": "French Defense",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "sicilian-dragon",
+          "title": "Sicilian Dragon",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "kings-indian",
+          "title": "King's Indian Defense",
+          "difficulty": 3,
+          "available": true
+        }
       ]
     },
     {
       "id": "traps",
       "name": "Traps (กับดักเปิดเกม)",
       "items": [
-        { "id": "scholars-mate", "title": "Scholar's Mate", "difficulty": 1, "available": false },
-        { "id": "legal-trap", "title": "Legal Trap", "difficulty": 1, "available": false },
-        { "id": "elephant-trap", "title": "Elephant Trap (in QGD)", "difficulty": 2, "available": false },
-        { "id": "fried-liver", "title": "Fried Liver Attack", "difficulty": 2, "available": false },
-        { "id": "fishing-pole", "title": "Fishing Pole Trap", "difficulty": 3, "available": false },
-        { "id": "englund-traps", "title": "Englund Gambit Traps", "difficulty": 3, "available": false }
+        {
+          "id": "scholars-mate",
+          "title": "Scholar's Mate",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "legal-trap",
+          "title": "Legal Trap",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "elephant-trap",
+          "title": "Elephant Trap (in QGD)",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "fried-liver",
+          "title": "Fried Liver Attack",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "fishing-pole",
+          "title": "Fishing Pole Trap",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "englund-traps",
+          "title": "Englund Gambit Traps",
+          "difficulty": 3,
+          "available": true
+        }
       ]
     }
   ]

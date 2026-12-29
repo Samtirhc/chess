@@ -1,0 +1,64 @@
+{
+  "id": "sicilian-dragon",
+  "title": "Sicilian Dragon",
+  "category": "defending",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "รับมือ 1. e4 สุดดุดัน ส่งบิชอป g7 พ่นไฟใส่แนวทแยงยาว h8-a1",
+  "takeaways": [
+    "ใช้ไฟล์ c ที่เปิดอยู่บุกฝั่งควีน",
+    "บิชอป g7 คือหัวใจของ Dragon",
+    "ต้องชิงบุกก่อนขาวพังป้อมเรา"
+  ],
+  "nodes": {
+    "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+      "san": "c5",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "Sicilian Defense! ชิงพื้นที่ฝั่งควีนและคุม d4",
+      "next_plan": "พัฒนา d6 และ g6",
+      "opponent_replies": [
+        "Nf3"
+      ]
+    },
+    "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -": {
+      "san": "d6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เดิน d6 คุมช่อง e5",
+      "next_plan": "เตรียม g6-Bg7",
+      "opponent_replies": [
+        "d4"
+      ]
+    },
+    "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq -": {
+      "san": "cxd4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "แลกเบี้ยเปิดไฟล์ c ให้เรือดำ",
+      "next_plan": "พัฒนา Nf6 และ g6",
+      "opponent_replies": [
+        "Nxd4"
+      ]
+    },
+    "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq -": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "พัฒนาม้า Nf6 กดดัน e4",
+      "next_plan": "เตรียม g6 เพื่อส่งบิชอป Dragon",
+      "opponent_replies": [
+        "Nc3"
+      ]
+    },
+    "rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq -": {
+      "san": "g6",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "เตรียมส่งบิชอป Bg7 (Dragon Bishop) คุมแนวทแยงยาว!",
+      "next_plan": "ส่ง Bg7 แล้วเข้าป้อมสั้น O-O",
+      "opponent_replies": []
+    }
+  },
+  "first_opponent_move": "e4"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "qgd-defense",
+  "title": "Queen's Gambit Declined (QGD)",
+  "category": "defending",
+  "difficulty": 2,
+  "player_color": "b",
+  "overview": "รับมือ 1. d4 ของขาวอย่างแข็งแกร่งด้วยการยัน d5-e6 ไม่ยอมเสียศูนย์กลาง",
+  "takeaways": [
+    "รักษาเบี้ย d5 ให้อยู่กลางกระดาน",
+    "เข้าป้อมสั้นให้เร็ว",
+    "ค่อยหาจังหวะดัน c5 เพื่อปลดปล่อยบิชอป c8"
+  ],
+  "nodes": {
+    "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -": {
+      "san": "d5",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "ยึดศูนย์กลาง d5 สู้กับ d4 ของขาว",
+      "next_plan": "หลังขาวเดิน c4 ให้ยันด้วย e6",
+      "opponent_replies": [
+        "c4"
+      ]
+    },
+    "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
+      "san": "e6",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "Queen's Gambit Declined! ป้องกัน d5 ด้วยเบี้ย e6 อย่างมั่นคง",
+      "next_plan": "พัฒนา Nf6, Be7 และเข้าป้อมสั้น",
+      "opponent_replies": [
+        "Nc3"
+      ]
+    },
+    "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "พัฒนาม้า Nf6 คุม e4 และ d5",
+      "next_plan": "เตรียม Be7 แล้วเข้าป้อมสั้น O-O",
+      "opponent_replies": []
+    }
+  },
+  "first_opponent_move": "d4"
+}

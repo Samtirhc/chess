@@ -1,0 +1,73 @@
+{
+  "id": "fried-liver",
+  "title": "Fried Liver Attack",
+  "category": "traps",
+  "difficulty": 2,
+  "player_color": "w",
+  "overview": "กับดักโจมตีจุดอ่อน f7 ด้วยม้า Ng5 และสละม้า Nxf7 ลากคิงดำออกมากลางกระดาน",
+  "takeaways": [
+    "Ng5 กดดัน f7 ทันทีเมื่อดำเดิน Nf6",
+    "ถ้าเล่นดำ ห้ามกิน Nxd5 ให้เดิน Na5 แทน",
+    "สละม้าเพื่อเปิดทางให้ Qf3+"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เปิดเกมด้วย e4",
+      "next_plan": "ส่ง Nf3",
+      "opponent_replies": [
+        "e5"
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
+      "san": "Nf3",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "พัฒนาม้า Nf3",
+      "next_plan": "ส่ง Bc4",
+      "opponent_replies": [
+        "Nc6"
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": {
+      "san": "Bc4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "ส่ง Bc4 เล็ง f7",
+      "next_plan": "รอดู Nf6 แล้วส่ง Ng5!",
+      "opponent_replies": [
+        "Nf6"
+      ]
+    },
+    "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq -": {
+      "san": "Ng5",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "โจมตี f7 ด้วยม้าและบิชอป! บังคับให้ดำเดิน d5",
+      "next_plan": "หลัง d5 ให้กิน exd5",
+      "opponent_replies": [
+        "d5"
+      ]
+    },
+    "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq -": {
+      "san": "exd5",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "กินเบี้ย d5",
+      "next_plan": "ถ้าดำเผลอกิน Nxd5 ให้สละม้า Nxf7!",
+      "opponent_replies": [
+        "Nxd5"
+      ]
+    },
+    "r1bqkb1r/ppp2Npp/2n5/3np3/2B5/8/PPPP1PPP/RNBQK2R b KQkq -": {
+      "san": "Nxf7",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Fried Liver Attack! สละม้าเพื่อลากคิงดำออกมากลางกระดาน",
+      "next_plan": "หลัง Kxf7 ให้เดิน Qf3+ กดดันม้า d5 ต่อเนื่อง",
+      "opponent_replies": []
+    }
+  }
+}

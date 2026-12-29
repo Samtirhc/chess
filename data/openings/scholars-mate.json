@@ -1,0 +1,53 @@
+{
+  "id": "scholars-mate",
+  "title": "Scholar's Mate",
+  "category": "traps",
+  "difficulty": 1,
+  "player_color": "w",
+  "overview": "กับดักรุกฆาต 4 ตา เล็งจุดอ่อน f7 ด้วยควีนและบิชอป (ใช้ได้ผลดีกับมือใหม่)",
+  "takeaways": [
+    "จุดอ่อน f7 มีแค่คิงป้องกันตัวเดียว",
+    "อย่าใช้พร่ำเพรื่อกับผู้เล่นระดับสูง",
+    "ถ้าเล่นดำ ให้กันด้วย Nc6 แล้ว g6"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เปิดเกมด้วย e4 เปิดทางให้ควีนและบิชอป",
+      "next_plan": "ส่ง Qh5 หรือ Bc4",
+      "opponent_replies": [
+        "e5"
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq -": {
+      "san": "Qh5",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "ส่ง Qh5 โจมตีเบี้ย e5 และเล็ง f7!",
+      "next_plan": "ถ้าดำเดิน Nc6 กัน e5 ให้ส่ง Bc4 ทันที",
+      "opponent_replies": [
+        "Nc6"
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq -": {
+      "san": "Bc4",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "เล็ง f7 ด้วยหมาก 2 ตัว! ถ้าดำเผลอเดิน Nf6 ไล่ควีน จะโดนรุกฆาตทันที",
+      "next_plan": "ถ้าดำเดิน Nf6 ให้กิน Qxf7# รุกฆาต!",
+      "opponent_replies": [
+        "Nf6"
+      ]
+    },
+    "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq -": {
+      "san": "Qxf7#",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "รุกฆาต (Checkmate)! นี่คือเหตุผลที่ต้องระวังจุดอ่อน f7 ในช่วงเปิดเกม",
+      "next_plan": "ฝึกวิธีกันกับดักนี้ไว้ด้วยเช่นกัน",
+      "opponent_replies": []
+    }
+  }
+}

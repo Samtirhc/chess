@@ -1,0 +1,53 @@
+{
+  "id": "ruy-lopez",
+  "title": "Ruy Lopez",
+  "category": "openings",
+  "difficulty": 2,
+  "player_color": "w",
+  "overview": "เปิดเกมระดับแกรนด์มาสเตอร์ ใช้บิชอป Bb5 กดดันม้า c6 ที่ป้องกันเบี้ย e5",
+  "takeaways": [
+    "กดดันม้า c6 ด้วย Bb5",
+    "ถอย Ba4 เมื่อโดน a6 ไล่",
+    "เข้าป้อมสั้นแล้วค่อยดัน d4"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เปิดเกมด้วย e4 คุมศูนย์กลาง",
+      "next_plan": "พัฒนาม้า Nf3 โจมตี e5",
+      "opponent_replies": [
+        "e5"
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
+      "san": "Nf3",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "พัฒนาม้า Nf3 กดดันเบี้ย e5",
+      "next_plan": "ส่งบิชอป Bb5 กดดันม้า c6",
+      "opponent_replies": [
+        "Nc6"
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": {
+      "san": "Bb5",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "Ruy Lopez! ส่ง Bb5 กดดันม้า c6 ทางอ้อมใส่เบี้ย e5",
+      "next_plan": "ถ้าดำไล่ด้วย a6 ให้ถอย Ba4 เพื่อรักษาแรงกดดัน",
+      "opponent_replies": [
+        "a6"
+      ]
+    },
+    "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": {
+      "san": "Ba4",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "ถอย Ba4 รักษาแนวทแยงสำคัญเอาไว้",
+      "next_plan": "เตรียมเข้าป้อมสั้น O-O และเดิน c3-d4",
+      "opponent_replies": []
+    }
+  }
+}

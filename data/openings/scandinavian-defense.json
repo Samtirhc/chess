@@ -1,0 +1,44 @@
+{
+  "id": "scandinavian-defense",
+  "title": "Scandinavian Defense",
+  "category": "defending",
+  "difficulty": 1,
+  "player_color": "b",
+  "overview": "รับมือ 1. e4 ที่จำง่ายที่สุด! ดัน d5 ทันทีในตาแรกเพื่อทำลายศูนย์กลางขาว",
+  "takeaways": [
+    "ทำลายเบี้ย e4 ตั้งแต่ตาแรก",
+    "ถอยควีน Qa5 เมื่อโดน Nc3 ไล่",
+    "เดิน c6-e6 สร้างกำแพงให้ควีน"
+  ],
+  "nodes": {
+    "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+      "san": "d5",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "Scandinavian Defense! ท้าทายเบี้ย e4 ทันทีในตาแรก",
+      "next_plan": "หลัง exd5 ให้เอาควีนกินคืน Qxd5",
+      "opponent_replies": [
+        "exd5"
+      ]
+    },
+    "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+      "san": "Qxd5",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เอาควีนกินคืนแล้วเตรียมถอย Qa5 เมื่อโดน Nc3 ไล่",
+      "next_plan": "ถอย Qa5 เพื่อ Pin ม้า c3",
+      "opponent_replies": [
+        "Nc3"
+      ]
+    },
+    "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq -": {
+      "san": "Qa5",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "ถอยควีนมาที่ a5 ปลอดภัยและยังกดดันฝั่งควีนขาว",
+      "next_plan": "พัฒนา Nf6, Bf5/Bg4 และ c6",
+      "opponent_replies": []
+    }
+  },
+  "first_opponent_move": "e4"
+}

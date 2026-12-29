@@ -1,0 +1,64 @@
+{
+  "id": "fishing-pole",
+  "title": "Fishing Pole Trap",
+  "category": "traps",
+  "difficulty": 3,
+  "player_color": "b",
+  "overview": "กับดักฝั่งดำใน Ruy Lopez แกล้งทิ้งม้า g4 ให้ขาวกินเพื่อเปิดไฟล์ h ให้เรือและควีนรุกฆาต",
+  "takeaways": [
+    "อย่าโลภกินม้า g4 ที่ไม่มีตัวกัน",
+    "การเปิดไฟล์ h ให้เรือดำอันตรายถึงขั้นรุกฆาต",
+    "ถ้าเล่นขาว ให้ถอยหรือเดิน d4 แทน hxg4"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -": {
+      "san": "e5",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เดิน e5",
+      "next_plan": "ส่ง Nc6",
+      "opponent_replies": [
+        "Nf3"
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -": {
+      "san": "Nc6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "พัฒนาม้า Nc6",
+      "next_plan": "เมื่อขาวส่ง Bb5 ให้เดิน Nf6",
+      "opponent_replies": [
+        "Bb5"
+      ]
+    },
+    "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -": {
+      "san": "Nf6",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เดิน Nf6 โจมตี e4",
+      "next_plan": "เมื่อขาว O-O ให้ส่ง Ng4!",
+      "opponent_replies": [
+        "O-O"
+      ]
+    },
+    "r1bqkb1r/pppp1ppp/2n5/1B2p3/4P1n1/5N2/PPPP1PPP/RNBQ1RK1 w kq -": {
+      "san": "Ng4",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "Fishing Pole Trap! ส่งม้ามานั่งรอที่ g4",
+      "next_plan": "ถ้าขาวไล่ด้วย h3 ให้เดิน h5 ทิ้งม้าให้กินฟรีๆ!",
+      "opponent_replies": [
+        "h3"
+      ]
+    },
+    "r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 w kq -": {
+      "san": "h5",
+      "tag": "Trap Alert",
+      "must_memorize": true,
+      "coach_speech": "เหยื่อล่อพร้อมแล้ว! ถ้าขาวโลภกิน hxg4 จะโดน hxg4 เปิดไฟล์ h ให้เรือและ Qh4 รุกฆาต!",
+      "next_plan": "รอขาวกิน hxg4 แล้วกินกลับ hxg4",
+      "opponent_replies": []
+    }
+  },
+  "first_opponent_move": "e4"
+}

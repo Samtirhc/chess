@@ -1,0 +1,53 @@
+{
+  "id": "scotch-gambit",
+  "title": "Scotch Gambit",
+  "category": "gambits",
+  "difficulty": 1,
+  "player_color": "w",
+  "overview": "เปิดเกมแลกเบี้ย d4 เพื่อชิง Tempo และเปิดแนวรุกใส่คิงดำอย่างรวดเร็ว",
+  "takeaways": [
+    "ยอมเสียเบี้ยชั่วคราวเพื่อชิง Tempo",
+    "เล็งจุดอ่อน f7 ด้วย Bc4",
+    "เข้าป้อมสั้นแล้วบุกกลางกระดาน"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เปิดเกมด้วย e4",
+      "next_plan": "พัฒนาม้า Nf3",
+      "opponent_replies": [
+        "e5"
+      ]
+    },
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
+      "san": "Nf3",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "พัฒนาม้า Nf3 โจมตี e5",
+      "next_plan": "ดัน d4 เปิดศูนย์กลางทันที",
+      "opponent_replies": [
+        "Nc6"
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq -": {
+      "san": "d4",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "Scotch Game! ท้าทายเบี้ย e5 ทันที",
+      "next_plan": "หลังดำกิน exd4 ให้ส่ง Bc4 แทนการกินคืน",
+      "opponent_replies": [
+        "exd4"
+      ]
+    },
+    "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq -": {
+      "san": "Bc4",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "Scotch Gambit! ไม่กินเบี้ยคืนแต่ส่ง Bc4 เล็งจุดอ่อน f7 เพื่อเร่งความเร็ว",
+      "next_plan": "เตรียมเข้าป้อมสั้น O-O และดัน c3",
+      "opponent_replies": []
+    }
+  }
+}

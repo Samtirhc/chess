@@ -1,0 +1,63 @@
+{
+  "id": "sicilian-najdorf",
+  "title": "Sicilian Najdorf",
+  "category": "openings",
+  "difficulty": 3,
+  "player_color": "w",
+  "overview": "รับมือ Sicilian ยอดนิยมของฝั่งขาว ด้วยการเปิดศูนย์กลาง d4 ทันที",
+  "takeaways": [
+    "เปิด d4 ทันทีใน Open Sicilian",
+    "วางม้ากลางกระดานที่ d4",
+    "เตรียมแผนบุกฝั่งคิงด้วย f3-Be3-Qd2"
+  ],
+  "nodes": {
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": {
+      "san": "e4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "เปิดเกมด้วย e4",
+      "next_plan": "เตรียมเปิดศูนย์กลาง d4 เมื่อดำเดิน c5",
+      "opponent_replies": [
+        "c5"
+      ]
+    },
+    "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
+      "san": "Nf3",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "พัฒนาม้า Nf3 เตรียมดัน d4",
+      "next_plan": "ดัน d4 ทันทีเพื่อเปิดเกม Open Sicilian",
+      "opponent_replies": [
+        "d6"
+      ]
+    },
+    "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq -": {
+      "san": "d4",
+      "tag": "Key Idea",
+      "must_memorize": true,
+      "coach_speech": "เปิดศูนย์กลาง d4 ท้าทายเบี้ย c5 ของดำ",
+      "next_plan": "กินกลับด้วย Nxd4 แล้วพัฒนาหมาก",
+      "opponent_replies": [
+        "cxd4"
+      ]
+    },
+    "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq -": {
+      "san": "Nxd4",
+      "tag": "Mainline",
+      "must_memorize": true,
+      "coach_speech": "กินเบี้ยคืนด้วยม้า ยึดตำแหน่งกลางกระดานอันแข็งแกร่ง",
+      "next_plan": "ส่ง Nc3 และ Be3/Bg5 ตามสาย Najdorf",
+      "opponent_replies": [
+        "Nf6"
+      ]
+    },
+    "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq -": {
+      "san": "Nc3",
+      "tag": "Mainline",
+      "must_memorize": false,
+      "coach_speech": "พัฒนาม้า Nc3 ป้องกัน e4 และคุมช่อง d5",
+      "next_plan": "เตรียมรับมือ a6 ของดำด้วย Be3 หรือ Bg5",
+      "opponent_replies": []
+    }
+  }
+}
