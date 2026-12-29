@@ -2,83 +2,245 @@
   "categories": [
     {
       "id": "openings",
-      "name": "Openings (เปิดเกมมาตรฐาน)",
+      "name": "Openings (เปิดเกมฝั่งขาว - 40)",
       "items": [
         {
-          "id": "italian-game",
-          "title": "Italian Game",
-          "difficulty": 1,
-          "available": true
-        },
-        {
           "id": "london-system",
-          "title": "London System",
+          "title": "[Lv.1] London System",
           "difficulty": 1,
           "available": true
         },
         {
-          "id": "queens-gambit",
-          "title": "Queen's Gambit & QGD",
+          "id": "colle-system",
+          "title": "[Lv.1] Colle System",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "king-s-indian-attack",
+          "title": "[Lv.1] King's Indian Attack",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "stonewall-attack",
+          "title": "[Lv.1] Stonewall Attack",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "four-knights-game",
+          "title": "[Lv.1] Four Knights Game",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "three-knights-game",
+          "title": "[Lv.1] Three Knights Game",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "italian-game",
+          "title": "[Lv.1] Italian Game",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "scotch-game",
+          "title": "[Lv.1] Scotch Game",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "bishop-s-opening",
+          "title": "[Lv.1] Bishop's Opening",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "torr-veresov-opening",
+          "title": "[Lv.1] Torré / Veresov Opening",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "trompowsky-attack",
+          "title": "[Lv.2] Trompowsky Attack",
           "difficulty": 2,
           "available": true
         },
         {
-          "id": "ruy-lopez",
-          "title": "Ruy Lopez",
+          "id": "vienna-game",
+          "title": "[Lv.2] Vienna Game",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "ponziani-opening",
+          "title": "[Lv.2] Ponziani Opening",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "english-opening",
+          "title": "[Lv.2] English Opening",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "r-ti-opening",
+          "title": "[Lv.2] Réti Opening",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "nimzo-larsen-attack",
+          "title": "[Lv.2] Nimzo-Larsen Attack",
           "difficulty": 2,
           "available": true
         },
         {
           "id": "catalan-opening",
-          "title": "Catalan Opening",
-          "difficulty": 3,
-          "available": true
-        },
-        {
-          "id": "sicilian-najdorf",
-          "title": "Sicilian Najdorf",
-          "difficulty": 3,
-          "available": true
-        }
-      ]
-    },
-    {
-      "id": "gambits",
-      "name": "Gambits (เปิดเกมแลกเบี้ย)",
-      "items": [
-        {
-          "id": "scotch-gambit",
-          "title": "Scotch Gambit",
-          "difficulty": 1,
-          "available": true
-        },
-        {
-          "id": "danish-gambit",
-          "title": "Danish Gambit",
-          "difficulty": 1,
-          "available": true
-        },
-        {
-          "id": "kings-gambit",
-          "title": "King's Gambit",
+          "title": "[Lv.2] Catalan Opening",
           "difficulty": 2,
           "available": true
         },
         {
-          "id": "evans-gambit",
-          "title": "Evans Gambit",
+          "id": "center-game",
+          "title": "[Lv.2] Center Game",
           "difficulty": 2,
           "available": true
         },
         {
-          "id": "smith-morra-gambit",
-          "title": "Smith-Morra Gambit",
+          "id": "bird-s-opening",
+          "title": "[Lv.2] Bird's Opening",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "dunst-opening",
+          "title": "[Lv.2] Dunst Opening",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "ruy-lopez-spanish-game",
+          "title": "[Lv.3] Ruy Lopez / Spanish Game",
           "difficulty": 3,
           "available": true
         },
         {
-          "id": "benko-gambit",
-          "title": "Benko Gambit",
+          "id": "polish-opening-orangutan",
+          "title": "[Lv.3] Polish Opening / Orangutan",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "sokolsky-opening-tartakower",
+          "title": "[Lv.3] Sokolsky Opening - Tartakower",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "alapin-s-opening",
+          "title": "[Lv.3] Alapin's Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "konstantinopolsky-opening",
+          "title": "[Lv.3] Konstantinopolsky Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "mengarini-s-opening",
+          "title": "[Lv.3] Mengarini's Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "saragossa-opening",
+          "title": "[Lv.3] Saragossa Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "mieses-opening",
+          "title": "[Lv.3] Mieses Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "van-t-kruijs-opening",
+          "title": "[Lv.3] Van 't Kruijs Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "anderssen-s-opening",
+          "title": "[Lv.3] Anderssen's Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "clemenz-opening",
+          "title": "[Lv.3] Clemenz Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "wayward-queen-attack",
+          "title": "[Lv.3] Wayward Queen Attack",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "napoleon-opening",
+          "title": "[Lv.3] Napoleon Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "portuguese-opening",
+          "title": "[Lv.3] Portuguese Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "ware-opening",
+          "title": "[Lv.3] Ware Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "desprez-opening",
+          "title": "[Lv.3] Desprez Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "durkin-opening",
+          "title": "[Lv.3] Durkin Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "amar-opening",
+          "title": "[Lv.3] Amar Opening",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "grob-s-attack",
+          "title": "[Lv.3] Grob's Attack",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "barnes-opening",
+          "title": "[Lv.3] Barnes Opening",
           "difficulty": 3,
           "available": true
         }
@@ -86,41 +248,521 @@
     },
     {
       "id": "defending",
-      "name": "Defending (รับมือฝั่งดำ)",
+      "name": "Defending (ตั้งรับฝั่งดำ - 43)",
       "items": [
         {
-          "id": "caro-kann",
-          "title": "Caro-Kann Defense",
+          "id": "caro-kann-defense",
+          "title": "[Lv.1] Caro-Kann Defense",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "petrov-s-defense",
+          "title": "[Lv.1] Petrov's Defense",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "queen-s-gambit-declined-qgd",
+          "title": "[Lv.1] Queen's Gambit Declined - QGD",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "slav-defense",
+          "title": "[Lv.1] Slav Defense",
           "difficulty": 1,
           "available": true
         },
         {
           "id": "scandinavian-defense",
-          "title": "Scandinavian Defense",
+          "title": "[Lv.1] Scandinavian Defense",
           "difficulty": 1,
           "available": true
         },
         {
-          "id": "qgd-defense",
-          "title": "Queen's Gambit Declined (QGD)",
-          "difficulty": 2,
+          "id": "scandinavian-modern",
+          "title": "[Lv.1] Scandinavian Modern",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "philidor-defense",
+          "title": "[Lv.1] Philidor Defense",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "queen-s-gambit-accepted-qga",
+          "title": "[Lv.1] Queen's Gambit Accepted - QGA",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "bogo-indian-defense",
+          "title": "[Lv.1] Bogo-Indian Defense",
+          "difficulty": 1,
           "available": true
         },
         {
           "id": "french-defense",
-          "title": "French Defense",
+          "title": "[Lv.1] French Defense",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "semi-slav-defense",
+          "title": "[Lv.2] Semi-Slav Defense",
           "difficulty": 2,
           "available": true
         },
         {
-          "id": "sicilian-dragon",
-          "title": "Sicilian Dragon",
+          "id": "nimzo-indian-defense",
+          "title": "[Lv.2] Nimzo-Indian Defense",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "queen-s-indian-defense-qid",
+          "title": "[Lv.2] Queen's Indian Defense - QID",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "catalan-closed-defense",
+          "title": "[Lv.2] Catalan Closed Defense",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "ragozin-defense",
+          "title": "[Lv.2] Ragozin Defense",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "vienna-variation-in-qgd",
+          "title": "[Lv.2] Vienna Variation in QGD",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "tarrasch-defense",
+          "title": "[Lv.2] Tarrasch Defense",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "semi-tarrasch-defense",
+          "title": "[Lv.2] Semi-Tarrasch Defense",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "french-tarrasch",
+          "title": "[Lv.2] French Tarrasch",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "caro-kann-advance",
+          "title": "[Lv.2] Caro-Kann Advance",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "sicilian-kan-taimanov",
+          "title": "[Lv.2] Sicilian Kan / Taimanov",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "pirc-defense",
+          "title": "[Lv.2] Pirc Defense",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "modern-defense",
+          "title": "[Lv.2] Modern Defense",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "dutch-stonewall",
+          "title": "[Lv.2] Dutch Stonewall",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "dutch-leningrad",
+          "title": "[Lv.2] Dutch Leningrad",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "king-s-indian-defense-kid",
+          "title": "[Lv.3] King's Indian Defense - KID",
           "difficulty": 3,
           "available": true
         },
         {
-          "id": "kings-indian",
-          "title": "King's Indian Defense",
+          "id": "benoni-defense-modern",
+          "title": "[Lv.3] Benoni Defense - Modern",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "gr-nfeld-defense",
+          "title": "[Lv.3] Grünfeld Defense",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "french-winawer",
+          "title": "[Lv.3] French Winawer",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "sicilian-sveshnikov",
+          "title": "[Lv.3] Sicilian Sveshnikov",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "sicilian-dragon",
+          "title": "[Lv.3] Sicilian Dragon",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "sicilian-najdorf",
+          "title": "[Lv.3] Sicilian Najdorf",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "alekhine-s-defense",
+          "title": "[Lv.3] Alekhine's Defense",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "chigorin-defense",
+          "title": "[Lv.3] Chigorin Defense",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "baltic-defense",
+          "title": "[Lv.3] Baltic Defense",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "nimzowitsch-defense",
+          "title": "[Lv.3] Nimzowitsch Defense",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "owen-s-defense",
+          "title": "[Lv.3] Owen's Defense",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "old-benoni",
+          "title": "[Lv.3] Old Benoni",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "keres-defense",
+          "title": "[Lv.3] Keres Defense",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "polish-defense",
+          "title": "[Lv.3] Polish Defense",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "st-george-defense",
+          "title": "[Lv.3] St. George Defense",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "latvian-countergambit",
+          "title": "[Lv.3] Latvian Countergambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "borg-defense",
+          "title": "[Lv.3] Borg Defense",
+          "difficulty": 3,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "gambits",
+      "name": "Gambits (สละหมากชิงจังหวะ - 42)",
+      "items": [
+        {
+          "id": "queen-s-gambit",
+          "title": "[Lv.1] Queen's Gambit",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "evans-gambit",
+          "title": "[Lv.1] Evans Gambit",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "scotch-gambit",
+          "title": "[Lv.1] Scotch Gambit",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "smith-morra-gambit",
+          "title": "[Lv.1] Smith-Morra Gambit",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "benko-gambit",
+          "title": "[Lv.1] Benko Gambit",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "marshall-attack",
+          "title": "[Lv.1] Marshall Attack",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "danish-gambit",
+          "title": "[Lv.2] Danish Gambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "g-ring-gambit",
+          "title": "[Lv.2] Göring Gambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "urussov-gambit",
+          "title": "[Lv.2] Urussov Gambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "blackmar-diemer-gambit",
+          "title": "[Lv.2] Blackmar-Diemer Gambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "budapest-gambit",
+          "title": "[Lv.2] Budapest Gambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "albin-countergambit",
+          "title": "[Lv.2] Albin Countergambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "blumenfeld-countergambit",
+          "title": "[Lv.2] Blumenfeld Countergambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "falkbeer-countergambit",
+          "title": "[Lv.2] Falkbeer Countergambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "icelandic-palme-gambit",
+          "title": "[Lv.2] Icelandic-Palme Gambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "portuguese-gambit",
+          "title": "[Lv.2] Portuguese Gambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "wing-gambit-in-sicilian",
+          "title": "[Lv.2] Wing Gambit in Sicilian",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "wing-gambit-in-french",
+          "title": "[Lv.2] Wing Gambit in French",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "milner-barry-gambit",
+          "title": "[Lv.2] Milner-Barry Gambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "schara-hennig-gambit",
+          "title": "[Lv.2] Schara-Hennig Gambit",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "king-s-gambit",
+          "title": "[Lv.3] King's Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "kieseritzky-gambit",
+          "title": "[Lv.3] Kieseritzky Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "jaenisch-gambit",
+          "title": "[Lv.3] Jaenisch Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "staunton-gambit",
+          "title": "[Lv.3] Staunton Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "lisitsyn-gambit",
+          "title": "[Lv.3] Lisitsyn Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "belgrade-gambit",
+          "title": "[Lv.3] Belgrade Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "boden-kieseritzky-gambit",
+          "title": "[Lv.3] Boden-Kieseritzky Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "rousseau-gambit",
+          "title": "[Lv.3] Rousseau Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "calabrese-countergambit",
+          "title": "[Lv.3] Calabrese Countergambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "from-s-gambit",
+          "title": "[Lv.3] From's Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "stafford-gambit",
+          "title": "[Lv.3] Stafford Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "englund-gambit",
+          "title": "[Lv.3] Englund Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "charlick-gambit",
+          "title": "[Lv.3] Charlick Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "hartlaub-charlick-gambit",
+          "title": "[Lv.3] Hartlaub-Charlick Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "zilbermints-gambit",
+          "title": "[Lv.3] Zilbermints Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "elephant-gambit",
+          "title": "[Lv.3] Elephant Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "muzio-gambit",
+          "title": "[Lv.3] Muzio Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "allgaier-gambit",
+          "title": "[Lv.3] Allgaier Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "cochrane-gambit",
+          "title": "[Lv.3] Cochrane Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "perenyi-attack",
+          "title": "[Lv.3] Perenyi Attack",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "halloween-gambit",
+          "title": "[Lv.3] Halloween Gambit",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "jerome-gambit",
+          "title": "[Lv.3] Jerome Gambit",
           "difficulty": 3,
           "available": true
         }
@@ -128,41 +770,245 @@
     },
     {
       "id": "traps",
-      "name": "Traps (กับดักเปิดเกม)",
+      "name": "Traps (กับดักปิดเกม - 40)",
       "items": [
         {
-          "id": "scholars-mate",
-          "title": "Scholar's Mate",
+          "id": "fool-s-mate",
+          "title": "[Lv.1] Fool's Mate",
           "difficulty": 1,
           "available": true
         },
         {
-          "id": "legal-trap",
-          "title": "Legal Trap",
+          "id": "bird-s-opening-fool-s-mate",
+          "title": "[Lv.1] Bird's Opening Fool's Mate",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "scholar-s-mate",
+          "title": "[Lv.1] Scholar's Mate",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "fried-liver-attack",
+          "title": "[Lv.1] Fried Liver Attack",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "legal-s-mate",
+          "title": "[Lv.1] Legal's Mate",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "englund-gambit-queen-trap",
+          "title": "[Lv.1] Englund Gambit Queen Trap",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "blackburne-shilling-gambit-trap",
+          "title": "[Lv.1] Blackburne Shilling Gambit Trap",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "fishing-pole-trap",
+          "title": "[Lv.1] Fishing Pole Trap",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "noah-s-ark-trap",
+          "title": "[Lv.1] Noah's Ark Trap",
           "difficulty": 1,
           "available": true
         },
         {
           "id": "elephant-trap",
-          "title": "Elephant Trap (in QGD)",
+          "title": "[Lv.1] Elephant Trap",
+          "difficulty": 1,
+          "available": true
+        },
+        {
+          "id": "stafford-gambit-double-bishop-trap",
+          "title": "[Lv.2] Stafford Gambit Double Bishop Trap",
           "difficulty": 2,
           "available": true
         },
         {
-          "id": "fried-liver",
-          "title": "Fried Liver Attack",
+          "id": "tennison-gambit-trap",
+          "title": "[Lv.2] Tennison Gambit Trap",
           "difficulty": 2,
           "available": true
         },
         {
-          "id": "fishing-pole",
-          "title": "Fishing Pole Trap",
+          "id": "siberian-trap",
+          "title": "[Lv.2] Siberian Trap",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "budapest-fajarowicz-trap",
+          "title": "[Lv.2] Budapest Fajarowicz Trap",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "kieninger-trap",
+          "title": "[Lv.2] Kieninger Trap",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "cambridge-springs-trap",
+          "title": "[Lv.2] Cambridge Springs Trap",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "lasker-trap",
+          "title": "[Lv.2] Lasker Trap",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "magnus-smith-trap",
+          "title": "[Lv.2] Magnus Smith Trap",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "rubinstein-trap-four-knights",
+          "title": "[Lv.2] Rubinstein Trap (Four Knights)",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "halosar-trap",
+          "title": "[Lv.2] Halosar Trap",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "mortimer-trap",
+          "title": "[Lv.2] Mortimer Trap",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "tarrasch-trap-ruy-lopez",
+          "title": "[Lv.2] Tarrasch Trap (Ruy Lopez)",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "h3-trap-caro-kann",
+          "title": "[Lv.2] h3 Trap (Caro-Kann)",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "alapin-trap",
+          "title": "[Lv.2] Alapin Trap",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "von-popiel-trap",
+          "title": "[Lv.2] Von Popiel Trap",
+          "difficulty": 2,
+          "available": true
+        },
+        {
+          "id": "traxler-counterattack-trap",
+          "title": "[Lv.3] Traxler Counterattack Trap",
           "difficulty": 3,
           "available": true
         },
         {
-          "id": "englund-traps",
-          "title": "Englund Gambit Traps",
+          "id": "italians-lolli-attack-trap",
+          "title": "[Lv.3] Italians Lolli Attack Trap",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "rubinstein-trap-qgd",
+          "title": "[Lv.3] Rubinstein Trap (QGD)",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "montevideo-trap",
+          "title": "[Lv.3] Montevideo Trap",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "lasker-s-queen-trap",
+          "title": "[Lv.3] Lasker's Queen Trap",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "smothered-mate-trap",
+          "title": "[Lv.3] Smothered Mate Trap",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "anastasia-s-mate-trap",
+          "title": "[Lv.3] Anastasia's Mate Trap",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "boden-s-mate-trap",
+          "title": "[Lv.3] Boden's Mate Trap",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "gunderam-trap",
+          "title": "[Lv.3] Gunderam Trap",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "wormald-trap",
+          "title": "[Lv.3] Wormald Trap",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "s-rensen-trap",
+          "title": "[Lv.3] Sörensen Trap",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "halosar-trap-qgd",
+          "title": "[Lv.3] Halosar Trap (QGD)",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "riga-variation-trap",
+          "title": "[Lv.3] Riga Variation Trap",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "siberian-trap-full",
+          "title": "[Lv.3] Siberian Trap Full",
+          "difficulty": 3,
+          "available": true
+        },
+        {
+          "id": "blackburne-evans-combined-traps",
+          "title": "[Lv.3] Blackburne / Evans Combined Traps",
           "difficulty": 3,
           "available": true
         }
