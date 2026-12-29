@@ -19,6 +19,13 @@
       "next_plan": "ยันด้วย e6",
       "opponent_replies": [
         "c4"
+      ],
+      "possibilities": [
+        {
+          "san": "c4",
+          "player": "GM / Tournament",
+          "counter_tip": "ยันด้วย e6"
+        }
       ]
     },
     "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "ส่ง Nf6",
       "opponent_replies": [
         "Nc3"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc3",
+          "player": "GM / Tournament",
+          "counter_tip": "ส่ง Nf6"
+        }
       ]
     },
     "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "เมื่อโดน Bg5 ให้เดิน Nbd7",
       "opponent_replies": [
         "Bg5"
+      ],
+      "possibilities": [
+        {
+          "san": "Bg5",
+          "player": "GM / Tournament",
+          "counter_tip": "เมื่อโดน Bg5 ให้เดิน Nbd7"
+        }
       ]
     },
     "r1bqkb1r/pppn1ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq -": {
@@ -49,6 +70,13 @@
       "next_plan": "รอขาวกิน cxd5 แล้วกินกลับ exd5",
       "opponent_replies": [
         "cxd5"
+      ],
+      "possibilities": [
+        {
+          "san": "cxd5",
+          "player": "GM / Tournament",
+          "counter_tip": "รอขาวกิน cxd5 แล้วกินกลับ exd5"
+        }
       ]
     },
     "r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq -": {
@@ -59,6 +87,13 @@
       "next_plan": "ถ้าขาวโลภกิน Nxd5 ให้กิน Nxd5 แลกม้าเลย!",
       "opponent_replies": [
         "Nxd5"
+      ],
+      "possibilities": [
+        {
+          "san": "Nxd5",
+          "player": "GM / Tournament",
+          "counter_tip": "ถ้าขาวโลภกิน Nxd5 ให้กิน Nxd5 แลกม้าเลย!"
+        }
       ]
     },
     "r1bqkb1r/pppn1ppp/8/3n2B1/3P4/8/PP2PPPP/R2QKBNR w KQkq -": {
@@ -69,6 +104,13 @@
       "next_plan": "หลัง Bxd8 ให้เดิน Bb4+ ชิงควีนคืนและได้ม้าฟรี 1 ตัว!",
       "opponent_replies": [
         "Bxd8"
+      ],
+      "possibilities": [
+        {
+          "san": "Bxd8",
+          "player": "GM / Tournament",
+          "counter_tip": "หลัง Bxd8 ให้เดิน Bb4+ ชิงควีนคืนและได้ม้าฟรี 1 ตัว!"
+        }
       ]
     },
     "r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP2PPPP/R2QKBNR w KQkq -": {

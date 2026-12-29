@@ -19,6 +19,13 @@
       "next_plan": "ดัน d4 ท้าทาย e5",
       "opponent_replies": [
         "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "GM / Tournament",
+          "counter_tip": "ดัน d4 ท้าทาย e5"
+        }
       ]
     },
     "rnbqkbnr/pppp1ppp/8/4p3/3PP3/8/PPP2PPP/RNBQKBNR b KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "หลัง exd4 ให้เดิน c3 แจกเบี้ยต่อ!",
       "opponent_replies": [
         "exd4"
+      ],
+      "possibilities": [
+        {
+          "san": "exd4",
+          "player": "GM / Tournament",
+          "counter_tip": "หลัง exd4 ให้เดิน c3 แจกเบี้ยต่อ!"
+        }
       ]
     },
     "rnbqkbnr/pppp1ppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "ถ้าดำกิน dxc3 ให้ส่ง Bc4",
       "opponent_replies": [
         "dxc3"
+      ],
+      "possibilities": [
+        {
+          "san": "dxc3",
+          "player": "GM / Tournament",
+          "counter_tip": "ถ้าดำกิน dxc3 ให้ส่ง Bc4"
+        }
       ]
     },
     "rnbqkbnr/pppp1ppp/8/8/2B1P3/2p5/PP3PPP/RNBQK1NR b KQkq -": {

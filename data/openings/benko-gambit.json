@@ -19,6 +19,13 @@
       "next_plan": "เตรียมดัน c5",
       "opponent_replies": [
         "c4"
+      ],
+      "possibilities": [
+        {
+          "san": "c4",
+          "player": "GM / Tournament",
+          "counter_tip": "เตรียมดัน c5"
+        }
       ]
     },
     "rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "หลังขาวดัน d5 ให้เดิน b5!",
       "opponent_replies": [
         "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "GM / Tournament",
+          "counter_tip": "หลังขาวดัน d5 ให้เดิน b5!"
+        }
       ]
     },
     "rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "หลัง cxb5 ให้เดิน a6 กินเปิดไฟล์",
       "opponent_replies": [
         "cxb5"
+      ],
+      "possibilities": [
+        {
+          "san": "cxb5",
+          "player": "GM / Tournament",
+          "counter_tip": "หลัง cxb5 ให้เดิน a6 กินเปิดไฟล์"
+        }
       ]
     },
     "rnbqkb1r/3ppppp/p4n2/1PpP4/8/8/PP2PPPP/RNBQKBNR w KQkq -": {

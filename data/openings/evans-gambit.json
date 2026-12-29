@@ -19,6 +19,13 @@
       "next_plan": "พัฒนาม้า Nf3",
       "opponent_replies": [
         "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "GM / Tournament",
+          "counter_tip": "พัฒนาม้า Nf3"
+        }
       ]
     },
     "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "ส่ง Bc4",
       "opponent_replies": [
         "Nc6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc6",
+          "player": "GM / Tournament",
+          "counter_tip": "ส่ง Bc4"
+        }
       ]
     },
     "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "รอดู Bc5 แล้วเดิน b4!",
       "opponent_replies": [
         "Bc5"
+      ],
+      "possibilities": [
+        {
+          "san": "Bc5",
+          "player": "GM / Tournament",
+          "counter_tip": "รอดู Bc5 แล้วเดิน b4!"
+        }
       ]
     },
     "r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq -": {
@@ -49,6 +70,13 @@
       "next_plan": "หลัง Bxb4 ให้เดิน c3 ไล่บิชอปอีกรอบ",
       "opponent_replies": [
         "Bxb4"
+      ],
+      "possibilities": [
+        {
+          "san": "Bxb4",
+          "player": "GM / Tournament",
+          "counter_tip": "หลัง Bxb4 ให้เดิน c3 ไล่บิชอปอีกรอบ"
+        }
       ]
     },
     "r1bqk1nr/pppp1ppp/2n5/4p3/1bB1P3/2P2N2/P2P1PPP/RNBQK2R b KQkq -": {

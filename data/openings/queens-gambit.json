@@ -12,7 +12,16 @@
       "must_memorize": true,
       "coach_speech": "เริ่มเกมด้วยการยึดศูนย์กลาง d4! ตานี้คุมช่อง e5 และเปิดทางให้บิชอปดำของเราทันที",
       "next_plan": "รอดูว่าดำจะตอบ d5 หรือไม่ ถ้าดำเดิน d5 เราจะยื่นเบี้ย c4 ไปท้าทาย",
-      "opponent_replies": ["d5"]
+      "opponent_replies": [
+        "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "GM / Tournament",
+          "counter_tip": "รอดูว่าดำจะตอบ d5 หรือไม่ ถ้าดำเดิน d5 เราจะยื่นเบี้ย c4 ไปท้าทาย"
+        }
+      ]
     },
     "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -": {
       "san": "c4",
@@ -20,7 +29,16 @@
       "must_memorize": true,
       "coach_speech": "นี่คือหัวใจของ Queen's Gambit! เราไม่ได้แจกเบี้ยฟรี แต่เอาเบี้ยปีก c4 มาล่อให้เบี้ย d5 ของดำหลุดจากกลางกระดาน",
       "next_plan": "ถ้าดำไม่กิน (เดิน e6) ให้พัฒนาม้า Nc3 กดดันจุด d5 ต่อเนื่อง",
-      "opponent_replies": ["e6"]
+      "opponent_replies": [
+        "e6"
+      ],
+      "possibilities": [
+        {
+          "san": "e6",
+          "player": "GM / Tournament",
+          "counter_tip": "ถ้าดำไม่กิน (เดิน e6) ให้พัฒนาม้า Nc3 กดดันจุด d5 ต่อเนื่อง"
+        }
+      ]
     },
     "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -": {
       "san": "Nc3",
@@ -28,7 +46,16 @@
       "must_memorize": true,
       "coach_speech": "พัฒนาม้า Nc3 ออกมาคุมศูนย์กลางและเพิ่มแรงกดดันใส่เบี้ย d5 ของดำ ตามหลักการพัฒนาหมาก",
       "next_plan": "เตรียมส่งบิชอป Bg5 ออกมา Pin ม้า f6 ของดำ",
-      "opponent_replies": ["Nf6"]
+      "opponent_replies": [
+        "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "GM / Tournament",
+          "counter_tip": "เตรียมส่งบิชอป Bg5 ออกมา Pin ม้า f6 ของดำ"
+        }
+      ]
     },
     "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq -": {
       "san": "Bg5",
@@ -36,7 +63,16 @@
       "must_memorize": true,
       "coach_speech": "ส่งบิชอป Bg5 มา Pin ม้า f6 ทันที! ทำให้ม้าตัวนี้ขยับไม่ได้เพราะข้างหลังมีควีนรออยู่",
       "next_plan": "ระวัง! ถ้าดำเดิน Nbd7 อย่าเผลอกินเบี้ย d5 แล้วกินม้า f6 ง่ายๆ เพราะมีกับดัก Elephant Trap รออยู่",
-      "opponent_replies": ["Nbd7"]
+      "opponent_replies": [
+        "Nbd7"
+      ],
+      "possibilities": [
+        {
+          "san": "Nbd7",
+          "player": "GM / Tournament",
+          "counter_tip": "ระวัง! ถ้าดำเดิน Nbd7 อย่าเผลอกินเบี้ย d5 แล้วกินม้า f6 ง่ายๆ เพราะมีกับดัก Elephant Trap รออยู่"
+        }
+      ]
     },
     "r1bqkb1r/pppn1ppp/4pn2/3P2B1/3P4/2N5/PP2PPPP/R2QKBNR b KQkq -": {
       "san": "cxd5",
@@ -44,7 +80,16 @@
       "must_memorize": false,
       "coach_speech": "แลกเบี้ยกลางกระดาน cxd5 เพื่อเปิดไฟล์ c ให้เรือและเคลียร์ทาง",
       "next_plan": "หลังจากดำกินกลับ exd5 ห้ามโลภกินเบี้ย d5 ด้วยม้า (Nxd5) เด็ดขาด!",
-      "opponent_replies": ["exd5"]
+      "opponent_replies": [
+        "exd5"
+      ],
+      "possibilities": [
+        {
+          "san": "exd5",
+          "player": "GM / Tournament",
+          "counter_tip": "หลังจากดำกินกลับ exd5 ห้ามโลภกินเบี้ย d5 ด้วยม้า (Nxd5) เด็ดขาด!"
+        }
+      ]
     },
     "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq -": {
       "san": "Nxd5",
@@ -52,7 +97,16 @@
       "must_memorize": true,
       "coach_speech": "ระวังกับดัก Elephant Trap! การกิน Nxd5 ดูเหมือนได้เบี้ยฟรีเพราะม้า f6 ถูก Pin อยู่ แต่ดำสามารถสละควีนให้เรากินได้!",
       "next_plan": "ดำจะเดิน Nxd5 แลกม้า แล้วถ้าเรากินควีน Bxd8 ดำจะรุกฆาตชิงควีนคืนด้วย Bb4+",
-      "opponent_replies": ["Nxd5"]
+      "opponent_replies": [
+        "Nxd5"
+      ],
+      "possibilities": [
+        {
+          "san": "Nxd5",
+          "player": "GM / Tournament",
+          "counter_tip": "ดำจะเดิน Nxd5 แลกม้า แล้วถ้าเรากินควีน Bxd8 ดำจะรุกฆาตชิงควีนคืนด้วย Bb4+"
+        }
+      ]
     },
     "r1bqkb1r/pppn1ppp/8/3n4/3P4/8/PP2PPPP/R2QKBNR b KQkq -": {
       "san": "Bxd8",
@@ -60,7 +114,16 @@
       "must_memorize": false,
       "coach_speech": "ติดกับดักเต็มๆ! เรากินควีนดำได้ก็จริง แต่คิงของเรากำลังจะโดน Bb4+ บังคับให้เอาควีนมาบัง",
       "next_plan": "ดำจะเดิน Bb4+ แล้วกินควีนเราคืน ทำให้ขาวเสียหมากฟรี 1 ตัว!",
-      "opponent_replies": ["Bb4+"]
+      "opponent_replies": [
+        "Bb4+"
+      ],
+      "possibilities": [
+        {
+          "san": "Bb4+",
+          "player": "GM / Tournament",
+          "counter_tip": "ดำจะเดิน Bb4+ แล้วกินควีนเราคืน ทำให้ขาวเสียหมากฟรี 1 ตัว!"
+        }
+      ]
     }
   }
 }

@@ -19,6 +19,13 @@
       "next_plan": "หลัง exd5 ให้เอาควีนกินคืน Qxd5",
       "opponent_replies": [
         "exd5"
+      ],
+      "possibilities": [
+        {
+          "san": "exd5",
+          "player": "GM / Tournament",
+          "counter_tip": "หลัง exd5 ให้เอาควีนกินคืน Qxd5"
+        }
       ]
     },
     "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "ถอย Qa5 เพื่อ Pin ม้า c3",
       "opponent_replies": [
         "Nc3"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc3",
+          "player": "GM / Tournament",
+          "counter_tip": "ถอย Qa5 เพื่อ Pin ม้า c3"
+        }
       ]
     },
     "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq -": {

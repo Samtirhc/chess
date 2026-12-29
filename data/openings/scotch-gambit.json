@@ -19,6 +19,13 @@
       "next_plan": "พัฒนาม้า Nf3",
       "opponent_replies": [
         "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "GM / Tournament",
+          "counter_tip": "พัฒนาม้า Nf3"
+        }
       ]
     },
     "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "ดัน d4 เปิดศูนย์กลางทันที",
       "opponent_replies": [
         "Nc6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc6",
+          "player": "GM / Tournament",
+          "counter_tip": "ดัน d4 เปิดศูนย์กลางทันที"
+        }
       ]
     },
     "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "หลังดำกิน exd4 ให้ส่ง Bc4 แทนการกินคืน",
       "opponent_replies": [
         "exd4"
+      ],
+      "possibilities": [
+        {
+          "san": "exd4",
+          "player": "GM / Tournament",
+          "counter_tip": "หลังดำกิน exd4 ให้ส่ง Bc4 แทนการกินคืน"
+        }
       ]
     },
     "r1bqkbnr/pppp1ppp/2n5/8/2BpP3/5N2/PPP2PPP/RNBQK2R b KQkq -": {

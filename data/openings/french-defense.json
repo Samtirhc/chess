@@ -19,6 +19,13 @@
       "next_plan": "ดัน d5 ท้าทาย e4 ทันที",
       "opponent_replies": [
         "d4"
+      ],
+      "possibilities": [
+        {
+          "san": "d4",
+          "player": "GM / Tournament",
+          "counter_tip": "ดัน d5 ท้าทาย e4 ทันที"
+        }
       ]
     },
     "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที",
       "opponent_replies": [
         "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "GM / Tournament",
+          "counter_tip": "ถ้าขาวดัน e5 ให้สวนด้วย c5 ทันที"
+        }
       ]
     },
     "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq -": {

@@ -19,6 +19,13 @@
       "next_plan": "ส่ง Nc6",
       "opponent_replies": [
         "Nf3"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf3",
+          "player": "GM / Tournament",
+          "counter_tip": "ส่ง Nc6"
+        }
       ]
     },
     "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "เมื่อขาวส่ง Bb5 ให้เดิน Nf6",
       "opponent_replies": [
         "Bb5"
+      ],
+      "possibilities": [
+        {
+          "san": "Bb5",
+          "player": "GM / Tournament",
+          "counter_tip": "เมื่อขาวส่ง Bb5 ให้เดิน Nf6"
+        }
       ]
     },
     "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "เมื่อขาว O-O ให้ส่ง Ng4!",
       "opponent_replies": [
         "O-O"
+      ],
+      "possibilities": [
+        {
+          "san": "O-O",
+          "player": "GM / Tournament",
+          "counter_tip": "เมื่อขาว O-O ให้ส่ง Ng4!"
+        }
       ]
     },
     "r1bqkb1r/pppp1ppp/2n5/1B2p3/4P1n1/5N2/PPPP1PPP/RNBQ1RK1 w kq -": {
@@ -49,6 +70,13 @@
       "next_plan": "ถ้าขาวไล่ด้วย h3 ให้เดิน h5 ทิ้งม้าให้กินฟรีๆ!",
       "opponent_replies": [
         "h3"
+      ],
+      "possibilities": [
+        {
+          "san": "h3",
+          "player": "GM / Tournament",
+          "counter_tip": "ถ้าขาวไล่ด้วย h3 ให้เดิน h5 ทิ้งม้าให้กินฟรีๆ!"
+        }
       ]
     },
     "r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 w kq -": {

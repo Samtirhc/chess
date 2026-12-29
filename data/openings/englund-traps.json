@@ -19,6 +19,13 @@
       "next_plan": "หลัง dxe5 ให้ส่ง Nc6 โจมตีเบี้ยคืน",
       "opponent_replies": [
         "dxe5"
+      ],
+      "possibilities": [
+        {
+          "san": "dxe5",
+          "player": "GM / Tournament",
+          "counter_tip": "หลัง dxe5 ให้ส่ง Nc6 โจมตีเบี้ยคืน"
+        }
       ]
     },
     "r1bqkbnr/pppp1ppp/2n5/4P3/8/8/PPP1PPPP/RNBQKBNR w KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "หลัง Nf3 ให้ส่ง Qe7 โจมตีซ้ำ",
       "opponent_replies": [
         "Nf3"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf3",
+          "player": "GM / Tournament",
+          "counter_tip": "หลัง Nf3 ให้ส่ง Qe7 โจมตีซ้ำ"
+        }
       ]
     },
     "r1b1kbnr/ppppqppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "หลัง Bf4 ให้เดิน Qb4+ ลักไก่กิน b2 และ b4 พร้อมกัน!",
       "opponent_replies": [
         "Bf4"
+      ],
+      "possibilities": [
+        {
+          "san": "Bf4",
+          "player": "GM / Tournament",
+          "counter_tip": "หลัง Bf4 ให้เดิน Qb4+ ลักไก่กิน b2 และ b4 พร้อมกัน!"
+        }
       ]
     },
     "r1b1kbnr/pppp1ppp/2n5/4P3/1q3B2/5N2/PPP1PPPP/RN1QKB1R w KQkq -": {

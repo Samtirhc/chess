@@ -62,8 +62,8 @@ const App = (() => {
     return { x, y };
   }
 
-  function drawArrow(fromSq, toSq, isDashed = false) {
-    clearArrows();
+  function drawArrow(fromSq, toSq, isDashed = false, clearExisting = true) {
+    if (clearExisting) clearArrows();
     const svg = document.getElementById("board-arrows");
     if (!svg || !fromSq || !toSq) return;
 
@@ -204,23 +204,32 @@ const App = (() => {
       Coach.renderCoach(node.coach_speech, node.next_plan, badge, "Local Theory • 0 Tokens", mood);
 
       if (node.opponent_replies && node.opponent_replies.length > 0) {
-        const trapMode = document.getElementById("toggle-trap-mode").checked;
-        const reply = trapMode
-          ? node.opponent_replies[Math.floor(Math.random() * node.opponent_replies.length)]
-          : node.opponent_replies[0];
+        const oppMode = document.getElementById("select-opponent")?.value || "theory";
+        if (oppMode.startsWith("sf-")) {
+          playStockfishReply(oppMode);
+        } else {
+          const trapMode = document.getElementById("toggle-trap-mode").checked;
+          const reply = trapMode
+            ? node.opponent_replies[Math.floor(Math.random() * node.opponent_replies.length)]
+            : node.opponent_replies[0];
 
-        setTimeout(() => {
-          game.move(reply);
-          board.position(game.fen());
-          updateMoveHistory();
-          Engine.evaluate(game.fen());
-        }, 400);
+          setTimeout(() => {
+            game.move(reply);
+            board.position(game.fen());
+            updateMoveHistory();
+            Engine.evaluate(game.fen());
+          }, 400);
+        }
       } else if (currentOpening.takeaways && currentOpening.takeaways.length > 0) {
         const summary = "สรุป 3 ข้อสำคัญ: " + currentOpening.takeaways.join(" | ");
         Coach.renderCoach(node.coach_speech, summary, "จบสายทฤษฎี!", "Local Theory • 0 Tokens", "★");
       }
     } else {
       updateAccuracy();
+      const oppMode = document.getElementById("select-opponent")?.value || "theory";
+      if (oppMode.startsWith("sf-")) {
+        playStockfishReply(oppMode);
+      }
       // Off-book: check if blunder (>= 0.8 pawns drop)
       const currentEval = Engine.getEval();
       const drop = game.turn() === "b" ? prevEval - currentEval : currentEval - prevEval;
@@ -238,6 +247,22 @@ const App = (() => {
     }
 
     prevEval = Engine.getEval();
+  }
+
+  function playStockfishReply(oppMode) {
+    const depthMap = { "sf-easy": 3, "sf-medium": 8, "sf-hard": 14 };
+    const depth = depthMap[oppMode] || 8;
+    Engine.evaluate(game.fen(), depth);
+    setTimeout(() => {
+      if (game.game_over()) return;
+      const bm = Engine.getBestMove();
+      if (bm && bm.length >= 4) {
+        game.move({ from: bm.slice(0, 2), to: bm.slice(2, 4), promotion: "q" });
+        board.position(game.fen());
+        updateMoveHistory();
+        Engine.evaluate(game.fen(), 12);
+      }
+    }, 650);
   }
 
   function updateEvalBar(evalScore) {
@@ -347,6 +372,54 @@ const App = (() => {
         "Stockfish • 0 Tokens",
         "★"
       );
+    });
+
+    document.getElementById("btn-possibilities").addEventListener("click", () => {
+      clearArrows();
+      const normFen = normalizeFen(game.fen());
+      const node = currentOpening?.nodes?.[normFen];
+      const possList = node?.possibilities || (node?.opponent_replies || []).map((san) => ({
+        san,
+        player: "Tournament Mainline",
+        counter_tip: node.next_plan || "พัฒนาหมากตามแผนหลักและคุมศูนย์กลาง"
+      }));
+
+      if (!possList || possList.length === 0) {
+        Coach.renderCoach("ยังไม่มีข้อมูลตาเดินทัวร์นาเมนต์ในตำแหน่งนี้ กด ★ Best Move เพื่อดูตาเดินจาก Stockfish ได้เลย", "", "No Data", "Local Theory • 0 Tokens", "AI");
+        return;
+      }
+
+      const legalMoves = game.moves({ verbose: true });
+      const tips = [];
+      possList.forEach((p) => {
+        const match = legalMoves.find((m) => m.san === p.san);
+        if (match) {
+          drawArrow(match.from, match.to, true, false);
+          tips.push(`• ${p.san} (${p.player}): ${p.counter_tip}`);
+        }
+      });
+
+      if (tips.length > 0) {
+        Coach.renderCoach(
+          "ความเป็นไปได้จากทัวร์นาเมนต์ระดับโลก (ลูกศรสีเทา):",
+          tips.join(" | "),
+          "Possibilities",
+          "Tournament DB • 0 Tokens",
+          "⚡"
+        );
+      }
+    });
+
+    document.getElementById("btn-ask-coach").addEventListener("click", () => {
+      const input = document.getElementById("chat-input");
+      const q = input.value;
+      if (!q.trim()) return;
+      input.value = "";
+      Coach.askCoach(game.fen(), Engine.getEval().toFixed(1), Engine.getBestMove(), q);
+    });
+
+    document.getElementById("chat-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") document.getElementById("btn-ask-coach").click();
     });
 
     document.getElementById("btn-explain-ai").addEventListener("click", () => {

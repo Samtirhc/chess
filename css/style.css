@@ -322,6 +322,14 @@ body {
   color: var(--text-secondary);
 }
 
+.coach-chat-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
 /* Move History */
 .move-history {
   max-height: 160px;

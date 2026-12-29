@@ -19,6 +19,13 @@
       "next_plan": "พัฒนาม้า Nf3 โจมตี e5",
       "opponent_replies": [
         "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "GM / Tournament",
+          "counter_tip": "พัฒนาม้า Nf3 โจมตี e5"
+        }
       ]
     },
     "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "ส่งบิชอป Bb5 กดดันม้า c6",
       "opponent_replies": [
         "Nc6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc6",
+          "player": "GM / Tournament",
+          "counter_tip": "ส่งบิชอป Bb5 กดดันม้า c6"
+        }
       ]
     },
     "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "ถ้าดำไล่ด้วย a6 ให้ถอย Ba4 เพื่อรักษาแรงกดดัน",
       "opponent_replies": [
         "a6"
+      ],
+      "possibilities": [
+        {
+          "san": "a6",
+          "player": "GM / Tournament",
+          "counter_tip": "ถ้าดำไล่ด้วย a6 ให้ถอย Ba4 เพื่อรักษาแรงกดดัน"
+        }
       ]
     },
     "r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": {

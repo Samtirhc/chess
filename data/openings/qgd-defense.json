@@ -19,6 +19,13 @@
       "next_plan": "หลังขาวเดิน c4 ให้ยันด้วย e6",
       "opponent_replies": [
         "c4"
+      ],
+      "possibilities": [
+        {
+          "san": "c4",
+          "player": "GM / Tournament",
+          "counter_tip": "หลังขาวเดิน c4 ให้ยันด้วย e6"
+        }
       ]
     },
     "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "พัฒนา Nf6, Be7 และเข้าป้อมสั้น",
       "opponent_replies": [
         "Nc3"
+      ],
+      "possibilities": [
+        {
+          "san": "Nc3",
+          "player": "GM / Tournament",
+          "counter_tip": "พัฒนา Nf6, Be7 และเข้าป้อมสั้น"
+        }
       ]
     },
     "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq -": {

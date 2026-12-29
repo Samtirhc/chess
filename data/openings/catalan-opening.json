@@ -19,6 +19,13 @@
       "next_plan": "เตรียมเดิน c4 และ g3",
       "opponent_replies": [
         "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "GM / Tournament",
+          "counter_tip": "เตรียมเดิน c4 และ g3"
+        }
       ]
     },
     "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "เตรียม Fianchetto บิชอปที่ g2",
       "opponent_replies": [
         "e6"
+      ],
+      "possibilities": [
+        {
+          "san": "e6",
+          "player": "GM / Tournament",
+          "counter_tip": "เตรียม Fianchetto บิชอปที่ g2"
+        }
       ]
     },
     "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "ส่ง Bg2 แล้วเข้าป้อมสั้น",
       "opponent_replies": [
         "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "GM / Tournament",
+          "counter_tip": "ส่ง Bg2 แล้วเข้าป้อมสั้น"
+        }
       ]
     },
     "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq -": {

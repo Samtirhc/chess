@@ -50,6 +50,7 @@
         <button id="btn-flip" class="btn btn-secondary">⇅ Flip</button>
         <button id="btn-theory-arrow" class="btn btn-secondary">↗ Theory</button>
         <button id="btn-best-arrow" class="btn btn-secondary">★ Best Move</button>
+        <button id="btn-possibilities" class="btn btn-secondary">⚡ Possibilities</button>
         <button id="btn-explain-ai" class="btn btn-primary">✦ Explain (AI)</button>
       </div>
     </section>
@@ -72,6 +73,14 @@
           <select id="select-category" class="input-mono" aria-label="Category"></select>
           <select id="select-opening" class="input-mono" aria-label="Opening"></select>
         </div>
+        <div style="margin-bottom: 8px;">
+          <select id="select-opponent" class="input-mono" aria-label="Opponent Mode">
+            <option value="theory">คู่ต่อสู้: ตามตำรา (Theory Bot)</option>
+            <option value="sf-easy">คู่ต่อสู้: Stockfish (Easy)</option>
+            <option value="sf-medium">คู่ต่อสู้: Stockfish (Medium)</option>
+            <option value="sf-hard">คู่ต่อสู้: Stockfish (Hard)</option>
+          </select>
+        </div>
         <p id="opening-overview" class="overview-text"></p>
       </div>
 
@@ -89,6 +98,10 @@
           เลือกบทเรียนด้านบนแล้วเริ่มเดินหมากได้เลย! ระบบจะตรวจตำราให้อัตโนมัติแบบไม่เสีย Token
         </div>
         <div id="coach-plan" class="coach-plan hidden"></div>
+        <div class="coach-chat-form">
+          <input type="text" id="chat-input" class="input-mono" placeholder="พิมพ์ถามโค้ช (เช่น ทำไมเดินตานี้?)" />
+          <button id="btn-ask-coach" class="btn btn-primary" style="flex: 0 0 auto;">ถาม</button>
+        </div>
       </div>
 
       <!-- Move History -->

@@ -19,6 +19,13 @@
       "next_plan": "เตรียมส่งบิชอป Bf4 ออกมาก่อนปิดประตูด้วย e3",
       "opponent_replies": [
         "d5"
+      ],
+      "possibilities": [
+        {
+          "san": "d5",
+          "player": "GM / Tournament",
+          "counter_tip": "เตรียมส่งบิชอป Bf4 ออกมาก่อนปิดประตูด้วย e3"
+        }
       ]
     },
     "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "สร้างสามเหลี่ยมเบี้ย e3 และ c3",
       "opponent_replies": [
         "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "GM / Tournament",
+          "counter_tip": "สร้างสามเหลี่ยมเบี้ย e3 และ c3"
+        }
       ]
     },
     "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "พัฒนาม้า Nf3 และ c3 เพื่อคุมกลางกระดาน",
       "opponent_replies": [
         "e6"
+      ],
+      "possibilities": [
+        {
+          "san": "e6",
+          "player": "GM / Tournament",
+          "counter_tip": "พัฒนาม้า Nf3 และ c3 เพื่อคุมกลางกระดาน"
+        }
       ]
     },
     "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq -": {

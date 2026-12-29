@@ -19,6 +19,13 @@
       "next_plan": "พัฒนาม้า Nf3",
       "opponent_replies": [
         "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "GM / Tournament",
+          "counter_tip": "พัฒนาม้า Nf3"
+        }
       ]
     },
     "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "ส่ง Bc4",
       "opponent_replies": [
         "d6"
+      ],
+      "possibilities": [
+        {
+          "san": "d6",
+          "player": "GM / Tournament",
+          "counter_tip": "ส่ง Bc4"
+        }
       ]
     },
     "rnbqkbnr/ppp2ppp/3p4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "พัฒนาม้า Nc3",
       "opponent_replies": [
         "Bg4"
+      ],
+      "possibilities": [
+        {
+          "san": "Bg4",
+          "player": "GM / Tournament",
+          "counter_tip": "พัฒนาม้า Nc3"
+        }
       ]
     },
     "rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R b KQkq -": {
@@ -49,6 +70,13 @@
       "next_plan": "ถ้าดำเดิน g6 หรือ h6 ให้สละควีน Nxe5!",
       "opponent_replies": [
         "g6"
+      ],
+      "possibilities": [
+        {
+          "san": "g6",
+          "player": "GM / Tournament",
+          "counter_tip": "ถ้าดำเดิน g6 หรือ h6 ให้สละควีน Nxe5!"
+        }
       ]
     },
     "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b KQkq -": {

@@ -19,6 +19,13 @@
       "next_plan": "เตรียมเปิดศูนย์กลาง d4 เมื่อดำเดิน c5",
       "opponent_replies": [
         "c5"
+      ],
+      "possibilities": [
+        {
+          "san": "c5",
+          "player": "GM / Tournament",
+          "counter_tip": "เตรียมเปิดศูนย์กลาง d4 เมื่อดำเดิน c5"
+        }
       ]
     },
     "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "ดัน d4 ทันทีเพื่อเปิดเกม Open Sicilian",
       "opponent_replies": [
         "d6"
+      ],
+      "possibilities": [
+        {
+          "san": "d6",
+          "player": "GM / Tournament",
+          "counter_tip": "ดัน d4 ทันทีเพื่อเปิดเกม Open Sicilian"
+        }
       ]
     },
     "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq -": {
@@ -39,6 +53,13 @@
       "next_plan": "กินกลับด้วย Nxd4 แล้วพัฒนาหมาก",
       "opponent_replies": [
         "cxd4"
+      ],
+      "possibilities": [
+        {
+          "san": "cxd4",
+          "player": "GM / Tournament",
+          "counter_tip": "กินกลับด้วย Nxd4 แล้วพัฒนาหมาก"
+        }
       ]
     },
     "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq -": {
@@ -49,6 +70,13 @@
       "next_plan": "ส่ง Nc3 และ Be3/Bg5 ตามสาย Najdorf",
       "opponent_replies": [
         "Nf6"
+      ],
+      "possibilities": [
+        {
+          "san": "Nf6",
+          "player": "GM / Tournament",
+          "counter_tip": "ส่ง Nc3 และ Be3/Bg5 ตามสาย Najdorf"
+        }
       ]
     },
     "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq -": {

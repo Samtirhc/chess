@@ -19,6 +19,13 @@
       "next_plan": "ยื่นเบี้ย f4 ท้าทายทันที",
       "opponent_replies": [
         "e5"
+      ],
+      "possibilities": [
+        {
+          "san": "e5",
+          "player": "GM / Tournament",
+          "counter_tip": "ยื่นเบี้ย f4 ท้าทายทันที"
+        }
       ]
     },
     "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq -": {
@@ -29,6 +36,13 @@
       "next_plan": "ถ้าดำกิน exf4 ให้เดิน Nf3 กัน Qh4+",
       "opponent_replies": [
         "exf4"
+      ],
+      "possibilities": [
+        {
+          "san": "exf4",
+          "player": "GM / Tournament",
+          "counter_tip": "ถ้าดำกิน exf4 ให้เดิน Nf3 กัน Qh4+"
+        }
       ]
     },
     "rnbqkbnr/pppp1ppp/8/8/4Pp2/5N2/PPPP2PP/RNBQKB1R b KQkq -": {

@@ -70,7 +70,7 @@ const Coach = (() => {
     renderCoach("กำลังวิเคราะห์ตาเดินด้วย Gemini AI...", "", "Thinking...", "Gemini API", "...");
 
     const bestMoveInfo = bestMove ? ` | Stockfish Best Move: ${bestMove}` : "";
-    const prompt = `คุณคือโค้ชหมากรุกสากลสไตล์ GothamChess (พลังงานสูง เข้าใจง่าย ใช้คำเปรียบเทียบเห็นภาพ)
+    const prompt = `คุณคือ Levy Rozman (GothamChess) บน YouTube! พูดจาพลังงานสูง สนุก ดุดัน มีอารมณ์ขัน (เช่น "Danger levels!", "Develop with tempo!", "นี่มันกับดักชัดๆ!")
 อธิบายตาเดินล่าสุด "${lastMoveSan}" ในตำแหน่ง FEN: ${fen} (Stockfish Eval: ${evalScore}${bestMoveInfo})
 ตอบเป็นภาษาไทยสั้นๆ กระชับ 2-3 ประโยค ใช้ศัพท์หมากรุกภาษาอังกฤษมาตรฐาน (เช่น Pin, Tempo, Outpost, Center) บอกเหตุผลว่าตาเดินนี้ดีหรือพลาดตรงไหน และควรวางแผนอย่างไรต่อ`;
 
@@ -105,5 +105,50 @@ const Coach = (() => {
     }
   }
 
-  return { getApiKey, getModel, saveSettings, clearCache, renderCoach, explainWithGemini };
+  async function askCoach(fen, evalScore, bestMove, question) {
+    const q = question.trim();
+    if (!q) return;
+
+    const apiKey = getApiKey();
+    if (!apiKey) {
+      renderCoach("ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ Settings มุมขวาบนเพื่อวาง API Key ก่อนครับ", "", "API Key Needed", "Gemini API", "!");
+      return;
+    }
+
+    const cacheKey = `${CACHE_PREFIX}q_${fen}_${q}`;
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) {
+      renderCoach(cached, "", "AI Cached", "Gemini Cache • 0 Tokens", "☺");
+      return;
+    }
+
+    renderCoach("โค้ชกำลังคิดคำตอบ...", "", "Thinking...", "Gemini API", "...");
+
+    const bmInfo = bestMove ? ` | Best: ${bestMove}` : "";
+    const prompt = `คุณคือ Levy Rozman (GothamChess) บน YouTube ตอบคำถามสั้นๆ 2-3 ประโยคเป็นภาษาไทยสไตล์สนุกและเข้าใจง่าย
+ตำแหน่ง FEN: ${fen} (Eval: ${evalScore}${bmInfo})
+คำถามผู้เล่น: "${q}"`;
+
+    try {
+      const model = getModel();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่สามารถดึงคำตอบได้";
+      localStorage.setItem(cacheKey, text);
+      renderCoach(text, "", "Coach Q&A", `Gemini (${model})`, "☺");
+    } catch (err) {
+      renderCoach(`เกิดข้อผิดพลาด: ${err.message}`, "", "Error", "Gemini API", "!");
+    }
+  }
+
+  return { getApiKey, getModel, saveSettings, clearCache, renderCoach, explainWithGemini, askCoach };
 })();
