@@ -354,6 +354,31 @@ body {
   color: var(--text-secondary);
 }
 
+.engine-log {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+  max-height: 110px;
+  overflow-y: auto;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.log-entry {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.log-tag {
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 48px;
+}
+
 /* Modal */
 .modal {
   position: fixed;
