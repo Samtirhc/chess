@@ -127,6 +127,18 @@ body {
 .chessboard-box {
   flex: 1;
   max-width: 520px;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.square-selected {
+  box-shadow: inset 0 0 0 3px var(--accent-white) !important;
+}
+
+.chessboard-box {
+  flex: 1;
+  max-width: 520px;
 }
 
 /* Override chessboard.js colors to X.com monochrome */
