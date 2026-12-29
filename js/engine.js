@@ -15,6 +15,16 @@ const Engine = (() => {
     if (statusEl) statusEl.textContent = msg;
   }
 
+  function addLog(tag, message) {
+    const logEl = document.getElementById("engine-log");
+    if (!logEl) return;
+    const row = document.createElement("div");
+    row.className = "log-entry";
+    row.innerHTML = `<span class="log-tag">[${tag}]</span><span>${message}</span>`;
+    logEl.appendChild(row);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
   function init(onEval) {
     onEvalCallback = onEval;
     const statusEl = document.getElementById("engine-status");
@@ -31,7 +41,9 @@ const Engine = (() => {
           isReady = true;
           logStatus("SF: Ready");
           worker.postMessage("setoption name MultiPV value 4");
+          worker.postMessage("setoption name Skill Level value 20");
           worker.postMessage("isready");
+          addLog("SYSTEM", "Stockfish พร้อมใช้งานแล้ว");
         } else if (line.startsWith("info") && line.includes("score ")) {
           parseInfo(line);
         } else if (line.startsWith("bestmove")) {
@@ -122,5 +134,5 @@ const Engine = (() => {
     return bestMove;
   }
 
-  return { init, evaluate, getEval, getBestMove };
+  return { init, evaluate, getEval, getBestMove, addLog };
 })();

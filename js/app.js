@@ -265,9 +265,10 @@ const App = (() => {
   }
 
   function playStockfishReply(oppMode) {
-    const depthMap = { "sf-blunder": 2, "sf-easy": 5, "sf-medium": 8, "sf-hard": 12 };
-    const depth = depthMap[oppMode] || 8;
+    const depthMap = { "sf-blunder": 2, "sf-easy": 5, "sf-medium": 9, "sf-hard": 14 };
+    const depth = depthMap[oppMode] || 9;
     const expectedTurn = game.turn();
+    const startMs = performance.now();
 
     Engine.evaluate(game.fen(), depth, (bm, pvMoves) => {
       if (game.game_over() || game.turn() !== expectedTurn) return;
@@ -275,16 +276,12 @@ const App = (() => {
       let chosen = bm;
       const legal = game.moves({ verbose: true });
       if (oppMode === "sf-blunder") {
-        // 0%: pick worst PV or random legal move
         chosen = pvMoves?.[4] || pvMoves?.[3] || (legal.length ? legal[Math.floor(Math.random() * legal.length)].from + legal[0].to : bm);
       } else if (oppMode === "sf-easy") {
-        // 33%: 33% best, 67% weaker PV
         chosen = Math.random() < 0.33 ? (pvMoves?.[1] || bm) : (pvMoves?.[3] || pvMoves?.[2] || bm);
       } else if (oppMode === "sf-medium") {
-        // 66%: 66% best, 34% 2nd best
         chosen = Math.random() < 0.66 ? (pvMoves?.[1] || bm) : (pvMoves?.[2] || bm);
       } else {
-        // 100%: Best move
         chosen = pvMoves?.[1] || bm;
       }
 
@@ -293,6 +290,9 @@ const App = (() => {
         if (!res && legal.length > 0) {
           game.move(legal[0].san);
         }
+        const elapsed = Math.round(performance.now() - startMs);
+        const lastSan = game.history().slice(-1)[0] || chosen;
+        Engine.addLog("BOT", `เดิน ${lastSan} | D${depth} (${elapsed}ms)`);
         board.position(game.fen());
         updateMoveHistory();
         Engine.evaluate(game.fen(), 10);
@@ -301,13 +301,13 @@ const App = (() => {
   }
 
   function updateEvalBar(evalScore) {
-    const clamped = Math.max(-5, Math.min(5, evalScore));
-    const whitePct = 50 + clamped * 10;
+    // Smooth sigmoid-like curve for natural chess.com-style eval bar
+    const whitePct = 50 + 50 * (2 / (1 + Math.exp(-0.45 * evalScore)) - 1);
     const blackPct = 100 - whitePct;
 
-    document.getElementById("eval-bar-black").style.height = `${blackPct}%`;
+    document.getElementById("eval-bar-black").style.height = `${blackPct.toFixed(1)}%`;
     document.getElementById("eval-score").textContent =
-      evalScore > 0 ? `+${evalScore.toFixed(1)}` : evalScore.toFixed(1);
+      Math.abs(evalScore) >= 90 ? "M" : (evalScore > 0 ? `+${evalScore.toFixed(1)}` : evalScore.toFixed(1));
   }
 
   function updateMoveHistory() {
