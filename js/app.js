@@ -118,6 +118,19 @@ const App = (() => {
       }
     } else {
       board.position(game.fen());
+      
+      const oppMode = document.getElementById("select-opponent")?.value || "theory";
+
+    // ถ้าอยู่ในโหมด Manual และคุณเพิ่งเดินหมากฝั่งศัตรู: แสดงวิธีแก้ทางจากตำแหน่งก่อนหน้า
+    if (oppMode === "manual" && move.color !== currentOpening?.player_color) {
+      const prevGame = new Chess(game.fen());
+      prevGame.undo();
+      const prevNode = currentOpening?.nodes?.[normalizeFen(prevGame.fen())];
+      const matchPoss = prevNode?.possibilities?.find((p) => p.san === move.san);
+      const tip = matchPoss?.counter_tip || prevNode?.next_plan || "เดินตามหลักการพัฒนาหมากและคุมศูนย์กลาง";
+      Coach.renderCoach(`ศัตรูเดิน ${move.san} — วิธีแก้ทาง: ${tip}`, "", "Counter Tip", "Tournament DB • 0 Tokens", "⚡");
+      prevEval = Engine.getEval();
+      return;
     }
   }
 
