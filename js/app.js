@@ -5,6 +5,7 @@ const App = (() => {
   let curriculum = null;
   let currentOpening = null;
   let prevEval = 0.0;
+  let selectedSquare = null; // [เพิ่มใหม่] เก็บค่าช่องที่ถูกคลิกเลือก
 
   // Strip halfmove & fullmove clocks for transposition-safe FEN matching
   function normalizeFen(fen) {
@@ -13,6 +14,7 @@ const App = (() => {
 
   async function init() {
     initBoard();
+    initClickToMove(); // [เพิ่มใหม่] เปิดใช้งานระบบคลิกเพื่อเดิน
     Engine.init(updateEvalBar);
     await loadCurriculum();
     bindEvents();
@@ -24,6 +26,7 @@ const App = (() => {
       position: "start",
       pieceTheme: "https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png",
       onDragStart: (source, piece) => {
+        clearHighlights(); // [เพิ่มใหม่] ล้างไฮไลต์หากผู้เล่นเปลี่ยนใจใช้วิธีลากแทน
         if (game.game_over()) return false;
         const turn = game.turn();
         if ((turn === "w" && piece.search(/^b/) !== -1) || (turn === "b" && piece.search(/^w/) !== -1)) {
@@ -35,6 +38,85 @@ const App = (() => {
     });
     $(window).resize(() => board.resize());
   }
+
+  // ==========================================
+  // [เพิ่มใหม่] ระบบ Click-to-Move & ไฮไลต์ช่อง
+  // ==========================================
+  function initClickToMove() {
+    const style = document.createElement("style");
+    style.innerHTML = `
+      .highlight-selected {
+        box-shadow: inset 0 0 3px 3px rgba(255, 255, 0, 0.85) !important;
+        background-color: rgba(255, 255, 51, 0.4) !important;
+      }
+      .highlight-legal {
+        background-image: radial-gradient(circle, rgba(0, 0, 0, 0.25) 22%, transparent 24%) !important;
+      }
+      .highlight-capture {
+        box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.25) !important;
+      }
+    `;
+    document.head.appendChild(style);
+
+    $("#board").on("click", ".square-55d63", function () {
+      if (game.game_over()) return;
+
+      const clickedSquare = $(this).attr("data-square");
+      const pieceOnSquare = game.get(clickedSquare);
+      const turn = game.turn();
+
+      // 1. หากยังไม่ได้เลือกตัวหมาก -> เลือกตัวหมากฝ่ายตัวเอง
+      if (!selectedSquare) {
+        if (pieceOnSquare && pieceOnSquare.color === turn) {
+          selectSquare(clickedSquare);
+        }
+        return;
+      }
+
+      // 2. หากคลิกซ้ำช่องเดิม -> ยกเลิกการเลือก
+      if (selectedSquare === clickedSquare) {
+        clearHighlights();
+        return;
+      }
+
+      // 3. หากคลิกตัวหมากฝ่ายตัวเองตัวอื่น -> เปลี่ยนไปเลือกตัวนั้นแทน
+      if (pieceOnSquare && pieceOnSquare.color === turn) {
+        selectSquare(clickedSquare);
+        return;
+      }
+
+      // 4. พยายามเดินหมากไปยังช่องเป้าหมาย (เรียกใช้ฟังก์ชันเดิม)
+      const moveResult = handlePlayerMove(selectedSquare, clickedSquare);
+      clearHighlights();
+
+      if (moveResult !== "snapback") {
+        board.position(game.fen()); // อัปเดตกระดานให้ตรงกับสถานะเกม
+      }
+    });
+  }
+
+  function selectSquare(square) {
+    clearHighlights();
+    selectedSquare = square;
+    $(`#board .square-${square}`).addClass("highlight-selected");
+
+    // ไฮไลต์ช่องที่ตัวหมากนี้สามารถเดินไปได้
+    const moves = game.moves({ square: square, verbose: true });
+    moves.forEach((m) => {
+      const targetEl = $(`#board .square-${m.to}`);
+      if (m.captured) {
+        targetEl.addClass("highlight-capture");
+      } else {
+        targetEl.addClass("highlight-legal");
+      }
+    });
+  }
+
+  function clearHighlights() {
+    selectedSquare = null;
+    $("#board .square-55d63").removeClass("highlight-selected highlight-legal highlight-capture");
+  }
+  // ==========================================
 
   async function loadCurriculum() {
     const res = await fetch("data/curriculum.json");
@@ -160,6 +242,7 @@ const App = (() => {
   }
 
   function resetGame() {
+    clearHighlights(); // [เพิ่มใหม่] ล้างไฮไลต์เมื่อเริ่มเกมใหม่
     game.reset();
     const orientation = currentOpening?.player_color === "b" ? "black" : "white";
     board.orientation(orientation);
@@ -192,6 +275,7 @@ const App = (() => {
     });
 
     document.getElementById("btn-undo").addEventListener("click", () => {
+      clearHighlights(); // [เพิ่มใหม่] ล้างไฮไลต์เมื่อกด Undo
       game.undo();
       game.undo();
       board.position(game.fen());
@@ -199,7 +283,10 @@ const App = (() => {
       Engine.evaluate(game.fen());
     });
 
-    document.getElementById("btn-flip").addEventListener("click", () => board.flip());
+    document.getElementById("btn-flip").addEventListener("click", () => {
+      clearHighlights(); // [เพิ่มใหม่] ล้างไฮไลต์เมื่อพลิกกระดาน
+      board.flip();
+    });
 
     document.getElementById("btn-explain-ai").addEventListener("click", () => {
       const history = game.history();
@@ -226,7 +313,7 @@ const App = (() => {
 
     document.getElementById("btn-clear-cache").addEventListener("click", () => {
       Coach.clearCache();
-      alert("ล้าง Cache คำอธิบาย AI เรียบร้อยแล้ว");
+      alert("ล้าง Cache เรียบร้อยแล้ว");
     });
   }
 
