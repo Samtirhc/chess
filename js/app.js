@@ -9,6 +9,8 @@ const App = (() => {
   let totalPlayerMoves = 0;
   let inBookMoves = 0;
   let pendingPromotion = null;
+  let lastTelemetry = null;
+  let queenMovesEarly = 0;
 
   // Strip en-passant, halfmove & fullmove clocks for cross-library (chess.js / python-chess) FEN matching
   function normalizeFen(fen) {
@@ -92,6 +94,96 @@ const App = (() => {
     const pct = totalPlayerMoves === 0 ? 100 : Math.round((inBookMoves / totalPlayerMoves) * 100);
     const badge = document.getElementById("accuracy-badge");
     if (badge) badge.textContent = `Accuracy: ${pct}%`;
+  }
+
+  function computeBoardTelemetry(moveObj, evalBeforeVal, evalNowVal) {
+    const pColor = currentOpening?.player_color === "b" ? "Black" : "White";
+    const sign = pColor === "White" ? 1 : -1;
+    const evalSwing = (evalNowVal - evalBeforeVal) * sign;
+
+    const captures = game.moves({ verbose: true })
+      .filter((m) => m.captured)
+      .slice(0, 6)
+      .map((m) => `${m.piece.toUpperCase()}x${m.to}`);
+
+    // Lightweight hanging & pinned piece scan
+    const boardArr = game.board();
+    const hanging = [];
+    const pinned = [];
+    const files = "abcdefgh";
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const sq = boardArr[r][c];
+        if (!sq || sq.type === "k") continue;
+        const sqName = files[c] + (8 - r);
+        const oppMoves = new Chess(game.fen());
+        // Check if square is attacked by enemy
+        if (sq.color !== game.turn()) {
+          const canCapture = game.moves({ verbose: true }).some((m) => m.to === sqName && m.captured);
+          if (canCapture) hanging.push(`${sq.color === "w" ? "W" : "B"}-${sq.type.toUpperCase()}@${sqName}`);
+        }
+      }
+    }
+
+    // Detect pinned pieces by checking if removing them exposes King to check
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const sq = boardArr[r][c];
+        if (!sq || sq.type === "k") continue;
+        const sqName = files[c] + (8 - r);
+        const test = new Chess(game.fen());
+        test.remove(sqName);
+        if (test.in_check() && sq.color === test.turn()) {
+          pinned.push(`${sq.color === "w" ? "W" : "B"}-${sq.type.toUpperCase()}@${sqName}`);
+        }
+      }
+    }
+
+    return {
+      playerColor: pColor,
+      evalBefore: evalBeforeVal.toFixed(1),
+      evalNow: evalNowVal.toFixed(1),
+      evalSwing: parseFloat(evalSwing.toFixed(2)),
+      lastMoveSAN: moveObj?.san || "Start",
+      moveNumber: Math.ceil(game.history().length / 2),
+      fen: game.fen(),
+      pgn: game.pgn(),
+      tacticalState: {
+        inCheck: game.in_check(),
+        isCheckmate: game.in_checkmate(),
+        isStalemate: game.in_stalemate(),
+        isRepetition: game.in_threefold_repetition(),
+        availableCaptures: captures,
+        hangingPieces: hanging.slice(0, 4),
+        pinnedPieces: pinned.slice(0, 4)
+      }
+    };
+  }
+
+  function detectCoachTrigger(moveObj, t) {
+    if (!document.getElementById("toggle-auto-coach")?.checked) return null;
+    if (t.tacticalState.isCheckmate) return "CHECKMATE";
+    if (t.evalSwing <= -3.0 && (moveObj.piece === "q" || t.tacticalState.hangingPieces.some((h) => h.includes("Q@")))) return "BOTEZ_GAMBIT";
+    if (t.evalSwing <= -1.5) return "BLUNDER";
+    if (moveObj.piece === "r" && t.evalSwing >= -0.3 && t.tacticalState.hangingPieces.some((h) => h.includes(`R@${moveObj.to}`))) return "SACRIFICE_THE_ROOK";
+    if (moveObj.flags.includes("e")) return "EN_PASSANT";
+    if ((moveObj.san === "O-O" || moveObj.san === "O-O-O") && t.evalSwing <= -1.0) return "SUICIDE_CASTLE";
+    if (t.tacticalState.inCheck && (moveObj.to[1] === "1" || moveObj.to[1] === "8") && moveObj.piece !== "p") return "BACK_RANK";
+    if (t.tacticalState.isRepetition) return "REPETITION_DRAW";
+    if (moveObj.piece !== "p" && t.tacticalState.hangingPieces.length > 0 && (t.tacticalState.inCheck || moveObj.captured)) return "DANGER_LEVELS";
+    if (t.tacticalState.pinnedPieces.length > 0) return "PIN_IT_TO_WIN_IT";
+    if (moveObj.piece === "q" && t.moveNumber <= 6) {
+      queenMovesEarly++;
+      if (queenMovesEarly >= 2) return "EARLY_QUEEN";
+    }
+    if (moveObj.piece === "k" && moveObj.san !== "O-O" && moveObj.san !== "O-O-O") {
+      const rank = parseInt(moveObj.to[1], 10);
+      if (((moveObj.color === "w" && rank >= 3) || (moveObj.color === "b" && rank <= 6)) && t.evalSwing >= -0.5) return "KING_WALK";
+    }
+    const title = currentOpening?.title || "";
+    if (t.moveNumber <= 2 && /Caro-Kann|Vienna|London|Scandinavian|Pirc|Englund|Wayward/i.test(title)) return "GOTHAM_PROPAGANDA";
+    if (moveObj.piece === "p" && t.moveNumber <= 4 && /^(e4|d4|c4|e5|d5|c5)$/.test(moveObj.san) && t.evalSwing >= -0.2) return "SMASH_THE_CENTER";
+    return null;
   }
 
   function clearSelection() {
@@ -232,57 +324,56 @@ const App = (() => {
     updateMoveHistory();
     Engine.evaluate(game.fen());
 
+    const currentEval = Engine.getEval();
+    lastTelemetry = computeBoardTelemetry(move, prevEval, currentEval);
+    const triggerTag = detectCoachTrigger(move, lastTelemetry);
+
     const node = currentOpening?.nodes?.[normFen];
-    if (node) {
+    if (node && !triggerTag) {
       inBookMoves++;
       updateAccuracy();
       const badge = node.must_memorize ? `${node.tag} • ต้องจำ!` : node.tag;
       const mood = node.tag === "Trap Alert" ? "⚠" : "☺";
       Coach.renderCoach(node.coach_speech, node.next_plan, badge, "Local Theory • 0 Tokens", mood);
-
-      if (node.opponent_replies && node.opponent_replies.length > 0 && oppMode !== "manual") {
-        if (oppMode.startsWith("sf-")) {
-          playStockfishReply(oppMode);
-        } else {
-          const trapMode = document.getElementById("toggle-trap-mode").checked;
-          const reply = trapMode
-            ? node.opponent_replies[Math.floor(Math.random() * node.opponent_replies.length)]
-            : node.opponent_replies[0];
-
-          setTimeout(() => {
-            game.move(reply);
-            board.position(game.fen());
-            updateMoveHistory();
-            Engine.evaluate(game.fen());
-          }, 400);
-        }
-      } else if (currentOpening.takeaways && currentOpening.takeaways.length > 0) {
-        const summary = "สรุป 3 ข้อสำคัญ: " + currentOpening.takeaways.join(" | ");
-        Coach.renderCoach(node.coach_speech, summary, "จบสายทฤษฎี!", "Local Theory • 0 Tokens", "★");
-      }
+    } else if (triggerTag) {
+      if (node) inBookMoves++;
+      updateAccuracy();
+      Coach.explainWithGemini(game.fen(), move.san, currentEval.toFixed(1), Engine.getBestMove(), lastTelemetry, triggerTag);
     } else {
       updateAccuracy();
-      const oppMode = document.getElementById("select-opponent")?.value || "theory";
-      if (oppMode.startsWith("sf-")) {
-        playStockfishReply(oppMode);
-      }
-      // Off-book: check if blunder (>= 0.8 pawns drop)
-      const currentEval = Engine.getEval();
-      const drop = game.turn() === "b" ? prevEval - currentEval : currentEval - prevEval;
-      if (drop >= 0.8) {
-        Coach.explainWithGemini(game.fen(), move.san, currentEval.toFixed(1), Engine.getBestMove());
-      } else {
-        Coach.renderCoach(
-          `เดิน ${move.san} (นอกตำราหลัก) — กด "✦ Explain (AI)" หากต้องการให้โค้ชวิเคราะห์ตานี้`,
-          "",
-          "Off-Book",
-          "Local Check • 0 Tokens",
-          "AI"
-        );
-      }
+      Coach.renderCoach(
+        `เดิน ${move.san} (นอกตำราหลัก) — กด "✦ Explain (AI)" หากต้องการให้โค้ชวิเคราะห์ตานี้`,
+        "",
+        "Off-Book",
+        "Local Check • 0 Tokens",
+        "AI"
+      );
     }
 
-    prevEval = Engine.getEval();
+    if (node && node.opponent_replies && node.opponent_replies.length > 0 && oppMode !== "manual") {
+      if (oppMode.startsWith("sf-")) {
+        playStockfishReply(oppMode);
+      } else {
+        const trapMode = document.getElementById("toggle-trap-mode").checked;
+        const reply = trapMode
+          ? node.opponent_replies[Math.floor(Math.random() * node.opponent_replies.length)]
+          : node.opponent_replies[0];
+
+        setTimeout(() => {
+          game.move(reply);
+          board.position(game.fen());
+          updateMoveHistory();
+          Engine.evaluate(game.fen());
+        }, 400);
+      }
+    } else if (!node && oppMode.startsWith("sf-")) {
+      playStockfishReply(oppMode);
+    } else if (node && (!node.opponent_replies || node.opponent_replies.length === 0) && currentOpening.takeaways?.length > 0 && !triggerTag) {
+      const summary = "สรุป 3 ข้อสำคัญ: " + currentOpening.takeaways.join(" | ");
+      Coach.renderCoach(node.coach_speech, summary, "จบสายทฤษฎี!", "Local Theory • 0 Tokens", "★");
+    }
+
+    prevEval = currentEval;
   }
 
   function playStockfishReply(oppMode) {
@@ -351,6 +442,8 @@ const App = (() => {
     prevEval = 0.0;
     totalPlayerMoves = 0;
     inBookMoves = 0;
+    queenMovesEarly = 0;
+    lastTelemetry = null;
     clearArrows();
     updateAccuracy();
     updateEvalBar(0.0);
@@ -515,7 +608,7 @@ const App = (() => {
       const q = input.value;
       if (!q.trim()) return;
       input.value = "";
-      Coach.askCoach(game.fen(), Engine.getEval().toFixed(1), Engine.getBestMove(), q);
+      Coach.askCoach(game.fen(), Engine.getEval().toFixed(1), Engine.getBestMove(), q, lastTelemetry);
     });
 
     document.getElementById("chat-input").addEventListener("keypress", (e) => {
@@ -525,7 +618,7 @@ const App = (() => {
     document.getElementById("btn-explain-ai").addEventListener("click", () => {
       const history = game.history();
       const lastMove = history[history.length - 1] || "Start";
-      Coach.explainWithGemini(game.fen(), lastMove, Engine.getEval().toFixed(1), Engine.getBestMove());
+      Coach.explainWithGemini(game.fen(), lastMove, Engine.getEval().toFixed(1), Engine.getBestMove(), lastTelemetry, "MANUAL_EXPLAIN");
     });
 
     // Settings Modal

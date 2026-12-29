@@ -25,7 +25,7 @@ const Coach = (() => {
     const utter = new SpeechSynthesisUtterance(cleanText);
     utter.lang = lang === "en" ? "en-US" : "th-TH";
     utter.rate = 1.02;
-    utter.pitch = 0.9; // Deeper male-like voice
+    utter.pitch = 0.75; // Deeper male-like voice
     const voices = window.speechSynthesis.getVoices();
     const maleVoice = voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /male|man|david|mark|guy|pattara/i.test(v.name));
     if (maleVoice) utter.voice = maleVoice;
@@ -90,11 +90,19 @@ const Coach = (() => {
     }
   }
 
-  async function explainWithGemini(fen, lastMoveSan, evalScore, bestMove = "") {
+  function buildTelemetryBlock(t, bestMove) {
+    if (!t) return bestMove ? `Best Move: ${bestMove}` : "";
+    const ts = t.tacticalState || {};
+    return `Player: ${t.playerColor} | Move #${t.moveNumber}: ${t.lastMoveSAN} | Eval: ${t.evalNow} (Swing: ${t.evalSwing >= 0 ? "+" : ""}${t.evalSwing}) | Best: ${bestMove || "N/A"} | Check: ${ts.inCheck} | Mate: ${ts.isCheckmate} | Hanging: ${(ts.hangingPieces || []).join(",") || "none"} | Pinned: ${(ts.pinnedPieces || []).join(",") || "none"} | Captures: ${(ts.availableCaptures || []).join(",") || "none"}`;
+  }
+
+  async function explainWithGemini(fen, lastMoveSan, evalScore, bestMove = "", telemetry = null, triggerTag = "MANUAL") {
     const apiKey = getApiKey();
     if (!apiKey) {
       renderCoach(
-        "ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ Settings มุมขวาบนเพื่อวาง API Key แล้วลองใหม่อีกครั้ง",
+        lang === "en"
+          ? "Missing Gemini API Key! Click ⚙ Settings at the top right to add your key."
+          : "ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ มุมขวาบนเพื่อวาง API Key แล้วลองใหม่อีกครั้ง",
         "",
         "API Key Needed",
         "Gemini API • Not Configured",
@@ -103,19 +111,24 @@ const Coach = (() => {
       return;
     }
 
-    const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}`;
+    const cacheKey = `${CACHE_PREFIX}${fen}_${triggerTag}_${lang}`;
     const cached = localStorage.getItem(cacheKey);
     if (cached) {
-      renderCoach(cached, "", "AI Cached", "Gemini Cache • 0 Tokens", "☺");
+      renderCoach(cached, "", triggerTag, "Gemini Cache • 0 Tokens", "☺");
       return;
     }
 
-    renderCoach("กำลังวิเคราะห์ตาเดินด้วย Gemini AI...", "", "Thinking...", "Gemini API", "...");
+    renderCoach(lang === "en" ? "Coach is analyzing..." : "โค้ชกำลังวิเคราะห์ตาเดิน...", "", triggerTag, "Gemini API", "...");
 
-    const bestMoveInfo = bestMove ? ` | Stockfish Best Move: ${bestMove}` : "";
-    const prompt = `คุณคือ Levy Rozman (GothamChess) บน YouTube! พูดจาพลังงานสูง สนุก ดุดัน มีอารมณ์ขัน (เช่น "Danger levels!", "Develop with tempo!", "นี่มันกับดักชัดๆ!")
-อธิบายตาเดินล่าสุด "${lastMoveSan}" ในตำแหน่ง FEN: ${fen} (Stockfish Eval: ${evalScore}${bestMoveInfo})
-ตอบเป็นภาษาไทยสั้นๆ กระชับ 2-3 ประโยค ใช้ศัพท์หมากรุกภาษาอังกฤษมาตรฐาน (เช่น Pin, Tempo, Outpost, Center) บอกเหตุผลว่าตาเดินนี้ดีหรือพลาดตรงไหน และควรวางแผนอย่างไรต่อ (ห้ามใช้เครื่องหมายดอกจัน * หรือ Markdown)`;
+    const teleStr = buildTelemetryBlock(telemetry, bestMove);
+    const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
+    const prompt = `You are a fusion of Levy Rozman (GothamChess) and Gordon Ramsay!
+- If Eval/Swing is bad or BLUNDER/BOTEZ_GAMBIT/SUICIDE_CASTLE: Roast the player ruthlessly like Gordon Ramsay in Hell's Kitchen ("raw chicken!", "wake up!") then explain the chess fix.
+- If Eval is good or SACRIFICE_THE_ROOK/CHECKMATE/SMASH_THE_CENTER: Hype them up with GothamChess energy!
+- Respond ONLY in ${outLang}, 2-3 punchy sentences. NO markdown, NO asterisks (*), NO hashtags (#).
+Trigger: ${triggerTag}
+Telemetry: ${teleStr}
+FEN: ${fen}`;
 
     try {
       const model = getModel();
@@ -149,29 +162,31 @@ const Coach = (() => {
     }
   }
 
-  async function askCoach(fen, evalScore, bestMove, question) {
+  async function askCoach(fen, evalScore, bestMove, question, telemetry = null) {
     const q = question.trim();
     if (!q) return;
 
     const apiKey = getApiKey();
     if (!apiKey) {
-      renderCoach("ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ Settings มุมขวาบนเพื่อวาง API Key ก่อนครับ", "", "API Key Needed", "Gemini API", "!");
+      renderCoach(lang === "en" ? "Missing Gemini API Key! Add it in ⚙ Settings." : "ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ มุมขวาบนเพื่อวาง API Key ก่อนครับ", "", "API Key Needed", "Gemini API", "!");
       return;
     }
 
-    const cacheKey = `${CACHE_PREFIX}q_${fen}_${q}`;
+    const cacheKey = `${CACHE_PREFIX}q_${fen}_${q}_${lang}`;
     const cached = localStorage.getItem(cacheKey);
     if (cached) {
       renderCoach(cached, "", "AI Cached", "Gemini Cache • 0 Tokens", "☺");
       return;
     }
 
-    renderCoach("โค้ชกำลังคิดคำตอบ...", "", "Thinking...", "Gemini API", "...");
+    renderCoach(lang === "en" ? "Coach is thinking..." : "โค้ชกำลังคิดคำตอบ...", "", "Thinking...", "Gemini API", "...");
 
-    const bmInfo = bestMove ? ` | Best: ${bestMove}` : "";
-    const prompt = `คุณคือ Levy Rozman (GothamChess) บน YouTube ตอบคำถามสั้นๆ 2-3 ประโยคเป็นภาษาไทยสไตล์สนุกและเข้าใจง่าย (ห้ามใช้เครื่องหมายดอกจัน * หรือ Markdown)
-ตำแหน่ง FEN: ${fen} (Eval: ${evalScore}${bmInfo})
-คำถามผู้เล่น: "${q}"`;
+    const teleStr = buildTelemetryBlock(telemetry, bestMove);
+    const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
+    const prompt = `You are Levy Rozman (GothamChess) x Gordon Ramsay. Answer the player's question in ${outLang} in 2-3 punchy sentences. NO markdown, NO asterisks (*).
+Telemetry: ${teleStr}
+FEN: ${fen} (Eval: ${evalScore})
+Question: "${q}"`;
 
     try {
       const model = getModel();

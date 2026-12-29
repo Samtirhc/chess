@@ -275,6 +275,15 @@ body {
   margin-bottom: 10px;
 }
 
+.coach-avatar-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  filter: grayscale(100%);
+}
+
 .coach-avatar {
   width: 34px;
   height: 34px;
@@ -388,6 +397,24 @@ body {
 .promo-btn {
   font-size: 1.05rem;
   padding: 14px 10px;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 12px;
+  }
+  .sidebar {
+    display: contents;
+  }
+  .coach-card {
+    order: -1;
+  }
+  .board-section {
+    order: 0;
+  }
 }
 
 @media (max-width: 600px) {

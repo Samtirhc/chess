@@ -15,7 +15,7 @@
       <span class="brand-icon">♞</span>
       <span class="brand-title">AI Chess Coach</span>
       <span class="badge-mono">0-Token Hybrid</span>
-      <span class="badge-mono" title="Updated files">v2.4: index, coach (165-ready)</span>
+      <span class="badge-mono" title="Updated files">v2.5: avatar, telemetry, 12-memes, auto-coach</span>
     </div>
     <div class="topbar-actions" style="display:flex;gap:6px;flex-wrap:wrap;">
       <button id="btn-voice" class="btn btn-secondary" title="Toggle AI Voice">🔊 Voice</button>
@@ -66,10 +66,14 @@
           <h2>บทเรียน (Curriculum)</h2>
           <span id="accuracy-badge" class="badge-mono">Accuracy: 100%</span>
         </div>
-        <div style="margin-bottom: 8px;">
+        <div style="margin-bottom: 8px; display: flex; gap: 12px; flex-wrap: wrap;">
           <label class="toggle-label">
             <input type="checkbox" id="toggle-trap-mode" />
             <span>Random / Trap Mode</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="toggle-auto-coach" checked />
+            <span>Auto-Coach (AI)</span>
           </label>
         </div>
         <div class="selector-grid">
@@ -92,7 +96,8 @@
       <!-- Coach Speech Bubble -->
       <div class="card coach-card">
         <div class="coach-header">
-          <div class="coach-avatar">AI</div>
+          <img src="assets/coach-avatar.png" alt="Coach" class="coach-avatar-img" />
+          <div class="coach-avatar hidden">AI</div>
           <div>
             <div class="coach-name">Coach (Gotham-Style)</div>
             <div id="coach-source" class="coach-source">Local Theory • 0 Tokens</div>
