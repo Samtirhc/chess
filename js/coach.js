@@ -6,8 +6,8 @@ const Coach = (() => {
     return localStorage.getItem("GEMINI_API_KEY") || "";
   }
 
-  function getModel() {
-    return localStorage.getItem("GEMINI_MODEL") || "gemini-2.5-flash";
+ function getModel() {
+    return localStorage.getItem("GEMINI_MODEL") || "gemini-3.8-flash";
   }
 
   function saveSettings(apiKey, model) {
