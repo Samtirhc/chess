@@ -379,6 +379,33 @@ body {
   min-width: 48px;
 }
 
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.promo-btn {
+  font-size: 1.05rem;
+  padding: 14px 10px;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    min-height: 42px;
+  }
+  .selector-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Modal */
 .modal {
   position: fixed;
