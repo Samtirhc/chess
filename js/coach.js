@@ -51,10 +51,100 @@ const Coach = (() => {
     return voiceEnabled;
   }
 
-  function speak(text) {
-    if (!voiceEnabled || !("speechSynthesis" in window) || !text) return;
-    window.speechSynthesis.cancel();
+    let currentAudio = null;
+
+  function pcmToWavUrl(base64Pcm, sampleRate = 24000) {
+    const raw = atob(base64Pcm);
+    const buffer = new ArrayBuffer(44 + raw.length);
+    const view = new DataView(buffer);
+    const writeStr = (offset, str) => {
+      for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+    };
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + raw.length, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data");
+    view.setUint32(40, raw.length, true);
+    for (let i = 0; i < raw.length; i++) view.setUint8(44 + i, raw.charCodeAt(i));
+    return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
+  }
+
+  async function speakWithGeminiShout(cleanText) {
+    const apiKey = getApiKey().trim();
+    if (!apiKey) return false;
+
+    const host = ["generativelanguage", "googleapis", "com"].join(".");
+    const ttsModel = "gemini-2.5-flash-preview-tts";
+    const url = `https://${host}/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
+
+    const directorPrompt = `Screaming hysterically at the top of your lungs like Levy Rozman (GothamChess) reacting to a crazy chess move, high-energy, intense, breathless, yelling loudly: "${cleanText}"`;
+
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: directorPrompt }] }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: "Fenrir" }
+              }
+            }
+          }
+        })
+      });
+
+      if (!res.ok) return false;
+      const data = await res.json();
+      const part = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+      if (!part?.data) return false;
+
+      const audioUrl = part.mimeType?.includes("wav")
+        ? `data:${part.mimeType};base64,${part.data}`
+        : pcmToWavUrl(part.data, 24000);
+
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      currentAudio = new Audio(audioUrl);
+      currentAudio.volume = 1.0;
+      await currentAudio.play();
+      return true;
+    } catch (e) {
+      console.warn("Gemini TTS fallback to browser voice:", e);
+      return false;
+    }
+  }
+
+  async function speak(text) {
+    if (!voiceEnabled || !text) return;
     const cleanText = text.replace(/[*#`]/g, "").trim();
+
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio = null;
+    }
+
+    // ถ้าอยู่ในโหมดตะโกน (shout) -> ใช้เสียง AI ตะโกนจริงของ Gemini
+    if (getCoachMode() === "shout") {
+      const played = await speakWithGeminiShout(cleanText);
+      if (played) return;
+    }
+
+    // โหมดปกติ (หรือกรณี Fallback) ใช้เสียงของเบราว์เซอร์
+    if (!("speechSynthesis" in window)) return;
     const utter = new SpeechSynthesisUtterance(cleanText);
     utter.lang = lang === "en" ? "en-US" : "th-TH";
     utter.rate = 1.02;
@@ -64,6 +154,7 @@ const Coach = (() => {
     if (maleVoice) utter.voice = maleVoice;
     window.speechSynthesis.speak(utter);
   }
+
 
   function getLang() {
     return lang;
