@@ -46,7 +46,7 @@ const Coach = (() => {
     }
     if (currentAudio) {
       currentAudio.pause();
-      currentAudio.src = "";
+      currentAudio.currentTime = 0;
       currentAudio = null;
     }
   }
@@ -102,7 +102,9 @@ const Coach = (() => {
   function playAudioUrl(audioUrl) {
     return new Promise((resolve) => {
       stopAllAudio();
-      const audio = new Audio(audioUrl);
+      const audio = unlockedAudioEl || new Audio();
+      audio.setAttribute("playsinline", "true");
+      audio.src = audioUrl;
       audio.volume = 1.0;
       audio.playbackRate = 1.12;
       currentAudio = audio;
@@ -110,7 +112,7 @@ const Coach = (() => {
       audio.play()
         .then(() => resolve(true))
         .catch((err) => {
-          console.warn("Audio play blocked:", err);
+          console.warn("Mobile audio blocked:", err);
           resolve(false);
         });
     });
@@ -353,6 +355,8 @@ pgn: ${f.pgn}`;
       return;
     }
 
+    if (voiceEnabled && getCoachMode() === "shout") unlockMobileAudio();
+
     const coachMode = getCoachMode();
     const customShout = coachMode === "shout" ? (document.getElementById("input-shout-style")?.value.trim() || "") : "";
     const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}_${triggerTag}_${coachMode}_${customShout}_${lang}`;
@@ -397,6 +401,8 @@ pgn: ${f.pgn}`;
       renderCoach(lang === "en" ? "Missing Gemini API Key! Add it in ⚙ Settings." : "ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ มุมขวาบนเพื่อวาง API Key ก่อนครับ", "", "API Key Needed", "Gemini API", "!");
       return;
     }
+
+    if (voiceEnabled && getCoachMode() === "shout") unlockMobileAudio();
 
     const coachMode = getCoachMode();
     const customShout = coachMode === "shout" ? (document.getElementById("input-shout-style")?.value.trim() || "") : "";
