@@ -35,7 +35,7 @@ const App = (() => {
     board = Chessboard("board", {
       draggable: true,
       position: "start",
-      pieceTheme: "https://chessboardjs.com{piece}.png",
+      pieceTheme: "https://chessboardjs.com" + "/img/chesspieces/wikipedia/{piece}.png",
       onDragStart: (source, piece) => {
         if (game.game_over()) return false;
         const turn = game.turn();
