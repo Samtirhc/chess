@@ -11,6 +11,8 @@ const App = (() => {
   let pendingPromotion = null;
   let lastTelemetry = null;
   let queenMovesEarly = 0;
+  let isEnemyPreviewMode = false;
+  let previewUndoneMove = null;
 
   // Strip en-passant, halfmove & fullmove clocks for cross-library (chess.js / python-chess) FEN matching
   function normalizeFen(fen) {
@@ -33,7 +35,7 @@ const App = (() => {
     board = Chessboard("board", {
       draggable: true,
       position: "start",
-      pieceTheme: "https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png",
+      pieceTheme: "https://chessboardjs.com{piece}.png",
       onDragStart: (source, piece) => {
         if (game.game_over()) return false;
         const turn = game.turn();
@@ -77,7 +79,7 @@ const App = (() => {
 
     const from = squareToCoords(fromSq);
     const to = squareToCoords(toSq);
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    const line = document.createElementNS("http://w3.org", "line");
     line.setAttribute("x1", from.x);
     line.setAttribute("y1", from.y);
     line.setAttribute("x2", to.x);
@@ -151,7 +153,6 @@ const App = (() => {
     parts[1] = moveObj.color;
     try {
       const defCheck = new Chess(parts.join(" "));
-      // If we place an enemy dummy or just check if any friendly piece attacks moveObj.to
       isDefendedAfterMove = defCheck.moves({ verbose: true }).some((m) => m.to === moveObj.to);
     } catch (e) {}
 
@@ -370,6 +371,18 @@ const App = (() => {
     }
   }
 
+  function exitEnemyPreviewMode(restoreOriginal = false) {
+    if (!isEnemyPreviewMode) return;
+    isEnemyPreviewMode = false;
+    if (restoreOriginal && previewUndoneMove) {
+      game.move(previewUndoneMove);
+      board.position(game.fen());
+      updateMoveHistory();
+    }
+    previewUndoneMove = null;
+    clearArrows();
+  }
+
   function handlePlayerMove(source, target, promoPiece = null) {
     // Check if this move is a pawn promotion and no piece was chosen yet
     if (!promoPiece) {
@@ -392,8 +405,45 @@ const App = (() => {
 
     clearArrows();
     const oppMode = document.getElementById("select-opponent")?.value || "theory";
+    const pColorChar = currentOpening?.player_color === "b" ? "b" : "w";
 
-    // Manual mode: when user moves the opponent's piece, show counter-tip
+    // 1. Enemy Possibilities Preview Mode: user simulated 1 move for opponent
+    if (isEnemyPreviewMode && move.color !== pColorChar) {
+      isEnemyPreviewMode = false;
+      previewUndoneMove = null;
+      updateMoveHistory();
+
+      Coach.renderCoach(
+        `กำลังวิเคราะห์วิธีรับมือตา ${move.san} ด้วย Stockfish + AI...`,
+        "",
+        "Counter Analysis",
+        "Stockfish + Gemini",
+        "⚡"
+      );
+
+      Engine.evaluate(game.fen(), 10, (settledBestMove, pvMoves) => {
+        const currentEval = Engine.getEval();
+        lastTelemetry = buildVerifiedMoveFacts(gameBefore, move, game, prevEval, currentEval, pColorChar);
+
+        const counterUci = settledBestMove || pvMoves?.[0];
+        if (counterUci && counterUci.length >= 4) {
+          drawArrow(counterUci.slice(0, 2), counterUci.slice(2, 4), false, true);
+        }
+
+        Coach.explainWithGemini(
+          game.fen(),
+          move.san,
+          currentEval.toFixed(1),
+          counterUci || "",
+          lastTelemetry,
+          "COUNTER_STRATEGY"
+        );
+        prevEval = currentEval;
+      });
+      return;
+    }
+
+    // 2. Manual mode: when user moves the opponent's piece, show counter-tip
     if (oppMode === "manual" && move.color !== currentOpening?.player_color) {
       updateMoveHistory();
       Engine.evaluate(game.fen());
@@ -410,7 +460,6 @@ const App = (() => {
     updateMoveHistory();
 
     const node = currentOpening?.nodes?.[normFen];
-    const pColorChar = currentOpening?.player_color === "b" ? "b" : "w";
 
     // Wait for Stockfish evaluation to settle before running telemetry & AI triggers
     Engine.evaluate(game.fen(), 10, (settledBestMove) => {
@@ -525,6 +574,7 @@ const App = (() => {
   }
 
   function resetGame() {
+    exitEnemyPreviewMode(false);
     game.reset();
     const orientation = currentOpening?.player_color === "b" ? "black" : "white";
     board.orientation(orientation);
@@ -595,6 +645,14 @@ const App = (() => {
     });
 
     document.getElementById("btn-undo").addEventListener("click", () => {
+      if (isEnemyPreviewMode) {
+        exitEnemyPreviewMode(false);
+        board.position(game.fen());
+        updateMoveHistory();
+        Engine.evaluate(game.fen());
+        return;
+      }
+      clearArrows();
       game.undo();
       game.undo();
       board.position(game.fen());
@@ -646,51 +704,78 @@ const App = (() => {
     });
 
     document.getElementById("btn-possibilities").addEventListener("click", () => {
-      clearArrows();
-      if (!currentOpening?.nodes) return;
-
-      const isPlayerTurn = game.turn() === currentOpening.player_color;
-      const legalMoves = game.moves({ verbose: true });
-
-      if (!isPlayerTurn) {
-        const node = currentOpening.nodes[normalizeFen(game.fen())];
-        const possList = node?.possibilities || (node?.opponent_replies || []).map((san) => ({
-          san,
-          player: "Tournament Mainline",
-          counter_tip: node.next_plan || "พัฒนาหมากตามแผนหลักและคุมศูนย์กลาง"
-        }));
-
-        const tips = [];
-        possList.forEach((p) => {
-          const match = legalMoves.find((m) => m.san === p.san);
-          if (match) {
-            drawArrow(match.from, match.to, true, false);
-            tips.push(`• ${p.san} (${p.player}): ${p.counter_tip}`);
-          }
-        });
-
-        if (tips.length > 0) {
-          Coach.renderCoach("ตาของคู่ต่อสู้ — ความเป็นไปได้และวิธีแก้ทาง:", tips.join(" | "), "Enemy Possibilities", "Tournament DB • 0 Tokens", "⚡");
-          return;
-        }
-      } else {
-        const tips = [];
-        for (const m of legalMoves) {
-          const testGame = new Chess(game.fen());
-          testGame.move(m.san);
-          const nextNode = currentOpening.nodes[normalizeFen(testGame.fen())];
-          if (nextNode) {
-            drawArrow(m.from, m.to, false, false);
-            tips.push(`• ${m.san}: ${nextNode.coach_speech}`);
-          }
-        }
-        if (tips.length > 0) {
-          Coach.renderCoach("ตาของคุณ — ทางเลือกตามทฤษฎี:", tips.join(" | "), "Your Options", "Local Theory • 0 Tokens", "☺");
-          return;
-        }
+      if (isEnemyPreviewMode) {
+        exitEnemyPreviewMode(true);
+        Coach.renderCoach("ยกเลิกโหมดจำลอง กลับสู่กระดานปัจจุบันแล้ว", "", "Preview Closed", "Local • 0 Tokens", "☺");
+        return;
       }
 
-      Coach.renderCoach("ยังไม่มีข้อมูลในตำแหน่งนี้ กด ★ Best Move เพื่อดูตาเดินจาก Stockfish ได้เลย", "", "No Data", "Local Theory • 0 Tokens", "AI");
+      clearArrows();
+      const oppMode = document.getElementById("select-opponent")?.value || "theory";
+      const pColorChar = currentOpening?.player_color === "b" ? "b" : "w";
+
+      if (game.turn() === pColorChar && oppMode !== "manual") {
+        const undone = game.undo();
+        if (!undone) {
+          Coach.renderCoach("ยังไม่มีตาเดินของคู่แข่งให้จำลอง", "", "Start of Game", "Local • 0 Tokens", "!");
+          return;
+        }
+        previewUndoneMove = undone;
+        board.position(game.fen());
+        updateMoveHistory();
+      } else {
+        previewUndoneMove = null;
+      }
+
+      isEnemyPreviewMode = true;
+      const enemyFen = game.fen();
+      const enemyNormFen = normalizeFen(enemyFen);
+      const node = currentOpening?.nodes?.[enemyNormFen];
+      const legalMoves = game.moves({ verbose: true });
+
+      const possList = node?.possibilities || (node?.opponent_replies || []).map((san) => ({
+        san,
+        player: "Mainline",
+        counter_tip: node.next_plan || ""
+      }));
+
+      const drawn = [];
+      possList.slice(0, 4).forEach((p) => {
+        const sanStr = typeof p === "string" ? p : p.san;
+        const match = legalMoves.find((m) => m.san === sanStr);
+        if (match) {
+          drawArrow(match.from, match.to, true, false);
+          drawn.push(sanStr);
+        }
+      });
+
+      if (drawn.length > 0) {
+        Coach.renderCoach(
+          `โหมดจำลองคู่แข่ง (${drawn.join(", ")}) — ลองขยับหมากฝั่งตรงข้าม 1 ตา เพื่อให้ AI วิเคราะห์วิธีแก้ทาง`,
+          "กด ⚡ Possibilities อีกครั้งเพื่อยกเลิกและคืนค่ากระดานเดิม",
+          "Enemy Preview",
+          "Sandbox Mode • 0 Tokens",
+          "⚡"
+        );
+      } else {
+        Engine.evaluate(enemyFen, 10, (bm, pvMoves) => {
+          if (!isEnemyPreviewMode) return;
+          clearArrows();
+          const candidates = (pvMoves && pvMoves.length > 0 ? pvMoves : [bm]).filter(Boolean).slice(0, 4);
+          candidates.forEach((uci) => {
+            if (uci.length >= 4) {
+              drawArrow(uci.slice(0, 2), uci.slice(2, 4), true, false);
+            }
+          });
+          Coach.renderCoach(
+            "โหมดจำลองคู่แข่ง (คำนวณจาก Stockfish) — ลองขยับหมากฝั่งตรงข้าม 1 ตา เพื่อให้ AI วิเคราะห์วิธีแก้ทาง",
+            "กด ⚡ Possibilities อีกครั้งเพื่อยกเลิก",
+            "Enemy Preview",
+            "Stockfish Sandbox",
+            "⚡"
+          );
+        });
+      }
     });
 
     document.getElementById("btn-ask-coach").addEventListener("click", () => {
