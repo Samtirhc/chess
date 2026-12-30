@@ -77,16 +77,57 @@ const Coach = (() => {
     return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
   }
 
+  let currentAudio = null;
+  let sharedAudioCtx = null;
+  const audioMemoryCache = new Map();
+
+  function playBoostedAudio(audioUrl) {
+    return new Promise((resolve) => {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+
+      const audio = new Audio(audioUrl);
+      audio.volume = 1.0;
+      currentAudio = audio;
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new AudioCtx();
+        }
+        if (sharedAudioCtx.state === "suspended") {
+          sharedAudioCtx.resume();
+        }
+        const source = sharedAudioCtx.createMediaElementSource(audio);
+        const gainNode = sharedAudioCtx.createGain();
+        gainNode.gain.value = 1.8;
+        source.connect(gainNode);
+        gainNode.connect(sharedAudioCtx.destination);
+      } catch (e) {}
+
+      audio.play()
+        .then(() => resolve(true))
+        .catch(() => resolve(false));
+    });
+  }
+
   async function speakWithGeminiShout(cleanText) {
     const apiKey = getApiKey().trim();
     if (!apiKey) return false;
+
+    const customStyle = document.getElementById("input-shout-style")?.value.trim() || "";
+    const audioCacheKey = `${customStyle}::${cleanText}`;
+
+    if (audioMemoryCache.has(audioCacheKey)) {
+      return await playBoostedAudio(audioMemoryCache.get(audioCacheKey));
+    }
 
     const host = ["generativelanguage", "googleapis", "com"].join(".");
     const ttsModel = "gemini-2.5-flash-preview-tts";
     const url = `https://${host}/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
 
-    // ดึงคำสั่งสไตล์การตะโกนที่ผู้ใช้พิมพ์เอง (ถ้าไม่ได้พิมพ์ จะใช้ค่าเริ่มต้นแบบแหกปากสุดขีด)
-    const customStyle = document.getElementById("input-shout-style")?.value.trim();
     const styleDirection = customStyle
       ? `CUSTOM DIRECTION: ${customStyle}. Also scream at maximum vocal intensity!`
       : "SCREAMING AT THE ABSOLUTE TOP OF YOUR LUNGS, voice cracking from yelling so hard, frantic, breathless, pure panic and rage like Levy Rozman (GothamChess) losing his mind";
@@ -119,52 +160,8 @@ const Coach = (() => {
         ? `data:${part.mimeType};base64,${part.data}`
         : pcmToWavUrl(part.data, 24000);
 
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
-      }
-
-      currentAudio = new Audio(audioUrl);
-      currentAudio.volume = 1.0;
-
-      // เพิ่ม Gain Boost (เร่งเสียงให้ดังทะลุเพดานเหมือนตะโกนใส่ไมค์) ผ่าน Web Audio API
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const source = ctx.createMediaElementSource(currentAudio);
-        const gainNode = ctx.createGain();
-        gainNode.gain.value = 1.8; // เร่งความดังขึ้น 1.8 เท่า (ปรับเพิ่มเป็น 2.2 ได้ถ้าอยากให้ไมค์แตกขึ้น)
-        source.connect(gainNode);
-        gainNode.connect(ctx.destination);
-      } catch (audioErr) {
-        // หากเบราว์เซอร์บล็อก AudioContext จะเล่นเสียงปกติที่ volume 1.0 แทน
-      }
-
-      await currentAudio.play();
-      return true;
-    } catch (e) {
-      console.warn("Gemini TTS fallback to browser voice:", e);
-      return false;
-    }
-  }
-
-      if (!res.ok) return false;
-      const data = await res.json();
-      const part = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-      if (!part?.data) return false;
-
-      const audioUrl = part.mimeType?.includes("wav")
-        ? `data:${part.mimeType};base64,${part.data}`
-        : pcmToWavUrl(part.data, 24000);
-
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
-      }
-      currentAudio = new Audio(audioUrl);
-      currentAudio.volume = 1.0;
-      await currentAudio.play();
-      return true;
+      audioMemoryCache.set(audioCacheKey, audioUrl);
+      return await playBoostedAudio(audioUrl);
     } catch (e) {
       console.warn("Gemini TTS fallback to browser voice:", e);
       return false;
