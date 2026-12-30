@@ -1,6 +1,6 @@
 // Hybrid Coach: Local JSON Book (0 Tokens) -> On-Demand Gemini API + localStorage Cache
 const Coach = (() => {
-  const CACHE_PREFIX = "coach_v4_";
+  const CACHE_PREFIX = "coach_v5_";
   const AUTO_DELAY_MS = 2500;
   const MANUAL_DELAY_MS = 500;
   const MIN_GAP_MS = 2000;
@@ -17,9 +17,6 @@ const Coach = (() => {
   let voiceEnabled = localStorage.getItem("COACH_VOICE") !== "false";
   let lastApiCallTime = 0;
   let activeRequestId = 0;
-  let currentAudio = null;
-  let sharedAudioCtx = null;
-  const audioMemoryCache = new Map();
 
   function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
@@ -48,152 +45,24 @@ const Coach = (() => {
   function toggleVoice() {
     voiceEnabled = !voiceEnabled;
     localStorage.setItem("COACH_VOICE", voiceEnabled);
-    if (!voiceEnabled) {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
-      }
+    if (!voiceEnabled && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
     }
     return voiceEnabled;
   }
 
-  function pcmToWavUrl(base64Pcm, sampleRate = 24000) {
-    const raw = atob(base64Pcm);
-    const buffer = new ArrayBuffer(44 + raw.length);
-    const view = new DataView(buffer);
-    const writeStr = (offset, str) => {
-      for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-    };
-    writeStr(0, "RIFF");
-    view.setUint32(4, 36 + raw.length, true);
-    writeStr(8, "WAVE");
-    writeStr(12, "fmt ");
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, 1, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * 2, true);
-    view.setUint16(32, 2, true);
-    view.setUint16(34, 16, true);
-    writeStr(36, "data");
-    view.setUint32(40, raw.length, true);
-    for (let i = 0; i < raw.length; i++) view.setUint8(44 + i, raw.charCodeAt(i));
-    return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
-  }
-
-  function playBoostedAudio(audioUrl) {
-    return new Promise((resolve) => {
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
-      }
-
-      const audio = new Audio(audioUrl);
-      audio.volume = 1.0;
-      audio.playbackRate = 1.08; // เร่งจังหวะให้ดุดันขึ้นเล็กน้อย
-      currentAudio = audio;
-
-      audio.play()
-        .then(() => resolve(true))
-        .catch((err) => {
-          console.warn("Audio play blocked:", err);
-          resolve(false);
-        });
-    });
-  }
-
-  async function speakWithGeminiShout(cleanText) {
-    const apiKey = getApiKey().trim();
-    if (!apiKey) return false;
-
-    const customStyle = document.getElementById("input-shout-style")?.value.trim() || "";
-    const audioCacheKey = `${customStyle}::${cleanText}`;
-
-    if (audioMemoryCache.has(audioCacheKey)) {
-      return await playBoostedAudio(audioMemoryCache.get(audioCacheKey));
-    }
-
-    const sourceEl = document.getElementById("coach-source");
-    if (sourceEl) sourceEl.textContent = "กำลังสร้างเสียงตะโกน AI...";
-
-    const proto = "https" + "://";
-    const host = ["generativelanguage", "googleapis", "com"].join(".");
-    const ttsModel = "gemini-2.5-flash-preview-tts";
-    const url = proto + host + `/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
-
-    const styleDirection = customStyle
-      ? `CUSTOM DIRECTION: ${customStyle}. Scream fast and loud!`
-      : "SCREAMING FAST AND LOUD AT THE TOP OF YOUR LUNGS like GothamChess losing his mind";
-
-    const directorPrompt = `[AUDIO DIRECTION: ${styleDirection}]\n"${cleanText}"`;
-
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: directorPrompt }] }],
-          generationConfig: {
-            responseModalities: ["AUDIO"],
-            speechConfig: {
-              voiceConfig: {
-                prebuiltVoiceConfig: { voiceName: "Fenrir" }
-              }
-            }
-          }
-        })
-      });
-
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        const msg = errData?.error?.message || `HTTP ${res.status}`;
-        console.warn("Gemini TTS Error:", msg);
-        if (sourceEl) sourceEl.textContent = `TTS Error (${res.status}) • ใช้เสียงสำรอง`;
-        return false;
-      }
-
-      const data = await res.json();
-      const part = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-      if (!part?.data) return false;
-
-      if (sourceEl) sourceEl.textContent = "Gemini AI Shout • Loud";
-      const audioUrl = part.mimeType?.includes("wav")
-        ? `data:${part.mimeType};base64,${part.data}`
-        : pcmToWavUrl(part.data, 24000);
-
-      audioMemoryCache.set(audioCacheKey, audioUrl);
-      return await playBoostedAudio(audioUrl);
-    } catch (e) {
-      console.warn("Gemini TTS Error:", e);
-      if (sourceEl) sourceEl.textContent = "TTS Network Error • ใช้เสียงสำรอง";
-      return false;
-    }
-  }
-
-  async function speak(text) {
-    if (!voiceEnabled || !text) return;
-    const cleanText = text.replace(/[*#`]/g, "").trim();
-
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    if (currentAudio) {
-      currentAudio.pause();
-      currentAudio = null;
-    }
-
-    const isShout = getCoachMode() === "shout";
-    if (isShout) {
-      const played = await speakWithGeminiShout(cleanText);
-      if (played) return;
-    }
-
-    // Fallback: หาก TTS ติดโควตาหรือบล็อก ให้ใช้เสียงพูดความเร็วสูงแทน (ไม่เงียบหาย)
-    if (!("speechSynthesis" in window)) return;
+  function speak(text) {
+    if (!voiceEnabled || !("speechSynthesis" in window) || !text) return;
+    window.speechSynthesis.cancel();
     window.speechSynthesis.resume();
+
+    const cleanText = text.replace(/[*#`]/g, "").trim();
     const utter = new SpeechSynthesisUtterance(cleanText);
+    const isShout = getCoachMode() === "shout";
+
     utter.lang = lang === "en" ? "en-US" : "th-TH";
-    utter.rate = isShout ? 1.3 : 1.02;
-    utter.pitch = isShout ? 1.3 : 0.75;
+    utter.rate = isShout ? 1.28 : 1.02;   // โหมดตะโกนพูดเร็วกระแทกเสียง
+    utter.pitch = isShout ? 1.32 : 0.75;  // โหมดตะโกนเร่งโทนเสียงสูงเหมือนคนตะเบ็งเสียง
     utter.volume = 1.0;
 
     const voices = window.speechSynthesis.getVoices();
@@ -226,7 +95,6 @@ const Coach = (() => {
   }
 
   function clearCache() {
-    audioMemoryCache.clear();
     Object.keys(localStorage).forEach((k) => {
       if (k.startsWith("coach_v")) localStorage.removeItem(k);
     });
@@ -266,7 +134,13 @@ const Coach = (() => {
   }
 
   function buildSystemInstruction(coachMode, outLang) {
-    const modeRule = MODE_INSTRUCTIONS[coachMode] || MODE_INSTRUCTIONS.hybrid;
+    let modeRule = MODE_INSTRUCTIONS[coachMode] || MODE_INSTRUCTIONS.hybrid;
+    if (coachMode === "shout") {
+      const customStyle = document.getElementById("input-shout-style")?.value.trim();
+      if (customStyle) {
+        modeRule += `\nCUSTOM SHOUT DIRECTION FROM USER: ${customStyle}`;
+      }
+    }
     return [
       "You are a chess coach. Obey VERIFIED_FACTS strictly (100% computed by Stockfish & chess.js). NEVER invent captures, lost pieces, or blunders that contradict VERIFIED_FACTS.",
       modeRule,
@@ -334,7 +208,8 @@ pgn: ${f.pgn}`;
     }
 
     const coachMode = getCoachMode();
-    const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}_${triggerTag}_${coachMode}_${lang}`;
+    const customShout = coachMode === "shout" ? (document.getElementById("input-shout-style")?.value.trim() || "") : "";
+    const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}_${triggerTag}_${coachMode}_${customShout}_${lang}`;
     const cached = localStorage.getItem(cacheKey);
     const requestId = ++activeRequestId;
     const isAuto = triggerTag !== "MANUAL" && triggerTag !== "COUNTER_STRATEGY" && triggerTag !== "MANUAL_EXPLAIN";
@@ -377,7 +252,8 @@ pgn: ${f.pgn}`;
     }
 
     const coachMode = getCoachMode();
-    const cacheKey = `${CACHE_PREFIX}q_${fen}_${q}_${coachMode}_${lang}`;
+    const customShout = coachMode === "shout" ? (document.getElementById("input-shout-style")?.value.trim() || "") : "";
+    const cacheKey = `${CACHE_PREFIX}q_${fen}_${q}_${coachMode}_${customShout}_${lang}`;
     const cached = localStorage.getItem(cacheKey);
     const requestId = ++activeRequestId;
 
@@ -406,13 +282,9 @@ pgn: ${f.pgn}`;
     }
   }
 
-    document.addEventListener("change", (e) => {
+  document.addEventListener("change", (e) => {
     if (e.target && e.target.id === "select-coach-mode") {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
-      }
     }
   });
 
