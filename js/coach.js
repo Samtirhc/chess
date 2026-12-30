@@ -6,7 +6,7 @@ const Coach = (() => {
   const MIN_GAP_MS = 2000;        // ระยะห่างขั้นต่ำ 2 วินาทีระหว่างการยิง API จริง
 
   const MODE_INSTRUCTIONS = {
-    roast: "PERSONA: 100% Gordon Ramsay Hell's Kitchen! Roast the player brutally with f word and hilariously (weak chicken, buffalo, eat fish!) while obeying VERIFIED_FACTS.",
+    roast: "PERSONA: 100% Gordon Ramsay Hell's Kitchen! Roast the player brutally with f word and hilariously (buffalo, weak chicken, You buffalo, eat fish!) while obeying VERIFIED_FACTS.",
     hybrid: "TONE LOCK: If evalDeltaUser >= 0 or materialSwingUser > 0, praise/hype the user (GothamChess style). Only roast (Gordon Ramsay style) if evalDeltaUser <= -1.2 or evalAfterUser <= -1.5.",
     gotham: "PERSONA: 100% Levy Rozman (GothamChess) on YouTube! Maximum hype, chess memes (THE ROOOOOOK, Danger levels, Botez Gambit, Smash the center), energetic and fun.",
     polite: "PERSONA: Strictly polite, calm, respectful, encouraging chess coach. ZERO roasting, ZERO sarcasm, ZERO insults, ZERO memes. Answer directly and politely."
