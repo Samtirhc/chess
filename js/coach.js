@@ -156,7 +156,7 @@ const Coach = (() => {
       ? `CUSTOM DIRECTION: ${customStyle}. Energetic young male streamer screaming with intense emotion!`
       : "ENERGETIC YOUNG MALE STREAMER SCREAMING IN PURE SHOCK AND DISBELIEF like Levy Rozman (GothamChess), voice cracking at the end, fast-paced, frantic, laughing hysterically";
 
-    const directorPrompt = `[AUDIO DIRECTION: ${styleDirection}. Do NOT speak calmly. Yell every single word!]\n\n"${cleanText}"`;
+    const directorPrompt = `[AUDIO DIRECTION: ${styleDirection}. Maintain the EXACT same vocal timbre, pitch, and energetic streamer personality across both English and Thai. Do NOT switch to a formal Thai newsreader voice!]\n\n"${cleanText}"`;
 
     try {
       const res = await fetch(url, {
