@@ -85,7 +85,13 @@ const Coach = (() => {
     const ttsModel = "gemini-2.5-flash-preview-tts";
     const url = `https://${host}/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
 
-    const directorPrompt = `Screaming hysterically at the top of your lungs like Levy Rozman (GothamChess) reacting to a crazy chess move, high-energy, intense, breathless, yelling loudly: "${cleanText}"`;
+    // ดึงคำสั่งสไตล์การตะโกนที่ผู้ใช้พิมพ์เอง (ถ้าไม่ได้พิมพ์ จะใช้ค่าเริ่มต้นแบบแหกปากสุดขีด)
+    const customStyle = document.getElementById("input-shout-style")?.value.trim();
+    const styleDirection = customStyle
+      ? `CUSTOM DIRECTION: ${customStyle}. Also scream at maximum vocal intensity!`
+      : "SCREAMING AT THE ABSOLUTE TOP OF YOUR LUNGS, voice cracking from yelling so hard, frantic, breathless, pure panic and rage like Levy Rozman (GothamChess) losing his mind";
+
+    const directorPrompt = `[AUDIO DIRECTION: ${styleDirection}. Do NOT speak calmly. Yell every word with explosive volume and raw emotion!]\n\nScript to scream:\n"${cleanText}"`;
 
     try {
       const res = await fetch(url, {
@@ -103,6 +109,44 @@ const Coach = (() => {
           }
         })
       });
+
+      if (!res.ok) return false;
+      const data = await res.json();
+      const part = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+      if (!part?.data) return false;
+
+      const audioUrl = part.mimeType?.includes("wav")
+        ? `data:${part.mimeType};base64,${part.data}`
+        : pcmToWavUrl(part.data, 24000);
+
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+
+      currentAudio = new Audio(audioUrl);
+      currentAudio.volume = 1.0;
+
+      // เพิ่ม Gain Boost (เร่งเสียงให้ดังทะลุเพดานเหมือนตะโกนใส่ไมค์) ผ่าน Web Audio API
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const source = ctx.createMediaElementSource(currentAudio);
+        const gainNode = ctx.createGain();
+        gainNode.gain.value = 1.8; // เร่งความดังขึ้น 1.8 เท่า (ปรับเพิ่มเป็น 2.2 ได้ถ้าอยากให้ไมค์แตกขึ้น)
+        source.connect(gainNode);
+        gainNode.connect(ctx.destination);
+      } catch (audioErr) {
+        // หากเบราว์เซอร์บล็อก AudioContext จะเล่นเสียงปกติที่ volume 1.0 แทน
+      }
+
+      await currentAudio.play();
+      return true;
+    } catch (e) {
+      console.warn("Gemini TTS fallback to browser voice:", e);
+      return false;
+    }
+  }
 
       if (!res.ok) return false;
       const data = await res.json();
