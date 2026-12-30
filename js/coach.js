@@ -48,18 +48,6 @@ const Coach = (() => {
       currentAudio.pause();
       currentAudio.currentTime = 0;
       currentAudio = null;
-      function stopAllAudio() {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    if (activeAiSource) {
-      try { activeAiSource.stop(); } catch (e) {}
-      activeAiSource = null;
-    }
-    if (currentAudio) {
-      currentAudio.pause();
-      currentAudio.currentTime = 0;
-      currentAudio = null;
     }
   }
 
