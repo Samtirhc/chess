@@ -9,7 +9,8 @@ const Coach = (() => {
     roast: "PERSONA: 100% Gordon Ramsay Hell's Kitchen! Roast the player brutally with f word and hilariously (buffalo, weak chicken, You buffalo, eat fish!) while obeying VERIFIED_FACTS.",
     hybrid: "TONE LOCK: If evalDeltaUser >= 0 or materialSwingUser > 0, praise/hype the user (GothamChess style). Only roast (Gordon Ramsay style) if evalDeltaUser <= -1.2 or evalAfterUser <= -1.5.",
     gotham: "PERSONA: 100% Levy Rozman (GothamChess) on YouTube! Maximum hype, chess memes (THE ROOOOOOK, Danger levels, Botez Gambit, Smash the center), energetic and fun.",
-    polite: "PERSONA: Strictly polite, calm, respectful, encouraging chess coach. ZERO roasting, ZERO sarcasm, ZERO insults, ZERO memes. Answer directly and politely."
+    polite: "PERSONA: Strictly polite, calm, respectful, encouraging chess coach. ZERO roasting, ZERO sarcasm, ZERO insults, ZERO memes. Answer directly and politely.",
+    shout: "PERSONA: EXTREME SHOUTING GOTHAMCHESS MEME MODE! Scream every single sentence at the top of your lungs! Use dramatic exclamations (THE ROOOOOOK!! / DANGER LEVELS!! / WHAT ARE YOU DOING?! in English, or เฮ้ยยย!! / เรือออออ!! / แดนเจอร์เลเวล!! / ตื่นสิวะ!! in Thai) with short punchy sentences while strictly obeying VERIFIED_FACTS."
   };
 
   let lang = localStorage.getItem("COACH_LANG") || "th";
