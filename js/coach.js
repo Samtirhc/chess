@@ -6,7 +6,8 @@ const Coach = (() => {
   const MIN_GAP_MS = 1800;
 
   const MODE_INSTRUCTIONS = {
-    roast: "PERSONA: 100% Gordon Ramsay Hell's Kitchen! Roast the player brutally with f word and hilariously (you buffalo, weak chicken, buffalo, eat fish!) while obeying VERIFIED_FACTS.",
+    roast: "PERSONA: 100% Gordon Ramsay Hell's Kitchen! Roast the player brutally with f word and hi
+      lariously (you buffalo, weak chicken, buffalo, eat fish!) while obeying VERIFIED_FACTS.",
     hybrid: "TONE LOCK: If evalDeltaUser >= 0 or materialSwingUser > 0, praise/hype the user (GothamChess style). Only roast (Gordon Ramsay style) if evalDeltaUser <= -1.2 or evalAfterUser <= -1.5.",
     gotham: "PERSONA: 100% Levy Rozman (GothamChess) on YouTube! Maximum hype, chess memes (THE ROOOOOOK, Danger levels, Botez Gambit, Smash the center), energetic and fun.",
     polite: "PERSONA: Strictly polite, calm, respectful, encouraging chess coach. ZERO roasting, ZERO sarcasm, ZERO insults, ZERO memes. Answer directly and politely.",
@@ -94,43 +95,55 @@ const Coach = (() => {
     return "data:audio/wav;base64," + btoa(binary);
   }
 
-  let unlockedAudioEl = null;
+  let mobileAudioCtx = null;
+  let activeAiSource = null;
 
   function unlockMobileAudio() {
-    // 1. ปลดล็อก HTML5 Audio สำหรับเสียง AI
-    if (!unlockedAudioEl) {
-      unlockedAudioEl = new Audio();
-      unlockedAudioEl.setAttribute("playsinline", "true");
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!mobileAudioCtx) {
+      mobileAudioCtx = new AudioCtx();
     }
-    unlockedAudioEl.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
-    unlockedAudioEl.play().then(() => unlockedAudioEl.pause()).catch(() => {});
-
-    // 2. ปลดล็อกเสียงเบราว์เซอร์มือถือด้วย (เผื่อกรณี Fallback)
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const silentUtter = new SpeechSynthesisUtterance("");
-      window.speechSynthesis.speak(silentUtter);
+    if (mobileAudioCtx.state === "suspended") {
+      mobileAudioCtx.resume().catch(() => {});
     }
+    try {
+      const buf = mobileAudioCtx.createBuffer(1, 1, 22050);
+      const src = mobileAudioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(mobileAudioCtx.destination);
+      src.start(0);
+    } catch (e) {}
   }
 
-  function playAudioUrl(audioUrl) {
-    return new Promise((resolve) => {
-      stopAllAudio();
-      const audio = unlockedAudioEl || new Audio();
-      audio.setAttribute("playsinline", "true");
-      audio.src = audioUrl;
-      audio.volume = 1.0;
-      audio.playbackRate = 1.12;
-      currentAudio = audio;
+  async function playAudioUrl(audioUrl) {
+    stopAllAudio();
+    if (activeAiSource) {
+      try { activeAiSource.stop(); } catch (e) {}
+      activeAiSource = null;
+    }
 
-      audio.play()
-        .then(() => resolve(true))
-        .catch((err) => {
-          const sourceEl = document.getElementById("coach-source");
-          if (sourceEl) sourceEl.textContent = `Mobile Audio Err: ${err.name}`;
-          resolve(false);
-        });
-    });
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!mobileAudioCtx) mobileAudioCtx = new AudioCtx();
+      if (mobileAudioCtx.state === "suspended") await mobileAudioCtx.resume();
+
+      const res = await fetch(audioUrl);
+      const arrayBuffer = await res.arrayBuffer();
+      const audioBuffer = await mobileAudioCtx.decodeAudioData(arrayBuffer);
+
+      const source = mobileAudioCtx.createBufferSource();
+      source.buffer = audioBuffer;
+      source.playbackRate.value = 1.12;
+      source.connect(mobileAudioCtx.destination);
+      activeAiSource = source;
+      source.start(0);
+      return true;
+    } catch (err) {
+      const sourceEl = document.getElementById("coach-source");
+      if (sourceEl) sourceEl.textContent = `Mobile Ctx Err: ${err.name}`;
+      return false;
+    }
   }
 
   async function speakWithGeminiShout(cleanText) {
