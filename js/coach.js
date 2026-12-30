@@ -168,16 +168,12 @@ const Coach = (() => {
     const apiKey = getApiKey().trim();
     if (!apiKey) return false;
 
-    if (audioMemoryCache.has(audioCacheKey)) {
-      const cached = audioMemoryCache.get(audioCacheKey);
-      return await playPcmDirect(cached.pcm, cached.rate);
-    }
-
     const customStyle = document.getElementById("input-shout-style")?.value.trim() || "";
     const audioCacheKey = `${customStyle}::${cleanText}`;
 
     if (audioMemoryCache.has(audioCacheKey)) {
-      return await playAudioUrl(audioMemoryCache.get(audioCacheKey));
+      const cached = audioMemoryCache.get(audioCacheKey);
+      return await playPcmDirect(cached.pcm, cached.rate);
     }
 
     const sourceEl = document.getElementById("coach-source");
@@ -223,17 +219,18 @@ const Coach = (() => {
       const part = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
       if (!part?.data) return false;
 
-      // ดึง sampleRate จาก mimeType (เช่น audio/L16;codec=pcm;rate=24000)
       const rateMatch = part.mimeType?.match(/rate=(\d+)/);
       const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
 
-      const audioUrl = part.mimeType?.includes("wav")
-        ? `data:${part.mimeType};base64,${part.data}`
-        : pcmToWavUrl(part.data, sampleRate);
+      let pcmBase64 = part.data;
+      if (part.mimeType?.includes("wav")) {
+        const rawWav = atob(part.data);
+        pcmBase64 = btoa(rawWav.slice(44));
+      }
 
-      audioMemoryCache.set(audioCacheKey, audioUrl);
+      audioMemoryCache.set(audioCacheKey, { pcm: pcmBase64, rate: sampleRate });
       if (sourceEl) sourceEl.textContent = "Gemini AI Shout • Real Voice";
-      return await playAudioUrl(audioUrl);
+      return await playPcmDirect(pcmBase64, sampleRate);
     } catch (e) {
       console.warn("Gemini TTS Network Error:", e);
       if (sourceEl) sourceEl.textContent = "TTS Error • เสียงสำรอง";
