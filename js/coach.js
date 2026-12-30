@@ -226,9 +226,9 @@ const Coach = (() => {
     utter.volume = 1.0;
 
     const voices = window.speechSynthesis.getVoices();
-    const preferredVoice =
-      voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /Natural|Online|Neural|Niwat|Premwadee|Guy|Aria/i.test(v.name)) ||
-      voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /male|man|david|mark|guy|pattara/i.test(v.name));
+    const preferredVoice =    const preferredVoice =
+      voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /Niwat|Pattara|Guy|David|Mark|Daniel|Christopher|Eric/i.test(v.name)) ||
+      voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /male|man/i.test(v.name));
     if (preferredVoice) utter.voice = preferredVoice;
     window.speechSynthesis.speak(utter);
   }
