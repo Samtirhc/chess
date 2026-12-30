@@ -451,6 +451,10 @@ pgn: ${f.pgn}`;
     }
   }
 
+    document.addEventListener("touchstart", () => {
+    if (voiceEnabled) unlockMobileAudio();
+  }, { once: true, passive: true });
+
   document.addEventListener("change", (e) => {
     if (e.target && e.target.id === "select-coach-mode") {
       stopAllAudio();
