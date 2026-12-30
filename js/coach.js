@@ -91,7 +91,7 @@ const Coach = (() => {
       stopAllAudio();
       const audio = new Audio(audioUrl);
       audio.volume = 1.0;
-      audio.playbackRate = 1.06;
+      audio.playbackRate = 1.12;
       currentAudio = audio;
 
       audio.play()
@@ -123,8 +123,8 @@ const Coach = (() => {
     const url = proto + [host, "v1beta", "models", `${ttsModel}:generateContent?key=${apiKey}`].join("/");
 
     const styleDirection = customStyle
-      ? `CUSTOM DIRECTION: ${customStyle}. Scream loudly with intense emotion!`
-      : "SCREAMING HYSTERICALLY AT THE TOP OF YOUR LUNGS like Levy Rozman (GothamChess) losing his mind, voice cracking from yelling so hard, frantic and breathless";
+      ? `CUSTOM DIRECTION: ${customStyle}. Energetic young male streamer screaming with intense emotion!`
+      : "ENERGETIC YOUNG MALE STREAMER SCREAMING IN PURE SHOCK AND DISBELIEF like Levy Rozman (GothamChess), voice cracking at the end, fast-paced, frantic, laughing hysterically";
 
     const directorPrompt = `[AUDIO DIRECTION: ${styleDirection}. Do NOT speak calmly. Yell every single word!]\n\n"${cleanText}"`;
 
@@ -138,7 +138,7 @@ const Coach = (() => {
             responseModalities: ["AUDIO"],
             speechConfig: {
               voiceConfig: {
-                prebuiltVoiceConfig: { voiceName: "Fenrir" }
+                prebuiltVoiceConfig: { voiceName: "Puck" }
               }
             }
           }
