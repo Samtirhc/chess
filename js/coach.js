@@ -256,17 +256,6 @@ const Coach = (() => {
     }
   }
 
-      audioMemoryCache.set(audioCacheKey, { pcm: pcmBase64, rate: sampleRate });
-      if (sourceEl) sourceEl.textContent = "Gemini AI Shout • Real Voice";
-      return await playPcmDirect(pcmBase64, sampleRate);
-      
-    } catch (e) {
-      console.warn("Gemini TTS Network Error:", e);
-      if (sourceEl) sourceEl.textContent = "TTS Error • เสียงสำรอง";
-      return false;
-    }
-  }
-
   async function speak(text) {
     if (!voiceEnabled || !text) return;
     const cleanText = text.replace(/[*#`]/g, "").trim();
