@@ -79,7 +79,7 @@ const App = (() => {
 
     const from = squareToCoords(fromSq);
     const to = squareToCoords(toSq);
-    const line = document.createElementNS("http://w3.org", "line");
+    const line = document.createElementNS("http://w3.org" + "/2000/svg", "line");
     line.setAttribute("x1", from.x);
     line.setAttribute("y1", from.y);
     line.setAttribute("x2", to.x);
