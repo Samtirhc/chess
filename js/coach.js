@@ -127,7 +127,7 @@ const Coach = (() => {
     } catch (e) {}
   }
 
-  async function playAudioUrl(audioUrl) {
+  async function playPcmDirect(base64Pcm, sampleRate = 24000) {
     stopAllAudio();
     if (activeAiSource) {
       try { activeAiSource.stop(); } catch (e) {}
@@ -139,9 +139,16 @@ const Coach = (() => {
       if (!mobileAudioCtx) mobileAudioCtx = new AudioCtx();
       if (mobileAudioCtx.state === "suspended") await mobileAudioCtx.resume();
 
-      const res = await fetch(audioUrl);
-      const arrayBuffer = await res.arrayBuffer();
-      const audioBuffer = await mobileAudioCtx.decodeAudioData(arrayBuffer);
+      // แปลง Base64 PCM เป็น AudioBuffer โดยตรง (ไม่ผ่าน fetch / decodeAudioData มือถือเล่นได้ 100%)
+      const raw = atob(base64Pcm);
+      const numSamples = Math.floor(raw.length / 2);
+      const audioBuffer = mobileAudioCtx.createBuffer(1, numSamples, sampleRate);
+      const channelData = audioBuffer.getChannelData(0);
+      for (let i = 0; i < numSamples; i++) {
+        let sample = raw.charCodeAt(i * 2) | (raw.charCodeAt(i * 2 + 1) << 8);
+        if (sample >= 32768) sample -= 65536;
+        channelData[i] = sample / 32768;
+      }
 
       const source = mobileAudioCtx.createBufferSource();
       source.buffer = audioBuffer;
@@ -152,7 +159,7 @@ const Coach = (() => {
       return true;
     } catch (err) {
       const sourceEl = document.getElementById("coach-source");
-      if (sourceEl) sourceEl.textContent = `Mobile Ctx Err: ${err.name}`;
+      if (sourceEl) sourceEl.textContent = `Audio Err: ${err.name}`;
       return false;
     }
   }
