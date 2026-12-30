@@ -64,10 +64,11 @@ const Coach = (() => {
 
   function pcmToWavUrl(base64Pcm, sampleRate = 24000) {
     const raw = atob(base64Pcm);
-    const buffer = new ArrayBuffer(44 + raw.length);
-    const view = new DataView(buffer);
+    const totalLen = 44 + raw.length;
+    const bytes = new Uint8Array(totalLen);
+    const view = new DataView(bytes.buffer);
     const writeStr = (offset, str) => {
-      for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      for (let i = 0; i < str.length; i++) bytes[offset + i] = str.charCodeAt(i);
     };
     writeStr(0, "RIFF");
     view.setUint32(4, 36 + raw.length, true);
@@ -82,21 +83,34 @@ const Coach = (() => {
     view.setUint16(34, 16, true);
     writeStr(36, "data");
     view.setUint32(40, raw.length, true);
-    for (let i = 0; i < raw.length; i++) view.setUint8(44 + i, raw.charCodeAt(i));
-    return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
+    for (let i = 0; i < raw.length; i++) bytes[44 + i] = raw.charCodeAt(i);
+
+    // แปลงเป็น Data URL Base64 (มือถือ iOS Safari & Android Chrome เล่นได้ 100% ไม่ติดปัญหา Blob)
+    let binary = "";
+    const chunk = 8192;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return "data:audio/wav;base64," + btoa(binary);
   }
 
-    let unlockedAudioEl = null;
+  let unlockedAudioEl = null;
 
-  // ปลดล็อกสิทธิ์การเล่นเสียงบน iOS/Android ทันทีที่นิ้วแตะหน้าจอ
   function unlockMobileAudio() {
+    // 1. ปลดล็อก HTML5 Audio สำหรับเสียง AI
     if (!unlockedAudioEl) {
       unlockedAudioEl = new Audio();
       unlockedAudioEl.setAttribute("playsinline", "true");
     }
-    // เล่นเสียงเงียบสั้นๆ เพื่อขอสิทธิ์จากเบราว์เซอร์มือถือทันทีตอนนิ้วแตะ
     unlockedAudioEl.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
     unlockedAudioEl.play().then(() => unlockedAudioEl.pause()).catch(() => {});
+
+    // 2. ปลดล็อกเสียงเบราว์เซอร์มือถือด้วย (เผื่อกรณี Fallback)
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const silentUtter = new SpeechSynthesisUtterance("");
+      window.speechSynthesis.speak(silentUtter);
+    }
   }
 
   function playAudioUrl(audioUrl) {
@@ -112,7 +126,8 @@ const Coach = (() => {
       audio.play()
         .then(() => resolve(true))
         .catch((err) => {
-          console.warn("Mobile audio blocked:", err);
+          const sourceEl = document.getElementById("coach-source");
+          if (sourceEl) sourceEl.textContent = `Mobile Audio Err: ${err.name}`;
           resolve(false);
         });
     });
