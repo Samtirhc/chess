@@ -156,7 +156,7 @@ pgn: ${f.pgn}`;
   async function callGemini(systemText, userText) {
     const apiKey = getApiKey();
     const model = getModel();
-    const url = "https://googleapis.com" + `/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    const url = "https://generativelanguage" + ".googleapis.com" + `/v1beta/models/${model}:generateContent?key=${apiKey}`;
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
