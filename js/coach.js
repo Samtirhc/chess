@@ -1,12 +1,12 @@
 // Hybrid Coach: Local JSON Book (0 Tokens) -> On-Demand Gemini API + localStorage Cache
 const Coach = (() => {
   const CACHE_PREFIX = "coach_v4_";
-  const AUTO_DELAY_MS = 2500;     // ดีเลย์ 2.5 วินาทีสำหรับ Auto-Coach
-  const MANUAL_DELAY_MS = 500;    // ดีเลย์ 0.5 วินาทีตอนกดเอง กันกดซ้ำรัว ๆ
-  const MIN_GAP_MS = 2000;        // ระยะห่างขั้นต่ำ 2 วินาทีระหว่างการยิง API จริง
+  const AUTO_DELAY_MS = 2500;
+  const MANUAL_DELAY_MS = 500;
+  const MIN_GAP_MS = 2000;
 
   const MODE_INSTRUCTIONS = {
-    roast: "PERSONA: 100% Gordon Ramsay Hell's Kitchen! Roast the player brutally with f word and hilariously (buffalo, weak chicken, You buffalo, eat fish!) while obeying VERIFIED_FACTS.",
+    roast: "PERSONA: 100% Gordon Ramsay Hell's Kitchen! Roast the player brutally and hilariously (raw chicken, donkey, wake up!) while obeying VERIFIED_FACTS.",
     hybrid: "TONE LOCK: If evalDeltaUser >= 0 or materialSwingUser > 0, praise/hype the user (GothamChess style). Only roast (Gordon Ramsay style) if evalDeltaUser <= -1.2 or evalAfterUser <= -1.5.",
     gotham: "PERSONA: 100% Levy Rozman (GothamChess) on YouTube! Maximum hype, chess memes (THE ROOOOOOK, Danger levels, Botez Gambit, Smash the center), energetic and fun.",
     polite: "PERSONA: Strictly polite, calm, respectful, encouraging chess coach. ZERO roasting, ZERO sarcasm, ZERO insults, ZERO memes. Answer directly and politely.",
@@ -17,6 +17,9 @@ const Coach = (() => {
   let voiceEnabled = localStorage.getItem("COACH_VOICE") !== "false";
   let lastApiCallTime = 0;
   let activeRequestId = 0;
+  let currentAudio = null;
+  let sharedAudioCtx = null;
+  const audioMemoryCache = new Map();
 
   function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
@@ -45,13 +48,15 @@ const Coach = (() => {
   function toggleVoice() {
     voiceEnabled = !voiceEnabled;
     localStorage.setItem("COACH_VOICE", voiceEnabled);
-    if (!voiceEnabled && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
+    if (!voiceEnabled) {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
     }
     return voiceEnabled;
   }
-
-    let currentAudio = null;
 
   function pcmToWavUrl(base64Pcm, sampleRate = 24000) {
     const raw = atob(base64Pcm);
@@ -76,10 +81,6 @@ const Coach = (() => {
     for (let i = 0; i < raw.length; i++) view.setUint8(44 + i, raw.charCodeAt(i));
     return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
   }
-
-  let currentAudio = null;
-  let sharedAudioCtx = null;
-  const audioMemoryCache = new Map();
 
   function playBoostedAudio(audioUrl) {
     return new Promise((resolve) => {
@@ -124,9 +125,10 @@ const Coach = (() => {
       return await playBoostedAudio(audioMemoryCache.get(audioCacheKey));
     }
 
+    const proto = "https" + "://";
     const host = ["generativelanguage", "googleapis", "com"].join(".");
     const ttsModel = "gemini-2.5-flash-preview-tts";
-    const url = `https://${host}/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
+    const url = proto + host + `/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
 
     const styleDirection = customStyle
       ? `CUSTOM DIRECTION: ${customStyle}. Also scream at maximum vocal intensity!`
@@ -178,24 +180,25 @@ const Coach = (() => {
       currentAudio = null;
     }
 
-    // ถ้าอยู่ในโหมดตะโกน (shout) -> ใช้เสียง AI ตะโกนจริงของ Gemini
     if (getCoachMode() === "shout") {
       const played = await speakWithGeminiShout(cleanText);
       if (played) return;
     }
 
-    // โหมดปกติ (หรือกรณี Fallback) ใช้เสียงของเบราว์เซอร์
     if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.resume();
     const utter = new SpeechSynthesisUtterance(cleanText);
     utter.lang = lang === "en" ? "en-US" : "th-TH";
-    utter.rate = 1.02;
-    utter.pitch = 0.75;
+    const isShout = getCoachMode() === "shout";
+    utter.rate = isShout ? 1.25 : 1.02;
+    utter.pitch = isShout ? 1.25 : 0.75;
+    utter.volume = 1.0;
+
     const voices = window.speechSynthesis.getVoices();
     const maleVoice = voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /male|man|david|mark|guy|pattara/i.test(v.name));
     if (maleVoice) utter.voice = maleVoice;
     window.speechSynthesis.speak(utter);
   }
-
 
   function getLang() {
     return lang;
@@ -212,7 +215,7 @@ const Coach = (() => {
   }
 
   function getModel() {
-    return localStorage.getItem("GEMINI_MODEL") || "gemini-3.1-flash-lite";
+    return localStorage.getItem("GEMINI_MODEL") || "gemini-2.5-flash";
   }
 
   function saveSettings(apiKey, model) {
@@ -221,6 +224,7 @@ const Coach = (() => {
   }
 
   function clearCache() {
+    audioMemoryCache.clear();
     Object.keys(localStorage).forEach((k) => {
       if (k.startsWith("coach_v")) localStorage.removeItem(k);
     });
@@ -293,7 +297,6 @@ pgn: ${f.pgn}`;
     const host = ["generativelanguage", "googleapis", "com"].join(".");
     const url = proto + host + `/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
-     
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -313,7 +316,6 @@ pgn: ${f.pgn}`;
       model
     };
   }
-
 
   async function explainWithGemini(fen, lastMoveSan, evalScore, bestMove = "", facts = null, triggerTag = "MANUAL") {
     if (!getApiKey()) {
