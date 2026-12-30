@@ -168,6 +168,11 @@ const Coach = (() => {
     const apiKey = getApiKey().trim();
     if (!apiKey) return false;
 
+    if (audioMemoryCache.has(audioCacheKey)) {
+      const cached = audioMemoryCache.get(audioCacheKey);
+      return await playPcmDirect(cached.pcm, cached.rate);
+    }
+
     const customStyle = document.getElementById("input-shout-style")?.value.trim() || "";
     const audioCacheKey = `${customStyle}::${cleanText}`;
 
