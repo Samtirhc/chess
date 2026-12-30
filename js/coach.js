@@ -120,9 +120,7 @@ const Coach = (() => {
     const proto = "https" + "://";
     const host = ["generativelanguage", "googleapis", "com"].join(".");
     const ttsModel = "gemini-2.5-flash-preview-tts";
-    const baseUrl = "https://googleapis.com";
-    const url = baseUrl + "gemini-2.5-flash-preview-tts:generateContent?key=" + encodeURIComponent(apiKey);
-
+    const url = proto + [host, "v1beta", "models", `${ttsModel}:generateContent?key=${apiKey}`].join("/");
 
     const styleDirection = customStyle
       ? `CUSTOM DIRECTION: ${customStyle}. Scream loudly with intense emotion!`
@@ -306,9 +304,7 @@ pgn: ${f.pgn}`;
     const model = getModel().trim();
     const proto = "https" + "://";
     const host = ["generativelanguage", "googleapis", "com"].join(".");
-    const baseUrl = "https://googleapis.com";
-    const url = baseUrl + model + ":generateContent?key=" + encodeURIComponent(apiKey);
-
+    const url = proto + [host, "v1beta", "models", `${model}:generateContent?key=${apiKey}`].join("/");
 
     const res = await fetch(url, {
       method: "POST",
