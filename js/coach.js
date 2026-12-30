@@ -1,9 +1,16 @@
 // Hybrid Coach: Local JSON Book (0 Tokens) -> On-Demand Gemini API + localStorage Cache
 const Coach = (() => {
   const CACHE_PREFIX = "coach_v3_";
-  const AUTO_DELAY_MS = 650;      // ดีเลย์สำหรับ Auto-Coach (รอให้กระดาน/eval นิ่ง)
-  const MANUAL_DELAY_MS = 150;    // ดีเลย์สั้น ๆ กันกดซ้ำรัว ๆ
-  const MIN_GAP_MS = 1200;        // ระยะห่างขั้นต่ำระหว่างการยิง API จริง
+  const AUTO_DELAY_MS = 2500;     // ดีเลย์ 2.5 วินาทีสำหรับ Auto-Coach (รอให้กระดาน/eval นิ่งและเห็นจังหวะชัด)
+  const MANUAL_DELAY_MS = 500;    // ดีเลย์ 0.5 วินาทีตอนกดเอง กันกดซ้ำรัว ๆ
+  const MIN_GAP_MS = 2000;        // ระยะห่างขั้นต่ำ 2 วินาทีระหว่างการยิง API จริง
+
+  const MODE_INSTRUCTIONS = {
+    roast: "PERSONA: 100% Gordon Ramsay Hell's Kitchen! Roast the player brutally and hilariously (raw chicken, donkey, wake up!) while still obeying VERIFIED_FACTS.",
+    hybrid: "TONE LOCK: If evalDeltaUser >= 0 or materialSwingUser > 0, praise/hype the user (GothamChess style). Only roast (Gordon Ramsay style) if evalDeltaUser <= -1.2 or evalAfterUser <= -1.5.",
+    gotham: "PERSONA: 100% Levy Rozman (GothamChess) on YouTube! Maximum hype, chess memes (THE ROOOOOOK, Danger levels, Botez Gambit, Smash the center), energetic and fun.",
+    polite: "PERSONA: Polite, calm, encouraging classic chess coach. Zero roasting. Clearly explain pros, cons, and the next plan."
+  };
 
   let lang = localStorage.getItem("COACH_LANG") || "th";
   let voiceEnabled = localStorage.getItem("COACH_VOICE") !== "false";
@@ -14,17 +21,19 @@ const Coach = (() => {
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
-  async function waitForApiSlot(delayMs, requestId) {
+  async function waitForApiSlot(delayMs, requestId, skipRateGap = false) {
     if (delayMs > 0) await sleep(delayMs);
     if (requestId !== activeRequestId) return false; // มีคำขอใหม่เข้ามาแทนแล้ว
 
-    const now = Date.now();
-    const elapsed = now - lastApiCallTime;
-    if (elapsed < MIN_GAP_MS) {
-      await sleep(MIN_GAP_MS - elapsed);
-      if (requestId !== activeRequestId) return false;
+    if (!skipRateGap) {
+      const now = Date.now();
+      const elapsed = now - lastApiCallTime;
+      if (elapsed < MIN_GAP_MS) {
+        await sleep(MIN_GAP_MS - elapsed);
+        if (requestId !== activeRequestId) return false;
+      }
+      lastApiCallTime = Date.now();
     }
-    lastApiCallTime = Date.now();
     return true;
   }
 
@@ -113,8 +122,15 @@ const Coach = (() => {
     }
   }
 
-  function buildVerifiedBlock(f, bestMove) {
-    if (!f) return bestMove ? `Best Move: ${bestMove}` : "";
+  function getCoachMode() {
+    return document.getElementById("select-coach-mode")?.value || "hybrid";
+  }
+
+  function buildVerifiedBlock(f, bestMove, evalScore) {
+    if (!f) {
+      const evalLine = typeof evalScore === "number" ? `evalScore: ${evalScore}` : "";
+      return [bestMove ? `Best Move: ${bestMove}` : "", evalLine].filter(Boolean).join("\n");
+    }
     return `factSentence: ${f.factSentence}
 netTradeOutcome: ${f.destinationSquareStatus?.netTradeOutcome}
 materialBeforeUser -> materialAfterUser: ${f.materialBeforeUser} -> ${f.materialAfterUser} (swing: ${f.materialSwingUser})
@@ -142,34 +158,29 @@ pgn: ${f.pgn}`;
       return;
     }
 
-    const coachMode = document.getElementById("select-coach-mode")?.value || "hybrid";
+    const coachMode = getCoachMode();
     const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}_${triggerTag}_${coachMode}_${lang}`;
     const cached = localStorage.getItem(cacheKey);
+    const requestId = ++activeRequestId;
+    const isAuto = triggerTag !== "MANUAL";
+
+    renderCoach(lang === "en" ? "Coach is analyzing..." : "โค้ชกำลังวิเคราะห์ตาเดิน...", "", triggerTag, "Gemini API", "...");
+
+    const slotReady = await waitForApiSlot(isAuto ? AUTO_DELAY_MS : MANUAL_DELAY_MS, requestId, Boolean(cached));
+    if (!slotReady) return;
+
     if (cached) {
       renderCoach(cached, "", triggerTag, "Gemini Cache • 0 Tokens", "☺");
       return;
     }
 
-    const requestId = ++activeRequestId;
-    const isAuto = triggerTag !== "MANUAL";
-    renderCoach(lang === "en" ? "Coach is analyzing..." : "โค้ชกำลังวิเคราะห์ตาเดิน...", "", triggerTag, "Gemini API", "...");
-
-    const slotReady = await waitForApiSlot(isAuto ? AUTO_DELAY_MS : MANUAL_DELAY_MS, requestId);
-    if (!slotReady) return;
-
-    const verifiedBlock = buildVerifiedBlock(facts, bestMove);
+    const verifiedBlock = buildVerifiedBlock(facts, bestMove, evalScore);
     const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
-    const modeInstructions = {
-      roast: "PERSONA: 100% Gordon Ramsay Hell's Kitchen! Roast the player brutally and hilariously (raw chicken, donkey, wake up!) while still obeying VERIFIED_FACTS.",
-      hybrid: "TONE LOCK: If evalDeltaUser >= 0 or materialSwingUser > 0, praise/hype the user (GothamChess style). Only roast (Gordon Ramsay style) if evalDeltaUser <= -1.2 or evalAfterUser <= -1.5.",
-      gotham: "PERSONA: 100% Levy Rozman (GothamChess) on YouTube! Maximum hype, chess memes (THE ROOOOOOK, Danger levels, Botez Gambit, Smash the center), energetic and fun.",
-      polite: "PERSONA: Polite, calm, encouraging classic chess coach. Zero roasting. Clearly explain pros, cons, and the next plan."
-    };
     const prompt = `VERIFIED_FACTS:
 ${verifiedBlock}
 
 CRITICAL GROUNDING RULE: VERIFIED_FACTS is 100% computed by Stockfish & chess.js. You MUST obey factSentence and netTradeOutcome strictly. NEVER invent captures, lost pieces, or blunders that contradict VERIFIED_FACTS. Do NOT re-calculate captures from the FEN string.
-${modeInstructions[coachMode] || modeInstructions.hybrid}
+${MODE_INSTRUCTIONS[coachMode] || MODE_INSTRUCTIONS.hybrid}
 SILENT FACT CHECK: Before writing your reply, verify that every piece name, square, and capture you mention matches VERIFIED_FACTS.
 Respond ONLY in ${outLang}, 2-3 punchy sentences. NO markdown, NO asterisks (*), NO hashtags (#).
 Trigger: ${triggerTag}
@@ -219,25 +230,29 @@ FEN (reference only): ${fen}`;
       return;
     }
 
-    const cacheKey = `${CACHE_PREFIX}q_${fen}_${q}_${lang}`;
+    const coachMode = getCoachMode();
+    const cacheKey = `${CACHE_PREFIX}q_${fen}_${q}_${coachMode}_${lang}`;
     const cached = localStorage.getItem(cacheKey);
+    const requestId = ++activeRequestId;
+
+    renderCoach(lang === "en" ? "Coach is thinking..." : "โค้ชกำลังคิดคำตอบ...", "", "Thinking...", "Gemini API", "...");
+
+    const slotReady = await waitForApiSlot(MANUAL_DELAY_MS, requestId, Boolean(cached));
+    if (!slotReady) return;
+
     if (cached) {
       renderCoach(cached, "", "AI Cached", "Gemini Cache • 0 Tokens", "☺");
       return;
     }
 
-    const requestId = ++activeRequestId;
-    renderCoach(lang === "en" ? "Coach is thinking..." : "โค้ชกำลังคิดคำตอบ...", "", "Thinking...", "Gemini API", "...");
-
-    const slotReady = await waitForApiSlot(MANUAL_DELAY_MS, requestId);
-    if (!slotReady) return;
-
-    const verifiedBlock = buildVerifiedBlock(telemetry, bestMove);
+    const verifiedBlock = buildVerifiedBlock(telemetry, bestMove, evalScore);
     const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
     const prompt = `VERIFIED_FACTS:
 ${verifiedBlock}
 
-CRITICAL GROUNDING RULE: Obey VERIFIED_FACTS strictly. Respond in ${outLang} in 2-3 punchy sentences (GothamChess x Gordon Ramsay style). NO markdown, NO asterisks (*).
+CRITICAL GROUNDING RULE: Obey VERIFIED_FACTS strictly.
+${MODE_INSTRUCTIONS[coachMode] || MODE_INSTRUCTIONS.hybrid}
+Respond ONLY in ${outLang} in 2-3 punchy sentences. NO markdown, NO asterisks (*), NO hashtags (#).
 Question: "${q}"
 FEN (reference only): ${fen}`;
 
