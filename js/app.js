@@ -79,13 +79,15 @@ const App = (() => {
 
     const from = squareToCoords(fromSq);
     const to = squareToCoords(toSq);
-    const line = document.createElementNS("http://" + "www.w3.org" + "/2000/svg", "line");
+    const ns = svg.namespaceURI || ["http:/", "www.w3.org", "2000", "svg"].join("/");
+    const line = document.createElementNS(ns, "line");
+
     line.setAttribute("x1", from.x);
     line.setAttribute("y1", from.y);
     line.setAttribute("x2", to.x);
     line.setAttribute("y2", to.y);
-    line.setAttribute("stroke", isDashed ? "#a0a4a8" : "#ffffff");
-    line.setAttribute("stroke-width", "1.8");
+    line.setAttribute("stroke", isDashed ? "#f59e0b" : "#10b981");
+    line.setAttribute("stroke-width", "2.2");
     line.setAttribute("stroke-linecap", "round");
     if (isDashed) line.setAttribute("stroke-dasharray", "3 2");
     line.setAttribute("marker-end", isDashed ? "url(#arrowhead-dashed)" : "url(#arrowhead-solid)");
