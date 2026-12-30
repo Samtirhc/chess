@@ -156,7 +156,7 @@ pgn: ${f.pgn}`;
   async function callGemini(systemText, userText) {
     const apiKey = getApiKey();
     const model = getModel();
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    const url = `https://googleapis.com{model}:generateContent?key=${apiKey}`;
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -195,7 +195,7 @@ pgn: ${f.pgn}`;
     const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}_${triggerTag}_${coachMode}_${lang}`;
     const cached = localStorage.getItem(cacheKey);
     const requestId = ++activeRequestId;
-    const isAuto = triggerTag !== "MANUAL";
+    const isAuto = triggerTag !== "MANUAL" && triggerTag !== "COUNTER_STRATEGY" && triggerTag !== "MANUAL_EXPLAIN";
 
     renderCoach(lang === "en" ? "Coach is analyzing..." : "โค้ชกำลังวิเคราะห์ตาเดิน...", "", triggerTag, "Gemini API", "...");
 
@@ -209,7 +209,10 @@ pgn: ${f.pgn}`;
 
     const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
     const systemText = buildSystemInstruction(coachMode, outLang);
-    const userText = `VERIFIED_FACTS:\n${buildVerifiedBlock(facts, bestMove, evalScore)}\nTrigger: ${triggerTag}\nFEN (reference only): ${fen}`;
+    const extraTask = triggerTag === "COUNTER_STRATEGY"
+      ? "\nTASK: The opponent just simulated this move in a preview sandbox. Strictly obey VERIFIED_FACTS, explain why the opponent's move is dangerous or weak, and state the exact Best Move counter-reply and follow-up plan for the User."
+      : "";
+    const userText = `VERIFIED_FACTS:\n${buildVerifiedBlock(facts, bestMove, evalScore)}\nTrigger: ${triggerTag}${extraTask}\nFEN (reference only): ${fen}`;
 
     try {
       const { text, model } = await callGemini(systemText, userText);
