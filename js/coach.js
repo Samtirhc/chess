@@ -91,26 +91,15 @@ const Coach = (() => {
 
       const audio = new Audio(audioUrl);
       audio.volume = 1.0;
+      audio.playbackRate = 1.08; // เร่งจังหวะให้ดุดันขึ้นเล็กน้อย
       currentAudio = audio;
-
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!sharedAudioCtx) {
-          sharedAudioCtx = new AudioCtx();
-        }
-        if (sharedAudioCtx.state === "suspended") {
-          sharedAudioCtx.resume();
-        }
-        const source = sharedAudioCtx.createMediaElementSource(audio);
-        const gainNode = sharedAudioCtx.createGain();
-        gainNode.gain.value = 1.8;
-        source.connect(gainNode);
-        gainNode.connect(sharedAudioCtx.destination);
-      } catch (e) {}
 
       audio.play()
         .then(() => resolve(true))
-        .catch(() => resolve(false));
+        .catch((err) => {
+          console.warn("Audio play blocked:", err);
+          resolve(false);
+        });
     });
   }
 
@@ -125,16 +114,19 @@ const Coach = (() => {
       return await playBoostedAudio(audioMemoryCache.get(audioCacheKey));
     }
 
+    const sourceEl = document.getElementById("coach-source");
+    if (sourceEl) sourceEl.textContent = "กำลังสร้างเสียงตะโกน AI...";
+
     const proto = "https" + "://";
     const host = ["generativelanguage", "googleapis", "com"].join(".");
     const ttsModel = "gemini-2.5-flash-preview-tts";
     const url = proto + host + `/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
 
     const styleDirection = customStyle
-      ? `CUSTOM DIRECTION: ${customStyle}. Also scream at maximum vocal intensity!`
-      : "SCREAMING AT THE ABSOLUTE TOP OF YOUR LUNGS, voice cracking from yelling so hard, frantic, breathless, pure panic and rage like Levy Rozman (GothamChess) losing his mind";
+      ? `CUSTOM DIRECTION: ${customStyle}. Scream fast and loud!`
+      : "SCREAMING FAST AND LOUD AT THE TOP OF YOUR LUNGS like GothamChess losing his mind";
 
-    const directorPrompt = `[AUDIO DIRECTION: ${styleDirection}. Do NOT speak calmly. Yell every word with explosive volume and raw emotion!]\n\nScript to scream:\n"${cleanText}"`;
+    const directorPrompt = `[AUDIO DIRECTION: ${styleDirection}]\n"${cleanText}"`;
 
     try {
       const res = await fetch(url, {
@@ -153,11 +145,19 @@ const Coach = (() => {
         })
       });
 
-      if (!res.ok) return false;
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        const msg = errData?.error?.message || `HTTP ${res.status}`;
+        console.warn("Gemini TTS Error:", msg);
+        if (sourceEl) sourceEl.textContent = `TTS Error (${res.status}) • ใช้เสียงสำรอง`;
+        return false;
+      }
+
       const data = await res.json();
       const part = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
       if (!part?.data) return false;
 
+      if (sourceEl) sourceEl.textContent = "Gemini AI Shout • Loud";
       const audioUrl = part.mimeType?.includes("wav")
         ? `data:${part.mimeType};base64,${part.data}`
         : pcmToWavUrl(part.data, 24000);
@@ -165,7 +165,8 @@ const Coach = (() => {
       audioMemoryCache.set(audioCacheKey, audioUrl);
       return await playBoostedAudio(audioUrl);
     } catch (e) {
-      console.warn("Gemini TTS fallback to browser voice:", e);
+      console.warn("Gemini TTS Error:", e);
+      if (sourceEl) sourceEl.textContent = "TTS Network Error • ใช้เสียงสำรอง";
       return false;
     }
   }
@@ -180,20 +181,19 @@ const Coach = (() => {
       currentAudio = null;
     }
 
-    if (getCoachMode() === "shout") {
+    const isShout = getCoachMode() === "shout";
+    if (isShout) {
       const played = await speakWithGeminiShout(cleanText);
-      if (!played) {
-        console.warn("ไม่สามารถเล่นเสียง AI ตะโกนได้ (กรุณาเช็ก Console หรือโควตา API)");
-      }
-      return;
+      if (played) return;
     }
 
+    // Fallback: หาก TTS ติดโควตาหรือบล็อก ให้ใช้เสียงพูดความเร็วสูงแทน (ไม่เงียบหาย)
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.resume();
     const utter = new SpeechSynthesisUtterance(cleanText);
     utter.lang = lang === "en" ? "en-US" : "th-TH";
-    utter.rate = 1.02;
-    utter.pitch = 0.75;
+    utter.rate = isShout ? 1.3 : 1.02;
+    utter.pitch = isShout ? 1.3 : 0.75;
     utter.volume = 1.0;
 
     const voices = window.speechSynthesis.getVoices();
@@ -201,7 +201,6 @@ const Coach = (() => {
     if (maleVoice) utter.voice = maleVoice;
     window.speechSynthesis.speak(utter);
   }
-
 
   function getLang() {
     return lang;
