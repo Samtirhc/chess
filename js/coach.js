@@ -86,6 +86,19 @@ const Coach = (() => {
     return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
   }
 
+    let unlockedAudioEl = null;
+
+  // ปลดล็อกสิทธิ์การเล่นเสียงบน iOS/Android ทันทีที่นิ้วแตะหน้าจอ
+  function unlockMobileAudio() {
+    if (!unlockedAudioEl) {
+      unlockedAudioEl = new Audio();
+      unlockedAudioEl.setAttribute("playsinline", "true");
+    }
+    // เล่นเสียงเงียบสั้นๆ เพื่อขอสิทธิ์จากเบราว์เซอร์มือถือทันทีตอนนิ้วแตะ
+    unlockedAudioEl.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+    unlockedAudioEl.play().then(() => unlockedAudioEl.pause()).catch(() => {});
+  }
+
   function playAudioUrl(audioUrl) {
     return new Promise((resolve) => {
       stopAllAudio();
