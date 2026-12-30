@@ -404,5 +404,15 @@ pgn: ${f.pgn}`;
     }
   }
 
+    document.addEventListener("change", (e) => {
+    if (e.target && e.target.id === "select-coach-mode") {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+    }
+  });
+
   return { getLang, toggleLang, isVoiceEnabled, toggleVoice, getApiKey, getModel, saveSettings, clearCache, renderCoach, explainWithGemini, askCoach };
 })();
