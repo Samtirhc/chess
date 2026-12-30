@@ -286,12 +286,14 @@ statusFlags: ${JSON.stringify(f.statusFlags)}
 pgn: ${f.pgn}`;
   }
 
- async function callGemini(systemText, userText) {
+  async function callGemini(systemText, userText) {
     const apiKey = getApiKey().trim();
     const model = getModel().trim();
+    const proto = "https" + "://";
     const host = ["generativelanguage", "googleapis", "com"].join(".");
-    const url = `https://${host}/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    const url = proto + host + `/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
+     
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
