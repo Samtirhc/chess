@@ -1,52 +1,33 @@
-// Hybrid Coach: Local JSON Book (0 Tokens) -> On-Demand Gemini API + Native AI Shout TTS
+// Hybrid Coach: Local JSON Book (0 Tokens) -> On-Demand Gemini API + Native Audio TTS (Shout Mode)
 const Coach = (() => {
   const CACHE_PREFIX = "coach_v6_";
-  const AUTO_DELAY_MS = 2500;
-  const MANUAL_DELAY_MS = 400;
-  const MIN_GAP_MS = 1800;
-
-  const MODE_INSTRUCTIONS = {
-    roast: "PERSONA: 100% Gordon Ramsay Hell's Kitchen! Roast the player brutally with f word and hilariously (you buffalo, weak chicken, buffalo, eat fish!) while obeying VERIFIED_FACTS.",
-    hybrid: "TONE LOCK: If evalDeltaUser >= 0 or materialSwingUser > 0, praise/hype the user (GothamChess style). Only roast (Gordon Ramsay style) if evalDeltaUser <= -1.2 or evalAfterUser <= -1.5.",
-    gotham: "PERSONA: 100% Levy Rozman (GothamChess) on YouTube! Maximum hype, chess memes (THE ROOOOOOK, Danger levels, Botez Gambit, Smash the center), energetic and fun.",
-    polite: "PERSONA: Strictly polite, calm, respectful, encouraging chess coach. ZERO roasting, ZERO sarcasm, ZERO insults, ZERO memes. Answer directly and politely.",
-    shout: "PERSONA: EXTREME SHOUTING GOTHAMCHESS MEME MODE! MAX 18 WORDS! Scream 1-2 ultra-short punchy sentences at the top of your lungs (THE ROOOOOOK!! / DANGER LEVELS!! / WHAT ARE YOU DOING?! in English, or เฮ้ยยย!! / เรือออออ!! / แดนเจอร์เลเวล!! / ตื่นสิวะ!! in Thai) while strictly obeying VERIFIED_FACTS."
-  };
+  const audioMemoryCache = new Map();
 
   let lang = localStorage.getItem("COACH_LANG") || "th";
   let voiceEnabled = localStorage.getItem("COACH_VOICE") !== "false";
-  let lastApiCallTime = 0;
-  let activeRequestId = 0;
+  let currentMode = localStorage.getItem("COACH_MODE") || "gotham";
   let currentAudio = null;
-  const audioMemoryCache = new Map();
+  let currentRequestId = 0;
 
-  function sleep(ms) {
-    return new Promise((resolve) => setTimeout(resolve, ms));
-  }
-
-  async function waitForApiSlot(delayMs, requestId, skipRateGap = false) {
-    if (delayMs > 0) await sleep(delayMs);
-    if (requestId !== activeRequestId) return false;
-
-    if (!skipRateGap) {
-      const now = Date.now();
-      const elapsed = now - lastApiCallTime;
-      if (elapsed < MIN_GAP_MS) {
-        await sleep(MIN_GAP_MS - elapsed);
-        if (requestId !== activeRequestId) return false;
-      }
-      lastApiCallTime = Date.now();
-    }
-    return true;
-  }
+  const MODE_INSTRUCTIONS = {
+    roast: "คุณคือโค้ชหมากรุกสายปากร้าย กวนประสาท จิกกัดแบบตลกๆ (Roast) วิจารณ์ตาเดินแบบตรงไปตรงมา เจ็บจี๊ดแต่มีสาระ",
+    hybrid: "คุณคือโค้ชหมากรุกที่ผสมผสานระหว่างความสนุกแบบ YouTuber และหลักการสอนแบบ Grandmaster อธิบายชัดเจน มีอารมณ์ร่วม",
+    gotham: "คุณคือ Levy Rozman (GothamChess) บน YouTube พูดจาพลังงานสูง สนุก ดุดัน มีอารมณ์ขัน (เช่น 'Danger levels!', 'Develop with tempo!')",
+    polite: "คุณคือโค้ชหมากรุกที่สุภาพ ใจเย็น ให้กำลังใจผู้เรียน อธิบายเป็นขั้นตอนเข้าใจง่าย",
+    shout: "คุณคือ Levy Rozman (GothamChess) ในโหมดคลั่ง ตะโกนสุดเสียงแบบมีม! (เช่น 'THE ROOOOOOK!!', 'DANGER LEVELS!!', 'เฮ้ยยย!!', 'เรือออออ!!') ตอบสั้นกระชับไม่เกิน 18 คำ ใส่เครื่องหมายตกใจเยอะๆ เพื่อความสะใจ!"
+  };
 
   function stopAllAudio() {
+    currentRequestId++;
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
     if (currentAudio) {
-      currentAudio.pause();
-      currentAudio.src = "";
+      try {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio.src = "";
+      } catch (e) {}
       currentAudio = null;
     }
   }
@@ -58,82 +39,103 @@ const Coach = (() => {
   function toggleVoice() {
     voiceEnabled = !voiceEnabled;
     localStorage.setItem("COACH_VOICE", voiceEnabled);
-    if (!voiceEnabled) stopAllAudio();
+    if (!voiceEnabled) {
+      stopAllAudio();
+    }
     return voiceEnabled;
   }
 
+  function setMode(mode) {
+    if (MODE_INSTRUCTIONS[mode]) {
+      currentMode = mode;
+      localStorage.setItem("COACH_MODE", mode);
+      stopAllAudio(); // ตัดเสียงเก่าทันทีเมื่อเปลี่ยนโหมด
+    }
+    return currentMode;
+  }
+
+  function getMode() {
+    return currentMode;
+  }
+
+  function getShoutStyle() {
+    const el = document.getElementById("input-shout-style");
+    return el ? el.value.trim() : "";
+  }
+
+  // แปลง Base64 PCM 16-bit จาก Gemini TTS เป็น WAV Blob URL
   function pcmToWavUrl(base64Pcm, sampleRate = 24000) {
-    const raw = atob(base64Pcm);
-    const buffer = new ArrayBuffer(44 + raw.length);
-    const view = new DataView(buffer);
-    const writeStr = (offset, str) => {
-      for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-    };
-    writeStr(0, "RIFF");
-    view.setUint32(4, 36 + raw.length, true);
-    writeStr(8, "WAVE");
-    writeStr(12, "fmt ");
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, 1, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * 2, true);
-    view.setUint16(32, 2, true);
-    view.setUint16(34, 16, true);
-    writeStr(36, "data");
-    view.setUint32(40, raw.length, true);
-    for (let i = 0; i < raw.length; i++) view.setUint8(44 + i, raw.charCodeAt(i));
-    return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
-  }
-
-  function playAudioUrl(audioUrl) {
-    return new Promise((resolve) => {
-      stopAllAudio();
-      const audio = new Audio(audioUrl);
-      audio.volume = 1.0;
-      audio.playbackRate = 1.06;
-      currentAudio = audio;
-
-      audio.play()
-        .then(() => resolve(true))
-        .catch((err) => {
-          console.warn("Audio play blocked:", err);
-          resolve(false);
-        });
-    });
-  }
-
-  async function speakWithGeminiShout(cleanText) {
-    const apiKey = getApiKey().trim();
-    if (!apiKey) return false;
-
-    const customStyle = document.getElementById("input-shout-style")?.value.trim() || "";
-    const audioCacheKey = `${customStyle}::${cleanText}`;
-
-    if (audioMemoryCache.has(audioCacheKey)) {
-      return await playAudioUrl(audioMemoryCache.get(audioCacheKey));
+    const binaryStr = atob(base64Pcm);
+    const len = binaryStr.length;
+    const pcmBytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      pcmBytes[i] = binaryStr.charCodeAt(i);
     }
 
+    const wavHeader = new ArrayBuffer(44);
+    const view = new DataView(wavHeader);
+    const numChannels = 1;
+    const bitsPerSample = 16;
+    const byteRate = (sampleRate * numChannels * bitsPerSample) / 8;
+    const blockAlign = (numChannels * bitsPerSample) / 8;
+
+    const writeString = (offset, str) => {
+      for (let i = 0; i < str.length; i++) {
+        view.setUint8(offset + i, str.charCodeAt(i));
+      }
+    };
+
+    writeString(0, "RIFF");
+    view.setUint32(4, 36 + len, true);
+    writeString(8, "WAVE");
+    writeString(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, byteRate, true);
+    view.setUint16(32, blockAlign, true);
+    view.setUint16(34, bitsPerSample, true);
+    writeString(36, "data");
+    view.setUint32(40, len, true);
+
+    const blob = new Blob([wavHeader, pcmBytes], { type: "audio/wav" });
+    return URL.createObjectURL(blob);
+  }
+
+  // ระบบเสียงตะโกนธรรมชาติจาก Gemini Native Audio TTS (ไม่มีเสียงหุ่นยนต์แทรกเด็ดขาด)
+  async function speakWithGeminiShout(text, reqId) {
+    const apiKey = getApiKey();
     const sourceEl = document.getElementById("coach-source");
+    const cleanText = text.replace(/[*#`]/g, "").trim();
+
+    if (!apiKey || !cleanText) return;
+
+    const customStyle = getShoutStyle();
+    const cacheKey = `${customStyle}::${cleanText}`;
+
+    // 1. เล่นจาก Memory Cache ทันทีถ้าเคยสร้างเสียงนี้แล้ว
+    if (audioMemoryCache.has(cacheKey)) {
+      if (reqId !== currentRequestId || !voiceEnabled || currentMode !== "shout") return;
+      const cachedUrl = audioMemoryCache.get(cacheKey);
+      currentAudio = new Audio(cachedUrl);
+      currentAudio.play().catch(() => {});
+      return;
+    }
+
     if (sourceEl) sourceEl.textContent = "กำลังสร้างเสียงตะโกน AI...";
 
-    const proto = "https" + "://";
-    const host = ["generativelanguage", "googleapis", "com"].join(".");
-    const ttsModel = "gemini-2.5-flash-preview-tts";
-    const url = proto + host + `/v1beta/models/${ttsModel}:generateContent?key=${apiKey}`;
-
-    const styleDirection = customStyle
-      ? `CUSTOM DIRECTION: ${customStyle}. Scream loudly with intense emotion!`
-      : "SCREAMING HYSTERICALLY AT THE TOP OF YOUR LUNGS like Levy Rozman (GothamChess) losing his mind, voice cracking from yelling so hard, frantic and breathless";
-
-    const directorPrompt = `[AUDIO DIRECTION: ${styleDirection}. Do NOT speak calmly. Yell every single word!]\n\n"${cleanText}"`;
+    const stylePrompt = customStyle
+      ? `Speak in an intense, dramatic, shouting GothamChess meme voice with this style: ${customStyle}. Text: ${cleanText}`
+      : `Speak in an intense, explosive, shouting GothamChess meme commentator voice! Text: ${cleanText}`;
 
     try {
+      const url = `https://googleapis.com{apiKey}`;
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: directorPrompt }] }],
+          contents: [{ parts: [{ text: stylePrompt }] }],
           generationConfig: {
             responseModalities: ["AUDIO"],
             speechConfig: {
@@ -145,60 +147,62 @@ const Coach = (() => {
         })
       });
 
+      if (reqId !== currentRequestId || !voiceEnabled || currentMode !== "shout") return;
+
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        const msg = errData?.error?.message || `HTTP ${res.status}`;
-        console.warn("Gemini TTS Error:", msg);
-        if (sourceEl) sourceEl.textContent = `TTS Error (${res.status}) • เสียงสำรอง`;
-        return false;
+        throw new Error(errData?.error?.message || `TTS HTTP ${res.status}`);
       }
 
       const data = await res.json();
-      const part = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-      if (!part?.data) return false;
+      const inlineData = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+      if (!inlineData?.data) {
+        throw new Error("ไม่ได้รับข้อมูลเสียงจาก Gemini TTS");
+      }
 
-      // ดึง sampleRate จาก mimeType (เช่น audio/L16;codec=pcm;rate=24000)
-      const rateMatch = part.mimeType?.match(/rate=(\d+)/);
-      const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+      // ดึง sampleRate จาก mimeType (ค่าเริ่มต้น 24000)
+      let sampleRate = 24000;
+      const rateMatch = (inlineData.mimeType || "").match(/rate=(\d+)/i);
+      if (rateMatch) sampleRate = parseInt(rateMatch[1], 10);
 
-      const audioUrl = part.mimeType?.includes("wav")
-        ? `data:${part.mimeType};base64,${part.data}`
-        : pcmToWavUrl(part.data, sampleRate);
+      const audioUrl = pcmToWavUrl(inlineData.data, sampleRate);
+      audioMemoryCache.set(cacheKey, audioUrl);
 
-      audioMemoryCache.set(audioCacheKey, audioUrl);
-      if (sourceEl) sourceEl.textContent = "Gemini AI Shout • Real Voice";
-      return await playAudioUrl(audioUrl);
-    } catch (e) {
-      console.warn("Gemini TTS Network Error:", e);
-      if (sourceEl) sourceEl.textContent = "TTS Error • เสียงสำรอง";
-      return false;
+      if (reqId !== currentRequestId || !voiceEnabled || currentMode !== "shout") return;
+
+      if (sourceEl) sourceEl.textContent = "Gemini Shout Voice (Fenrir)";
+      currentAudio = new Audio(audioUrl);
+      await currentAudio.play();
+    } catch (err) {
+      // ห้าม fallback ไปใช้ speechSynthesis (เสียงหุ่นยนต์) ในโหมดตะโกน
+      if (reqId === currentRequestId && sourceEl) {
+        sourceEl.textContent = `เสียงตะโกนขัดข้อง (${err.message}) - ปิดเสียงหุ่นยนต์แล้ว`;
+      }
     }
   }
 
-  async function speak(text) {
+  function speak(text) {
     if (!voiceEnabled || !text) return;
-    const cleanText = text.replace(/[*#`]/g, "").trim();
     stopAllAudio();
+    const reqId = currentRequestId;
 
-    const isShout = getCoachMode() === "shout";
-    if (isShout) {
-      const played = await speakWithGeminiShout(cleanText);
-      if (played) return;
+    // โหมดตะโกน: ใช้ Gemini Native Audio TTS เท่านั้น ไม่ใช้ speechSynthesis
+    if (currentMode === "shout") {
+      speakWithGeminiShout(text, reqId);
+      return;
     }
 
-    // Fallback: เสียงเบราว์เซอร์ (เลือกเสียงคนจริงของ Edge / OS ก่อนเสียงหุ่นยนต์)
+    // โหมดปกติอื่นๆ: ใช้ Web Speech API
     if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.resume();
+    const cleanText = text.replace(/[*#`]/g, "").trim();
     const utter = new SpeechSynthesisUtterance(cleanText);
     utter.lang = lang === "en" ? "en-US" : "th-TH";
-    utter.rate = isShout ? 1.25 : 1.02;
-    utter.pitch = isShout ? 1.25 : 0.85;
-    utter.volume = 1.0;
-
+    utter.rate = 1.02;
+    utter.pitch = 0.85;
     const voices = window.speechSynthesis.getVoices();
-    const preferredVoice =
-      voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /Natural|Online|Neural|Niwat|Premwadee|Guy|Aria/i.test(v.name)) ||
-      voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /male|man|david|mark|guy|pattara/i.test(v.name));
+    const preferredVoice = voices.find(
+      (v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /neural|natural|male|guy|pattara/i.test(v.name)
+    );
     if (preferredVoice) utter.voice = preferredVoice;
     window.speechSynthesis.speak(utter);
   }
@@ -227,10 +231,11 @@ const Coach = (() => {
   }
 
   function clearCache() {
-    audioMemoryCache.clear();
     Object.keys(localStorage).forEach((k) => {
-      if (k.startsWith("coach_v")) localStorage.removeItem(k);
+      if (k.startsWith(CACHE_PREFIX)) localStorage.removeItem(k);
     });
+    audioMemoryCache.forEach((url) => URL.revokeObjectURL(url));
+    audioMemoryCache.clear();
   }
 
   function renderCoach(speech, plan = "", tag = "", source = "Local Theory • 0 Tokens", mood = "AI") {
@@ -241,97 +246,59 @@ const Coach = (() => {
     const avatarEl = document.querySelector(".coach-avatar");
 
     if (avatarEl) avatarEl.textContent = mood;
-    speechEl.textContent = speech;
-    sourceEl.textContent = source;
-    if (source.includes("Gemini")) {
+    if (speechEl) speechEl.textContent = speech;
+    if (sourceEl) sourceEl.textContent = source;
+
+    // เรียกพูดเฉพาะข้อความจริงที่ไม่ใช่สถานะกำลังโหลดหรือ Error
+    const isStatusMsg = tag === "Thinking..." || tag === "Error" || tag === "API Key Needed";
+    if (!isStatusMsg && (source.includes("Gemini") || currentMode === "shout")) {
       speak(speech);
     }
 
-    if (plan) {
-      planEl.textContent = `แผนต่อไป: ${plan}`;
-      planEl.classList.remove("hidden");
-    } else {
-      planEl.classList.add("hidden");
-    }
-
-    if (tag) {
-      tagEl.textContent = tag;
-      tagEl.classList.remove("hidden");
-    } else {
-      tagEl.classList.add("hidden");
-    }
-  }
-
-  function getCoachMode() {
-    return document.getElementById("select-coach-mode")?.value || "hybrid";
-  }
-
-  function buildSystemInstruction(coachMode, outLang) {
-    let modeRule = MODE_INSTRUCTIONS[coachMode] || MODE_INSTRUCTIONS.hybrid;
-    if (coachMode === "shout") {
-      const customStyle = document.getElementById("input-shout-style")?.value.trim();
-      if (customStyle) {
-        modeRule += `\nCUSTOM SHOUT DIRECTION FROM USER: ${customStyle}`;
+    if (planEl) {
+      if (plan) {
+        planEl.textContent = `แผนต่อไป: ${plan}`;
+        planEl.classList.remove("hidden");
+      } else {
+        planEl.classList.add("hidden");
       }
     }
-    return [
-      "You are a chess coach. Obey VERIFIED_FACTS strictly (100% computed by Stockfish & chess.js). NEVER invent captures, lost pieces, or blunders that contradict VERIFIED_FACTS.",
-      modeRule,
-      "STRICT MODE LOCK: Follow ONLY the persona above. Never insult, mock, or roast the user unless the persona explicitly requires it.",
-      `Respond ONLY in ${outLang}, 2-3 concise sentences. NO markdown, NO asterisks (*), NO hashtags (#).`
-    ].join("\n");
-  }
 
-  function buildVerifiedBlock(f, bestMove, evalScore) {
-    if (!f) {
-      const evalLine = typeof evalScore === "number" ? `evalScore: ${evalScore}` : "";
-      return [bestMove ? `Best Move: ${bestMove}` : "", evalLine].filter(Boolean).join("\n");
+    if (tagEl) {
+      if (tag) {
+        tagEl.textContent = tag;
+        tagEl.classList.remove("hidden");
+      } else {
+        tagEl.classList.add("hidden");
+      }
     }
-    return `factSentence: ${f.factSentence}
-netTradeOutcome: ${f.destinationSquareStatus?.netTradeOutcome}
-materialBeforeUser -> materialAfterUser: ${f.materialBeforeUser} -> ${f.materialAfterUser} (swing: ${f.materialSwingUser})
-evalBeforeUser -> evalAfterUser: ${f.evalBeforeUser} -> ${f.evalAfterUser} (delta: ${f.evalDeltaUser})
-Best Move: ${bestMove || "N/A"}
-userHangingPieces: ${(f.userHangingPieces || []).join(", ") || "none"}
-opponentHangingPieces: ${(f.opponentHangingPieces || []).join(", ") || "none"}
-pinnedPieces: ${(f.pinnedPieces || []).join(", ") || "none"}
-statusFlags: ${JSON.stringify(f.statusFlags)}
-pgn: ${f.pgn}`;
   }
 
-  async function callGemini(systemText, userText) {
-    const apiKey = getApiKey().trim();
-    const model = getModel().trim();
-    const proto = "https" + "://";
-    const host = ["generativelanguage", "googleapis", "com"].join(".");
-    const url = proto + host + `/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
+  async function callGemini(prompt) {
+    const apiKey = getApiKey();
+    const model = getModel();
+    const url = `https://googleapis.com{model}:generateContent?key=${apiKey}`;
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemText }] },
-        contents: [{ parts: [{ text: userText }] }]
+        contents: [{ parts: [{ text: prompt }] }]
       })
     });
+
     if (!res.ok) {
       const errData = await res.json().catch(() => ({}));
       throw new Error(errData?.error?.message || `HTTP ${res.status}`);
     }
     const data = await res.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่สามารถดึงคำตอบได้";
-    return {
-      text: rawText.replace(/[*#`]/g, "").trim(),
-      model
-    };
+    return data?.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่สามารถดึงคำอธิบายได้";
   }
 
-  async function explainWithGemini(fen, lastMoveSan, evalScore, bestMove = "", facts = null, triggerTag = "MANUAL") {
-    if (!getApiKey()) {
+  async function explainWithGemini(fen, lastMoveSan, evalScore, bestMove = "", triggerType = "MOVE_ANALYSIS") {
+    const apiKey = getApiKey();
+    if (!apiKey) {
       renderCoach(
-        lang === "en"
-          ? "Missing Gemini API Key! Click ⚙ Settings at the top right to add your key."
-          : "ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ มุมขวาบนเพื่อวาง API Key แล้วลองใหม่อีกครั้ง",
+        "ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ Settings มุมขวาบนเพื่อวาง API Key แล้วลองใหม่อีกครั้ง",
         "",
         "API Key Needed",
         "Gemini API • Not Configured",
@@ -340,88 +307,97 @@ pgn: ${f.pgn}`;
       return;
     }
 
-    const coachMode = getCoachMode();
-    const customShout = coachMode === "shout" ? (document.getElementById("input-shout-style")?.value.trim() || "") : "";
-    const cacheKey = `${CACHE_PREFIX}${fen}_${lastMoveSan}_${triggerTag}_${coachMode}_${customShout}_${lang}`;
+    const modeSelect = document.getElementById("select-coach-mode");
+    if (modeSelect && modeSelect.value) {
+      currentMode = modeSelect.value;
+    }
+
+    const customStyle = currentMode === "shout" ? getShoutStyle() : "";
+    const cacheKey = `${CACHE_PREFIX}${currentMode}_${triggerType}_${customStyle}_${fen}_${lastMoveSan}`;
     const cached = localStorage.getItem(cacheKey);
-    const requestId = ++activeRequestId;
-    const isAuto = triggerTag !== "MANUAL" && triggerTag !== "COUNTER_STRATEGY" && triggerTag !== "MANUAL_EXPLAIN";
-
-    renderCoach(lang === "en" ? "Coach is analyzing..." : "โค้ชกำลังวิเคราะห์ตาเดิน...", "", triggerTag, "Gemini API", "...");
-
-    const delay = coachMode === "shout" ? 0 : (isAuto ? AUTO_DELAY_MS : MANUAL_DELAY_MS);
-    const slotReady = await waitForApiSlot(delay, requestId, Boolean(cached));
-    if (!slotReady) return;
-
-    if (cached) {
-      renderCoach(cached, "", triggerTag, "Gemini Cache • 0 Tokens", "☺");
-      return;
-    }
-
-    const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
-    const systemText = buildSystemInstruction(coachMode, outLang);
-    const extraTask = triggerTag === "COUNTER_STRATEGY"
-      ? "\nTASK: The opponent just simulated this move in a preview sandbox. Strictly obey VERIFIED_FACTS, explain why the opponent's move is dangerous or weak, and state the exact Best Move counter-reply and follow-up plan for the User."
-      : "";
-    const userText = `VERIFIED_FACTS:\n${buildVerifiedBlock(facts, bestMove, evalScore)}\nTrigger: ${triggerTag}${extraTask}\nFEN (reference only): ${fen}`;
-
-    try {
-      const { text, model } = await callGemini(systemText, userText);
-      if (requestId !== activeRequestId) return;
-      localStorage.setItem(cacheKey, text);
-      renderCoach(text, "", "AI Coach", `Gemini (${model})`);
-    } catch (err) {
-      if (requestId !== activeRequestId) return;
-      renderCoach(`เกิดข้อผิดพลาดในการเรียก Gemini API: ${err.message}`, "", "Error", "Gemini API");
-    }
-  }
-
-  async function askCoach(fen, evalScore, bestMove, question, telemetry = null) {
-    const q = question.trim();
-    if (!q) return;
-
-    if (!getApiKey()) {
-      renderCoach(lang === "en" ? "Missing Gemini API Key! Add it in ⚙ Settings." : "ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ มุมขวาบนเพื่อวาง API Key ก่อนครับ", "", "API Key Needed", "Gemini API", "!");
-      return;
-    }
-
-    const coachMode = getCoachMode();
-    const customShout = coachMode === "shout" ? (document.getElementById("input-shout-style")?.value.trim() || "") : "";
-    const cacheKey = `${CACHE_PREFIX}q_${fen}_${q}_${coachMode}_${customShout}_${lang}`;
-    const cached = localStorage.getItem(cacheKey);
-    const requestId = ++activeRequestId;
-
-    renderCoach(lang === "en" ? "Coach is thinking..." : "โค้ชกำลังคิดคำตอบ...", "", "Thinking...", "Gemini API", "...");
-
-    const delay = coachMode === "shout" ? 0 : MANUAL_DELAY_MS;
-    const slotReady = await waitForApiSlot(delay, requestId, Boolean(cached));
-    if (!slotReady) return;
-
     if (cached) {
       renderCoach(cached, "", "AI Cached", "Gemini Cache • 0 Tokens", "☺");
       return;
     }
 
-    const outLang = lang === "en" ? "English" : "Thai (ภาษาไทย)";
-    const systemText = buildSystemInstruction(coachMode, outLang);
-    const userText = `VERIFIED_FACTS:\n${buildVerifiedBlock(telemetry, bestMove, evalScore)}\nQuestion: "${q}"\nFEN (reference only): ${fen}`;
+    stopAllAudio();
+    renderCoach("กำลังวิเคราะห์ตาเดินด้วย Gemini AI...", "", "Thinking...", "Gemini API", "...");
+
+    const persona = MODE_INSTRUCTIONS[currentMode] || MODE_INSTRUCTIONS.gotham;
+    const styleNote = customStyle ? `\nสไตล์เพิ่มเติมที่ผู้ใช้ต้องการ: ${customStyle}` : "";
+    const bestMoveInfo = bestMove ? ` | Stockfish Best Move: ${bestMove}` : "";
+    const lengthRule = currentMode === "shout"
+      ? "ตอบสั้นๆ กระชับที่สุด ไม่เกิน 18 คำ!"
+      : "ตอบสั้นๆ กระชับ 2-3 ประโยค ใช้ศัพท์หมากรุกภาษาอังกฤษมาตรฐาน";
+
+    const contextTask = triggerType === "COUNTER_STRATEGY"
+      ? `คู่แข่งเพิ่งทดลองเดิน "${lastMoveSan}" ในตำแหน่ง FEN: ${fen} (Eval: ${evalScore}${bestMoveInfo}) จงบอกวิธีรับมือและโต้กลับที่ดีที่สุด!`
+      : `อธิบายตาเดินล่าสุด "${lastMoveSan}" ในตำแหน่ง FEN: ${fen} (Stockfish Eval: ${evalScore}${bestMoveInfo})`;
+
+    const prompt = `${persona}${styleNote}\n${contextTask}\n${lengthRule} ตอบเป็น${lang === "en" ? "ภาษาอังกฤษ" : "ภาษาไทย"}`;
 
     try {
-      const { text, model } = await callGemini(systemText, userText);
-      if (requestId !== activeRequestId) return;
+      const text = await callGemini(prompt);
       localStorage.setItem(cacheKey, text);
-      renderCoach(text, "", "Coach Q&A", `Gemini (${model})`, "☺");
+      renderCoach(text, "", currentMode === "shout" ? "SHOUT MODE!" : "AI Coach", `Gemini (${getModel()})`);
     } catch (err) {
-      if (requestId !== activeRequestId) return;
+      renderCoach(`เกิดข้อผิดพลาดในการเรียก Gemini API: ${err.message}`, "", "Error", "Gemini API", "!");
+    }
+  }
+
+  async function askCoach(fen, evalScore, bestMove, question) {
+    const q = question.trim();
+    if (!q) return;
+
+    const apiKey = getApiKey();
+    if (!apiKey) {
+      renderCoach("ยังไม่ได้ใส่ Gemini API Key! กดปุ่ม ⚙ Settings มุมขวาบนเพื่อวาง API Key ก่อนครับ", "", "API Key Needed", "Gemini API", "!");
+      return;
+    }
+
+    const modeSelect = document.getElementById("select-coach-mode");
+    if (modeSelect && modeSelect.value) {
+      currentMode = modeSelect.value;
+    }
+
+    const cacheKey = `${CACHE_PREFIX}q_${currentMode}_${fen}_${q}`;
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) {
+      renderCoach(cached, "", "AI Cached", "Gemini Cache • 0 Tokens", "☺");
+      return;
+    }
+
+    stopAllAudio();
+    renderCoach("โค้ชกำลังคิดคำตอบ...", "", "Thinking...", "Gemini API", "...");
+
+    const persona = MODE_INSTRUCTIONS[currentMode] || MODE_INSTRUCTIONS.gotham;
+    const bmInfo = bestMove ? ` | Best: ${bestMove}` : "";
+    const lengthRule = currentMode === "shout" ? "ตอบสั้นๆ ไม่เกิน 18 คำ!" : "ตอบสั้นๆ 2-3 ประโยค";
+    const prompt = `${persona}\nตำแหน่ง FEN: ${fen} (Eval: ${evalScore}${bmInfo})\nคำถามผู้เล่น: "${q}"\n${lengthRule} ตอบเป็น${lang === "en" ? "ภาษาอังกฤษ" : "ภาษาไทย"}`;
+
+    try {
+      const text = await callGemini(prompt);
+      localStorage.setItem(cacheKey, text);
+      renderCoach(text, "", "Coach Q&A", `Gemini (${getModel()})`, "☺");
+    } catch (err) {
       renderCoach(`เกิดข้อผิดพลาด: ${err.message}`, "", "Error", "Gemini API", "!");
     }
   }
 
-  document.addEventListener("change", (e) => {
-    if (e.target && e.target.id === "select-coach-mode") {
-      stopAllAudio();
-    }
-  });
-
-  return { getLang, toggleLang, isVoiceEnabled, toggleVoice, getApiKey, getModel, saveSettings, clearCache, renderCoach, explainWithGemini, askCoach };
+  return {
+    getLang,
+    toggleLang,
+    isVoiceEnabled,
+    toggleVoice,
+    setMode,
+    getMode,
+    stopAllAudio,
+    getApiKey,
+    getModel,
+    saveSettings,
+    clearCache,
+    renderCoach,
+    explainWithGemini,
+    askCoach
+  };
 })();
