@@ -226,7 +226,7 @@ const Coach = (() => {
     utter.volume = 1.0;
 
     const voices = window.speechSynthesis.getVoices();
-    const preferredVoice =    const preferredVoice =
+    const preferredVoice =
       voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /Niwat|Pattara|Guy|David|Mark|Daniel|Christopher|Eric/i.test(v.name)) ||
       voices.find((v) => v.lang.startsWith(lang === "en" ? "en" : "th") && /male|man/i.test(v.name));
     if (preferredVoice) utter.voice = preferredVoice;
