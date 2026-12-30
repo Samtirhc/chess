@@ -171,6 +171,14 @@ const Coach = (() => {
   }
 
   async function speak(text) {
+        if (getCoachMode() === "shout") {
+      const played = await speakWithGeminiShout(cleanText);
+      if (!played) {
+        console.warn("ไม่สามารถเล่นเสียง AI ตะโกนได้ (กรุณาเช็ก Console หรือโควตา API)");
+      }
+      return; // จบการทำงานทันที ไม่ให้ไหลไปใช้เสียงหุ่นยนต์เบราว์เซอร์
+    }
+
     if (!voiceEnabled || !text) return;
     const cleanText = text.replace(/[*#`]/g, "").trim();
 
