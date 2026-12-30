@@ -171,14 +171,6 @@ const Coach = (() => {
   }
 
   async function speak(text) {
-        if (getCoachMode() === "shout") {
-      const played = await speakWithGeminiShout(cleanText);
-      if (!played) {
-        console.warn("ไม่สามารถเล่นเสียง AI ตะโกนได้ (กรุณาเช็ก Console หรือโควตา API)");
-      }
-      return; // จบการทำงานทันที ไม่ให้ไหลไปใช้เสียงหุ่นยนต์เบราว์เซอร์
-    }
-
     if (!voiceEnabled || !text) return;
     const cleanText = text.replace(/[*#`]/g, "").trim();
 
@@ -190,16 +182,18 @@ const Coach = (() => {
 
     if (getCoachMode() === "shout") {
       const played = await speakWithGeminiShout(cleanText);
-      if (played) return;
+      if (!played) {
+        console.warn("ไม่สามารถเล่นเสียง AI ตะโกนได้ (กรุณาเช็ก Console หรือโควตา API)");
+      }
+      return;
     }
 
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.resume();
     const utter = new SpeechSynthesisUtterance(cleanText);
     utter.lang = lang === "en" ? "en-US" : "th-TH";
-    const isShout = getCoachMode() === "shout";
-    utter.rate = isShout ? 1.25 : 1.02;
-    utter.pitch = isShout ? 1.25 : 0.75;
+    utter.rate = 1.02;
+    utter.pitch = 0.75;
     utter.volume = 1.0;
 
     const voices = window.speechSynthesis.getVoices();
@@ -207,6 +201,7 @@ const Coach = (() => {
     if (maleVoice) utter.voice = maleVoice;
     window.speechSynthesis.speak(utter);
   }
+
 
   function getLang() {
     return lang;
