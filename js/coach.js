@@ -152,20 +152,46 @@ const Coach = (() => {
     }
   }
 
-  async function speakWithGeminiShout(cleanText) {
+  const AUDIO_STORAGE_KEY = "coach_tts_cache_v1";
+
+  function getSavedAudioCache() {
+    try {
+      return JSON.parse(localStorage.getItem(AUDIO_STORAGE_KEY) || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveAudioCache(key, pcm, rate) {
+    try {
+      const store = getSavedAudioCache();
+      const keys = Object.keys(store);
+      if (keys.length >= 12) delete store[keys[0]]; // เก็บล่าสุด 12 ประโยคกันพื้นที่เต็ม
+      store[key] = { pcm, rate };
+      localStorage.setItem(AUDIO_STORAGE_KEY, JSON.stringify(store));
+    } catch (e) {}
+  }
+
+  async function speakWithGeminiShout(cleanText, retryCount = 0) {
     const apiKey = getApiKey().trim();
     if (!apiKey) return false;
 
     const customStyle = document.getElementById("input-shout-style")?.value.trim() || "";
     const audioCacheKey = `${customStyle}::${cleanText}`;
 
+    // 1. เช็กจาก RAM และ localStorage (ถ้าเคยสร้างแล้ว เล่นทันที 0 วินาที ไม่ติด 429)
     if (audioMemoryCache.has(audioCacheKey)) {
       const cached = audioMemoryCache.get(audioCacheKey);
       return await playPcmDirect(cached.pcm, cached.rate);
     }
+    const diskCache = getSavedAudioCache();
+    if (diskCache[audioCacheKey]) {
+      audioMemoryCache.set(audioCacheKey, diskCache[audioCacheKey]);
+      return await playPcmDirect(diskCache[audioCacheKey].pcm, diskCache[audioCacheKey].rate);
+    }
 
     const sourceEl = document.getElementById("coach-source");
-    if (sourceEl) sourceEl.textContent = "กำลังสร้างเสียงตะโกน AI...";
+    if (sourceEl) sourceEl.textContent = retryCount > 0 ? `รอคิวเสียง AI (รอบ ${retryCount})...` : "กำลังสร้างเสียงตะโกน AI...";
 
     const proto = "https" + "://";
     const host = ["generativelanguage", "googleapis", "com"].join(".");
@@ -195,10 +221,13 @@ const Coach = (() => {
         })
       });
 
+      // 2. ถ้าติด 429 ให้รอ 3.5 วินาทีแล้วลองใหม่ให้อัตโนมัติ (ไม่ยอมตัดไปใช้เสียงหุ่นยนต์ง่ายๆ)
+      if (res.status === 429 && retryCount < 2) {
+        await sleep(3500);
+        return await speakWithGeminiShout(cleanText, retryCount + 1);
+      }
+
       if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        const msg = errData?.error?.message || `HTTP ${res.status}`;
-        console.warn("Gemini TTS Error:", msg);
         if (sourceEl) sourceEl.textContent = `TTS Error (${res.status}) • เสียงสำรอง`;
         return false;
       }
@@ -215,6 +244,17 @@ const Coach = (() => {
         const rawWav = atob(part.data);
         pcmBase64 = btoa(rawWav.slice(44));
       }
+
+      audioMemoryCache.set(audioCacheKey, { pcm: pcmBase64, rate: sampleRate });
+      saveAudioCache(audioCacheKey, pcmBase64, sampleRate);
+
+      if (sourceEl) sourceEl.textContent = "Gemini AI Shout • Real Voice";
+      return await playPcmDirect(pcmBase64, sampleRate);
+    } catch (e) {
+      if (sourceEl) sourceEl.textContent = "TTS Error • เสียงสำรอง";
+      return false;
+    }
+  }
 
       audioMemoryCache.set(audioCacheKey, { pcm: pcmBase64, rate: sampleRate });
       if (sourceEl) sourceEl.textContent = "Gemini AI Shout • Real Voice";
