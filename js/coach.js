@@ -115,7 +115,7 @@ const Coach = (() => {
     } catch (e) {}
   }
 
-  async function playPcmDirect(base64Pcm, sampleRate = 24000) {
+  async function playPcmDirect(base64Pcm, sampleRate = 1000000) {
     stopAllAudio();
     if (activeAiSource) {
       try { activeAiSource.stop(); } catch (e) {}
